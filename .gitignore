@@ -16,7 +16,6 @@ coverage/
 .env.*
 !.env.example
 site/deploy/preview.token
-site/deploy/site.env
 
 # Test artefacts
 test-results/
