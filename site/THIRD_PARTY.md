@@ -6,7 +6,7 @@ Code and assets in this repository that we did not write. Everything else was wr
 
 | Path | Source | Licence | Changes |
 |---|---|---|---|
-| `components/ui/{badge,button,input,label,sonner}.tsx` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) @ `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`, added with `shadcn` CLI 4.23.1 (style `new-york`) | MIT, © 2023 shadcn (`components/ui/LICENSE-shadcn.md`) | Sizes raised to the 44 px touch floor; colours limited to tokens; dark-mode classes and `next-themes` removed (one theme). `label.tsx` is unchanged. |
+| `components/ui/{button,sonner}.tsx` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) @ `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`, added with `shadcn` CLI 4.23.1 (style `new-york`) | MIT, © 2023 shadcn (`components/ui/LICENSE-shadcn.md`) | Sizes raised to the 44 px touch floor; colours limited to tokens; dark-mode classes and `next-themes` removed (one theme). |
 | `public/fonts/figtree-latin.woff2` | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 (`public/fonts/OFL-Figtree.txt`) | Latin subset, variable weight |
 | `public/fonts/geist-mono-latin.woff2` | [Geist Mono](https://github.com/vercel/geist-font) | SIL OFL 1.1 (`public/fonts/OFL-GeistMono.txt`) | Latin subset, variable weight |
 

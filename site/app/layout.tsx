@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { config, siteUrl } from "@/lib/config";
+import { config, site, siteUrl } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Providers } from "@/components/kit/providers";
 import { Toaster } from "@/components/ui/sonner";
@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("meta.description"),
     applicationName: config.name,
     alternates: { canonical: "/" },
+    // noindex until the public switch: the page is shareable (previews work) but stays out of search results.
+    robots: { index: site.indexable, follow: site.indexable },
     openGraph: {
       type: "website",
       siteName: config.name,

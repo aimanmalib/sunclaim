@@ -1,32 +1,8 @@
-# Sunclaim
+# Sunclaim site
 
-A payment screenshot is not a payment. Sunclaim gives chat sellers one link, and both sides watch the same status until the money has actually arrived.
-
-> Sample product of the entry starter kit. Replace this file with your own; keep the section order.
-
-## Judges: quick start (2 minutes)
-
-No wallet, no login, no API key. Everything runs in the browser on demo data.
-
-1. Open the site. The phone in the hero plays one payment from request to "Paid".
-2. Click **Create a payment request**, type what it is for, submit. Watch it go from waiting to arrived.
-3. Run it again with **Pays too little**, then **Never pays**. These are the endings that fail.
-4. Click **Watch one payment**: seller, customer and ledger on one screen. Press **Play**, or **Next step** to walk it.
-
-| Where to look | What it shows |
-|---|---|
-| `/` | The problem in one sentence, the product in a frame, what is real in this build |
-| `/try` | The whole product on one screen, with every state and both failures |
-| `/stage` | All three actors at once, a timed stepper, a clock that runs fast |
-| `/dev` | Every component in every state |
-
-## Run it
-
-```bash
-npm ci
-npm run build
-npm run start        # http://localhost:3000
-```
+Public site of Sunclaim, a Jira app for solar installer service teams that decides whose warranty applies to a fault.
+For now it is a holding page: the question, what the app will do, the four answers it gives, and "coming soon".
+Built from the house entry kit; the kit's sample product has been removed.
 
 Node 22 or newer. `npm run dev` for development.
 
@@ -36,7 +12,7 @@ Node 22 or newer. `npm run dev` for development.
 |---|---|
 | Name, event, URL, links to slides / video / source, accent colour, corner radius, languages | `kit.config.json` |
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
-| Steps, timings, scenarios, seed data, the build-status table | `data/demo.json` |
+| The answers shown, the cracked panel, search indexing on or off | `data/site.json` |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
 
 The design rules are in [DESIGN.md](DESIGN.md).
@@ -45,16 +21,21 @@ The design rules are in [DESIGN.md](DESIGN.md).
 
 ```bash
 npm test             # no colour or size outside tokens, same keys in every language, motion rules
-npm run e2e          # judge path + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
+npm run e2e          # holding page + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
 
-The e2e suite walks the judge path above, both failures, the language switch and reduced motion. The floor checks
-every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least 44 px, clean console.
+The floor checks every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least
+44 px, clean console.
+
+## Share card and screenshots
+
+`npm run og` renders `/share-card` into `public/og.png` and `app/apple-icon.png`. `node scripts/shots.mjs <url> <dir>`
+takes first-screen shots at 1440, iPhone 13 (WebKit) and 320 px. Both need a running server.
 
 ## Deploy
 
 `Dockerfile` builds a standalone image. `deploy/` holds a compose file, a Traefik route with compression, and
-`deploy.sh` (build, start, verify, roll back). Copy `deploy/site.env.example` to `deploy/site.env` first.
+`deploy.sh` (build, start, verify, roll back).
 
 ## Third-party code
 
@@ -62,7 +43,5 @@ See [THIRD_PARTY.md](THIRD_PARTY.md): shadcn/ui components (MIT), Figtree and Ge
 
 ## Honest limits
 
-- Payments are simulated. No bank, wallet or payment provider is called, and no money moves.
-- The demo customer follows a script: pays in full, pays too little, or never pays.
-- There is no account system and nothing is stored; a reload starts clean.
-- Payout to the seller's account is not built.
+- Nothing on the site is live: no app, no demo, no data.
+- The page is kept out of search results until the public switch.

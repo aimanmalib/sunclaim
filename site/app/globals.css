@@ -103,3 +103,34 @@
     outline-offset: calc(var(--space-unit) / 4);
   }
 }
+
+/* Home: one accent dot walks the four answers. Opacity only (WebKit), one moment on the page. */
+:root {
+  --route-step: 1.8s;
+}
+.route-dot {
+  opacity: 0;
+  animation: route-dot calc(var(--route-step) * 4) ease-out infinite;
+}
+@keyframes route-dot {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-dot {
+    animation: none;
+  }
+  li:first-child > span > .route-dot {
+    opacity: 1;
+  }
+}
+::selection {
+  background: var(--accent);
+  color: var(--foreground);
+}

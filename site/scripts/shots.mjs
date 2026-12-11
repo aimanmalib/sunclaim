@@ -8,15 +8,14 @@ import { join } from "node:path";
 const [base = "http://127.0.0.1:3000", out = "shots", prefix = "shot"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 
-const SETTLE_MS = 9000; // one full run of the hero / stage demo (see data/demo.json step timings) plus the stamp
+const SETTLE_MS = 2000; // fonts settle and the answer dot has moved once
 const targets = [
   { name: "desktop", launch: () => chromium.launch(), context: { viewport: { width: 1440, height: 900 } } },
   { name: "iphone", launch: () => webkit.launch(), context: { ...devices["iPhone 13"] } },
+  { name: "narrow", launch: () => webkit.launch(), context: { viewport: { width: 320, height: 640 } } },
 ];
 const pages = [
   { name: "home", path: "/", wait: SETTLE_MS },
-  { name: "stage", path: "/stage", play: true, wait: SETTLE_MS },
-  { name: "try", path: "/try", wait: 500 },
 ];
 
 for (const target of targets) {
@@ -25,12 +24,12 @@ for (const target of targets) {
   for (const p of pages) {
     const page = await context.newPage();
     await page.goto(base + p.path, { waitUntil: "networkidle" });
-    if (p.play) await page.locator("button:has(svg.lucide-play)").click();
     await page.waitForTimeout(p.wait);
     const file = join(out, `${prefix}-${p.name}-${target.name}.png`);
     await page.screenshot({ path: file });
-    if (p.name !== "try") await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });
-    console.log(file);
+    await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    console.log(file, `overflow=${overflow}`);
     await page.close();
   }
   await browser.close();

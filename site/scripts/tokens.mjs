@@ -100,7 +100,7 @@ export function build(tokens, config) {
     "}",
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="12" cy="9" r="6" fill="${accent}"/><rect x="3" y="18" width="18" height="3" rx="1.5" fill="${c.text}"/></svg>\n`;
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="16.5" cy="7" r="4" fill="${accent}"/><polygon points="6,12 20,12 18,20 3,20" fill="${c.text}"/><line x1="11" y1="12" x2="9.5" y2="20" stroke="${c.background}" stroke-width="1.2"/><line x1="4.5" y1="16" x2="19" y2="16" stroke="${c.background}" stroke-width="1.2"/></svg>\n`;
   return { css: lines.join("\n") + "\n", icon, checks };
 }
 

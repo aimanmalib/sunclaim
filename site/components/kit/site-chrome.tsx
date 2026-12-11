@@ -41,15 +41,7 @@ export async function SiteHeader() {
       <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
         <Logo />
       </Link>
-      <nav className="flex items-center gap-5 text-sm">
-        <Link href="/try" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.primary")}
-        </Link>
-        <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.secondary")}
-        </Link>
-        <LangToggle />
-      </nav>
+      <LangToggle />
     </header>
   );
 }
@@ -63,12 +55,6 @@ export async function SiteFooter() {
           {t("footer.built")} {t("footer.limits")}
         </p>
         <nav className="flex flex-wrap items-center gap-x-6">
-          <Link href="/try" prefetch={false} className={linkClass}>
-            {t("hero.primary")}
-          </Link>
-          <Link href="/stage" prefetch={false} className={linkClass}>
-            {t("hero.secondary")}
-          </Link>
           {config.repo && (
             <a href={config.repo} className={linkClass}>
               {t("footer.source")}
