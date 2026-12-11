@@ -1,0 +1,57 @@
+# Labels below mirror locales/en.json "manifest.*" (tests/manifest.test.ts keeps them in sync).
+# Forge manifest translations do not support Malay, so the in-app UI carries the Malay strings instead.
+modules:
+  jira:issuePanel:
+    - key: sunclaim-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Sunclaim
+      icon: resource:assets;sunclaim-icon.svg
+  rovo:agent:
+    - key: sunclaim-agent
+      name: Sunclaim
+      description: Routes solar fault reports to the right warranty (manufacturer,
+        installer workmanship, out of warranty) and lists the evidence still
+        missing.
+      prompt: resource:agent;prompt.md
+      conversationStarters:
+        - Whose warranty covers this fault report?
+        - What evidence is missing before we can claim?
+        - Look up the installation for serial number
+      actions:
+        - lookup-installation
+  action:
+    - key: lookup-installation
+      name: Look up solar installation
+      function: lookup-installation-fn
+      actionVerb: GET
+      description: Finds a registered solar installation by component serial number
+        and returns its components and install date, or why it was not found.
+      inputs:
+        serialNumber:
+          title: Serial number
+          type: string
+          required: true
+          description: Serial number of the panel, inverter or battery named in the fault
+            report.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: lookup-installation-fn
+      handler: index.lookupInstallation
+resources:
+  - key: panel
+    path: src/frontend/index.tsx
+  - key: agent
+    path: resources/agent
+  - key: assets
+    path: resources/assets
+permissions:
+  scopes:
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/c9c17051-63c0-47b9-90cf-adeeb4aa2273

@@ -3,5 +3,20 @@
   "decision.manufacturer_claim": "Tuntutan pengeluar",
   "decision.installer_workmanship": "Mutu kerja pemasang",
   "decision.out_of_warranty": "Di luar waranti",
-  "decision.needs_information": "Perlu maklumat"
+  "decision.needs_information": "Perlu maklumat",
+  "panel.title": "Waranti siapa ini?",
+  "panel.intro": "Sunclaim menghala laporan kerosakan ini kepada satu daripada empat keputusan, menyenaraikan bukti yang belum ada dan menderaf pek tuntutan.",
+  "panel.human_sends": "Sunclaim menderaf tuntutan. Seorang petugas menyemak dan menghantarnya.",
+  "panel.loading": "Memuatkan…",
+  "panel.error": "Sunclaim tidak dapat dimuat untuk item kerja ini. Muat semula halaman untuk mencuba lagi.",
+  "manifest.panel_title": "Sunclaim",
+  "manifest.agent_name": "Sunclaim",
+  "manifest.agent_description": "Menghala laporan kerosakan solar kepada waranti yang betul (pengeluar, mutu kerja pemasang, di luar waranti) dan menyenaraikan bukti yang belum ada.",
+  "manifest.starter_route": "Waranti siapa yang meliputi laporan kerosakan ini?",
+  "manifest.starter_evidence": "Bukti apa yang belum ada sebelum kita boleh menuntut?",
+  "manifest.starter_lookup": "Cari pemasangan bagi nombor siri",
+  "manifest.action_lookup_name": "Cari pemasangan solar",
+  "manifest.action_lookup_description": "Mencari pemasangan solar berdaftar ikut nombor siri komponen dan memulangkan komponen serta tarikh pasang, atau sebab ia tidak dijumpai.",
+  "manifest.input_serial_title": "Nombor siri",
+  "manifest.input_serial_description": "Nombor siri panel, inverter atau bateri yang disebut dalam laporan kerosakan."
 }

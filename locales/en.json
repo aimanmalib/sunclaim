@@ -3,5 +3,20 @@
   "decision.manufacturer_claim": "Manufacturer claim",
   "decision.installer_workmanship": "Installer workmanship",
   "decision.out_of_warranty": "Out of warranty",
-  "decision.needs_information": "Needs information"
+  "decision.needs_information": "Needs information",
+  "panel.title": "Whose warranty is this?",
+  "panel.intro": "Sunclaim routes this fault report to one of four outcomes, lists the missing evidence and drafts a claim pack.",
+  "panel.human_sends": "Sunclaim drafts the claim. A person reviews and sends it.",
+  "panel.loading": "Loading…",
+  "panel.error": "Sunclaim could not load for this work item. Reload the page to try again.",
+  "manifest.panel_title": "Sunclaim",
+  "manifest.agent_name": "Sunclaim",
+  "manifest.agent_description": "Routes solar fault reports to the right warranty (manufacturer, installer workmanship, out of warranty) and lists the evidence still missing.",
+  "manifest.starter_route": "Whose warranty covers this fault report?",
+  "manifest.starter_evidence": "What evidence is missing before we can claim?",
+  "manifest.starter_lookup": "Look up the installation for serial number",
+  "manifest.action_lookup_name": "Look up solar installation",
+  "manifest.action_lookup_description": "Finds a registered solar installation by component serial number and returns its components and install date, or why it was not found.",
+  "manifest.input_serial_title": "Serial number",
+  "manifest.input_serial_description": "Serial number of the panel, inverter or battery named in the fault report."
 }
