@@ -3,7 +3,8 @@ import { DECISIONS, isDecision } from '../engine/index';
 
 describe('engine decisions', () => {
   it('has four distinct outcomes', () => {
-    expect(new Set(DECISIONS).size).toBe(4);
+    expect(DECISIONS).toHaveLength(4);
+    expect(new Set(DECISIONS).size).toBe(DECISIONS.length);
   });
 
   it('recognises only known outcomes', () => {
