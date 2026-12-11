@@ -4,9 +4,9 @@
 - **Langkah seterusnya: S1** (PELAN hos `~/ops/autopilot/projek/sunclaim/PELAN-bina-projek-trek-sunclaim-untuk-entri-pe.md`):
   DNS `sunclaim.sasateguh.com`, `forge register "Sunclaim"`, manifest minimum + `forge deploy -e development` + `forge install`
   ke `one-atlas-asus`, ukuran tugasan ejen (REST + butir wakil), `docs/P0.md` §1–2.
-- S0 siap 11 Dis: `.gitignore` (dokumen dalaman) dikomit dahulu; PRD + red team disalin setempat ke `docs/` (diabaikan git);
-  rangka kit di `site/` (slug `sunclaim`, `entri=2026-codegeist-2026`, servis compose `sunclaim-web`); akar Forge (`package.json`,
-  enjin rangka + 3 ujian, `scripts/semak-i18n.mjs`, `scripts/gerbang-ujian.sh`); ADR 0001–0009; `jadual_projek` entri += `sunclaim`.
+- S0 siap 11 Dis (+ pembaikan penyemak): laman `site/` kini halaman menunggu Sunclaim (EN+BM, noindex melalui
+  `site/data/site.json` `indexable`, lukisan SVG sendiri); produk contoh kit dibuang. Ujian enjin mengunci tepat empat keputusan.
+  Asas: `.gitignore` dokumen dalaman dahulu; akar Forge + enjin rangka; ADR 0001–0009; `jadual_projek` entri += `sunclaim`.
 
 ## Nota dalaman (BM, keluar dari repo pada J5 ikut `gilap`)
 - Jadual empat hantaran Codegeist (RT-P2): Ratchet (`~/codegeist`, entri kembar) = Software Teams + MCP · Cutoff (`~/cutoff`) =
