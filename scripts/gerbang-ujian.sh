@@ -10,8 +10,10 @@ step "root: typecheck";     npx tsc --noEmit
 step "root: unit tests";    npx vitest run --reporter=dot
 step "root: i18n";          node scripts/semak-i18n.mjs
 if [ -f manifest.yml ]; then
-  # forge lint validates the manifest offline; it needs no login.
-  step "root: forge lint";  npx forge lint
+  step "root: manifest";    node scripts/semak-manifest.mjs
+  # forge lint needs Forge credentials once manifest.yml carries an app id; credentials never enter CI.
+  if [ -n "${FORGE_API_TOKEN:-}" ]; then step "root: forge lint"; npx forge lint
+  else printf 'root: forge lint not run (no Forge credentials here); offline manifest check above passed\n'; fi
 fi
 
 cd "$ROOT/site"
