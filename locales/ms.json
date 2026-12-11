@@ -1,0 +1,7 @@
+{
+  "app.name": "Sunclaim",
+  "decision.manufacturer_claim": "Tuntutan pengeluar",
+  "decision.installer_workmanship": "Mutu kerja pemasang",
+  "decision.out_of_warranty": "Di luar waranti",
+  "decision.needs_information": "Perlu maklumat"
+}

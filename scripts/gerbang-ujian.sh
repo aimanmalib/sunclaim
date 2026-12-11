@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Full project gate: root Forge app + engine, then the site. Runs in Depot CI (and locally when needed).
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+step() { printf '\n== %s\n' "$*"; }
+
+step "root: npm ci";        npm ci --no-audit --no-fund
+step "root: typecheck";     npx tsc --noEmit
+step "root: unit tests";    npx vitest run --reporter=dot
+step "root: i18n";          node scripts/semak-i18n.mjs
+if [ -f manifest.yml ]; then
+  # forge lint validates the manifest offline; it needs no login.
+  step "root: forge lint";  npx forge lint
+fi
+
+cd "$ROOT/site"
+step "site: npm ci";        npm ci --no-audit --no-fund
+step "site: unit tests";    npm test
+step "site: build";         npm run build
+step "site: browsers";      npx playwright install --with-deps webkit chromium
+step "site: e2e";           npm run e2e
+printf '\ngate: all steps passed\n'

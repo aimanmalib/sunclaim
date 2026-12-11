@@ -1,0 +1,7 @@
+{
+  "app.name": "Sunclaim",
+  "decision.manufacturer_claim": "Manufacturer claim",
+  "decision.installer_workmanship": "Installer workmanship",
+  "decision.out_of_warranty": "Out of warranty",
+  "decision.needs_information": "Needs information"
+}
