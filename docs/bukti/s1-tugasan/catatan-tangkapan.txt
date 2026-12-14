@@ -1,0 +1,11 @@
+S1 tangkapan pelayar — sesi:tangan-2026-codegeist-2026-202612141218, Isnin 14 Dis 2026 ~20:35–20:55 MYT (12:35–12:55 UTC), one-atlas-asus.atlassian.net, 1920x1080
+1-assignee.png  MSD-19 → klik medan Assignee: pemilih terbuka, nilai semasa «Sunclaim» (ikon ejen). Escape = tiada perubahan; REST /rest/api/3/issue/MSD-19 assignee = «Sunclaim» selepas itu.
+2-sesi-ejen.png MSD-19 → Agent sessions → «Sunclaim has finished» dikembangkan. Jawapan ejen (innerText):
+                Outcome: Needs information · Reason: The serial number SMP-INV-0001 is not registered in the system, so the installation details and warranty status cannot be verified.
+                Missing evidence: Verification of the serial number (SMP-INV-0001). Proof of installation or registration for this component. («Only visible to you»; Draft comment / Dismiss TIDAK diklik)
+3-panel.png     MSD-19 → View app actions → Sunclaim (env DEVELOPMENT 6dac1760-bde2-4c5b-ba45-da99c716bce8): panel «Sunclaim DEV — Whose warranty is this?» (empat hasil, «Sunclaim drafts the claim. A person reviews and sends it.»)
+4-surfaces.png  TIDAK DAPAT ditangkap. Rovo Studio (studio.atlassian.com, dari app switcher «Rovo Studio») → Agents → View all agents = «There aren't any Rovo agents in your organisation yet»
+                (4a-studio-senarai-ejen.png: ejen Forge tidak disenaraikan). Browse agents → cari «Sunclaim» → «Sunclaim (Jira)» = profil (4b-studio-profil-ejen.png): ABOUT Rovo agent,
+                «Forge agents built with code don't use typical knowledge sources», TOOLS «Look up solar installation», «Forge agents built with code have their instructions hidden».
+                More actions → «Edit agent» / «View full profile» diklik (koordinat + DOM) = tiada navigasi, tiada tab baharu. Tiada halaman «Configuration > Surfaces» untuk ejen Forge yang tercapai dari Studio.
+Fail ini TIDAK dikomit oleh sesi tangan (repo sunclaim baca sahaja).
