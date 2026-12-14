@@ -18,6 +18,7 @@ describe('manifest', () => {
       en['manifest.starter_lookup'],
     ]);
     const lookup = m.action.find((a: { key: string }) => a.key === 'lookup-installation');
+    expect(lookup.actionVerb).toBe('GET');
     expect(lookup.name).toBe(en['manifest.action_lookup_name']);
     expect(lookup.description).toBe(en['manifest.action_lookup_description']);
     expect(lookup.inputs.serialNumber.title).toBe(en['manifest.input_serial_title']);
