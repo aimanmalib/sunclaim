@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { expectFloor, watch } from "./helpers";
+import { expectFloor, HOLDING, PREVIEW_TOKEN, PUBLIC, watch } from "./helpers";
 
 // Visual floor, measured not eyeballed: no horizontal overflow (also at 320 px, also in the long language),
 // every tappable thing at least 44 px, a clean console, on every page and in every state a judge can reach.
-const PAGES = ["/"];
+// Each page in both modes: the holding page and the public site (the preview shows the public site's page).
+const PAGES = [`${HOLDING}/`, `${PUBLIC}/`, `${HOLDING}/?preview=${PREVIEW_TOKEN}`];
 const NARROW = { width: 320, height: 640 };
 
 for (const path of PAGES) {

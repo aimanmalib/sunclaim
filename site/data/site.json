@@ -1,6 +1,10 @@
 {
-  "_note": "Content settings of the public site. Outcome ids match engine/index.ts DECISIONS; their labels live in messages/*.json. indexable stays false until the public switch (site.publicAt) is built.",
-  "indexable": false,
-  "outcomes": ["manufacturer_claim", "installer_workmanship", "out_of_warranty", "needs_information"],
+  "_note": "Content settings of the public site. Outcome ids match engine/index.ts DECISIONS; their labels live in messages/*.json. When the site goes public is kit.config.json publicAt (lib/launch.ts).",
+  "outcomes": [
+    "manufacturer_claim",
+    "installer_workmanship",
+    "out_of_warranty",
+    "needs_information"
+  ],
   "faultyPanel": 1
 }

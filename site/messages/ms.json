@@ -3,6 +3,10 @@
     "title": "{name} | Waranti siapa untuk kerosakan ini?",
     "description": "{name} ialah app Jira untuk pasukan servis pemasang solar. Ia menentukan waranti siapa yang terpakai bagi sesuatu kerosakan, menyenaraikan bukti yang tiada dan menderaf pek tuntutan. Akan datang."
   },
+  "holdingMeta": {
+    "title": "{name} | Dilancarkan {day}",
+    "description": "{name} ialah app Jira untuk pasukan servis solar, dibina untuk {event}. Halaman penuh dibuka pada {date}."
+  },
   "nav": {
     "skip": "Langkau ke kandungan",
     "home": "Laman utama {name}",
@@ -21,6 +25,27 @@
     "statusDetail": "Sedang dibina untuk {event}.",
     "routes": "Setiap laporan kerosakan berakhir dengan satu daripada empat jawapan.",
     "person": "Manusia sentiasa menyemak draf dan menghantar tuntutan. {name} tidak pernah menghantar apa-apa."
+  },
+  "holding": {
+    "status": "Dilancarkan {day}",
+    "title": "App Jira untuk pasukan servis solar.",
+    "lead": "{name} sedang dibina untuk {event}. Halaman penuh, video demo dan pautan pemasangan dibuka di sini pada {date}.",
+    "launchTitle": "Dilancarkan {day}",
+    "launchBody": "Sehingga itu alamat ini hanya memaparkan halaman ini. Kembali pada {date} untuk demo, panduan juri dan pautan pemasangan."
+  },
+  "about": {
+    "forgeTitle": "Dibina atas Atlassian Forge",
+    "forgeBody": "{name} berjalan di dalam Jira atas Atlassian Forge, platform yang Atlassian sediakan untuk app. Ia tidak memerlukan pelayan sendiri dan tidak memanggil sebarang servis luar.",
+    "whoTitle": "Untuk siapa",
+    "whoBody": "Pasukan servis syarikat pemasang solar yang mengendalikan laporan kerosakan dalam Jira dan menentukan langkah seterusnya bagi setiap satu.",
+    "sourceTitle": "Kod sumber dan lesen",
+    "sourceBody": "Kod sumber dibuka di bawah lesen MIT mulai hari pelancaran. Pemasangan, jenama dan terma waranti dalam demo ialah terma contoh rekaan."
+  },
+  "how": {
+    "title": "Cara ia berfungsi",
+    "report": "Laporan kerosakan tiba dalam Jira dengan nombor siri atau pemasangan.",
+    "decide": "{name} mencari komponen yang dipasang serta tarikhnya dan menyemaknya dengan terma waranti yang pasukan anda simpan dalam app.",
+    "draft": "Ia menunjukkan waranti siapa yang terpakai, bukti yang masih tiada dan draf pek tuntutan. Manusia menyemak draf dan menghantar tuntutan."
   },
   "scene": {
     "label": "Panel solar di atas bumbung di bawah matahari. Satu panel retak."

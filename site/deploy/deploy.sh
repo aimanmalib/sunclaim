@@ -30,7 +30,11 @@ main() {
   say()    { printf '\033[1m> %s\033[0m\n' "$*"; }
   warn()   { printf '\033[31mx %s\033[0m\n' "$*" >&2; }
   notify() { [ -x "$NOTIFY_BIN" ] && "$NOTIFY_BIN" "$SITE_ID ($HOST): $1" "${2:-info}" >/dev/null 2>&1 || true; }
-  up()     { IMAGE_TAG="$1" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
+  up()     { IMAGE_TAG="$1" PREVIEW_TOKEN="$(cat "$TOKEN_FILE")" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
+  # The preview link's token (lib/launch.ts): a 0600 file next to this script, ignored by git, made once.
+  local TOKEN_FILE="$ROOT/deploy/preview.token"
+  if [ ! -s "$TOKEN_FILE" ]; then (umask 077; openssl rand -hex 24 > "$TOKEN_FILE"); fi
+  chmod 600 "$TOKEN_FILE"
   code()   { curl -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
 
   # Image cleaners delete images that no container uses, which silently breaks --rollback.

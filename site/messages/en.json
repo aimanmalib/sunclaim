@@ -3,6 +3,10 @@
     "title": "{name} | Whose warranty is this fault?",
     "description": "{name} is a Jira app for solar installer service teams. It decides whose warranty applies to a fault, lists the missing evidence and drafts the claim pack. Coming soon."
   },
+  "holdingMeta": {
+    "title": "{name} | Launching {day}",
+    "description": "{name} is a Jira app for solar service teams, built for {event}. The full page opens on {date}."
+  },
   "nav": {
     "skip": "Skip to content",
     "home": "{name} home",
@@ -21,6 +25,27 @@
     "statusDetail": "In development for {event}.",
     "routes": "Every fault report ends in one of four answers.",
     "person": "A person always reviews the draft and sends the claim. {name} never submits anything."
+  },
+  "holding": {
+    "status": "Launching {day}",
+    "title": "A Jira app for solar service teams.",
+    "lead": "{name} is being built for {event}. The full page, the demo video and the install link open here on {date}.",
+    "launchTitle": "Launching {day}",
+    "launchBody": "Until then this address shows only this page. Come back on {date} for the demo, the guide for judges and the install link."
+  },
+  "about": {
+    "forgeTitle": "Built on Atlassian Forge",
+    "forgeBody": "{name} runs inside Jira on Atlassian Forge, the platform Atlassian provides for apps. It needs no server of its own and calls no outside service.",
+    "whoTitle": "Who it is for",
+    "whoBody": "Service teams at solar installers who handle fault reports in Jira and decide what happens next with each one.",
+    "sourceTitle": "Source and licence",
+    "sourceBody": "The source code is public under the MIT licence from launch day. Installations, brands and warranty terms in the demo are fictional sample terms."
+  },
+  "how": {
+    "title": "How it works",
+    "report": "A fault report arrives in Jira with a serial number or an installation.",
+    "decide": "{name} looks up the installed parts and their dates and checks them against the warranty terms your team keeps in the app.",
+    "draft": "It shows whose warranty applies, the evidence still missing and a draft claim pack. A person reviews the draft and sends the claim."
   },
   "scene": {
     "label": "Rooftop solar panels under the sun. One panel is cracked."

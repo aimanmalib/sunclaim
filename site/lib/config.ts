@@ -10,6 +10,10 @@ export const config = kit as {
   slides: string;
   video: string;
   event: string;
+  /** ISO time the full site goes public (holding page and noindex until then). See lib/launch.ts. */
+  publicAt: string;
+  /** IANA time zone the launch date is shown in. */
+  launchZone: string;
   defaultLocale: string;
   locales: string[];
   theme: "light" | "dark";
@@ -20,9 +24,8 @@ export const config = kit as {
 /** Public address. KIT_URL overrides kit.config.json for local checks and previews; production reads the file. */
 export const siteUrl = (process.env.KIT_URL || config.url).replace(/\/$/, "");
 
-/** Content settings of the public site (data/site.json): which outcomes to show, which panel is the faulty one, indexing. */
+/** Content settings of the public site (data/site.json): which outcomes to show, which panel is the faulty one. */
 export const site = raw as {
-  indexable: boolean;
   outcomes: string[];
   faultyPanel: number;
 };

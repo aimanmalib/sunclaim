@@ -8,6 +8,12 @@ export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
 export const site = read("data/site.json");
 
+// The two servers of playwright.config.ts: before publicAt (holding page, preview by token) and after it (public).
+const PORT = Number(process.env.E2E_PORT ?? 4317);
+export const HOLDING = `http://127.0.0.1:${PORT}`;
+export const PUBLIC = `http://127.0.0.1:${PORT + 1}`;
+export const PREVIEW_TOKEN = "e2e-preview-token-0123456789abcdef";
+
 /** Fill `{name}`-style placeholders the way lib/i18n.ts does. */
 export const fill = (text: string, vars: Record<string, string | number> = {}) => {
   const all: Record<string, string | number> = { name: config.name, event: config.event, ...vars };
