@@ -3,6 +3,8 @@
 ## MULA DI SINI
 - **Langkah seterusnya** (PELAN hos, peraturan susunan masa): jam > Sel 15 Dis 12:00 MYT dan J1 belum ✅ → **J1** (rangka pakej
   juri dari tangkapan SEMASA: panel dev + laman pratonton) kemudian **J1e** (item Sunclaim dalam `hantar.json`); S2 menyusul.
+- README (bahagian J5 awal) ✅ 16 Dis `e35f239`: `README.md` + `README.ms.md`, gambar `docs/images/` (potongan bukti panel MSD-19 +
+  halaman menunggu; logo = `site/app/icon.svg`). `gilap readme ~/sunclaim` LULUS ⚠3. Baki J5: pautan video/dek, keluarkan nota agen dari git.
 - W1 + W1h ✅ 16 Dis: `https://sunclaim.sasateguh.com` = halaman menunggu (noindex, 4 `<h2>`, tanda jenama, og/favicon) sehingga
   `site/kit.config.json` `publicAt` (Sel 22 Dis 04:00 MYT); laman penuh = `/?preview=<token>` (token `site/deploy/preview.token`
   0600, diabaikan git; kuki simpan SHA-256). Deploy `v0.1.1` (undur `site/deploy/deploy.sh --rollback` → v0.1.0). `meta-awam` LULUS;
