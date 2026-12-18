@@ -12,7 +12,8 @@
   undur bila separuh gagal) / Remove sample (satu dialog, senarai kunci; work item yang Jira enggan padam disimpan + dinamakan).
   Skop baharu `write:jira-work`. `docs/JUDGES.md` jadual DIJANA melalui panel (`bash scripts/jana-contoh.sh`; ujian 5/5 + 4
   keputusan). ADR 0017. Ujian root 161. Deploy dev v3 (`--approve MAJOR_VERSION_RULE`) + `forge install --upgrade` one-atlas-asus
-  = Up-to-date (skop read+write diterima). Tab admin + panel BELUM dirender di tapak — E5h tangkap (EN + BM) + tekan Load/Remove.
+  = Up-to-date (skop read+write diterima). Pembaikan penyemak `440e5fb`: Load sample kini mencipta laporan dalam bahasa Jira admin
+  (tab hantar `context.locale`; resolver jatuh ke `context.locale` — `loadRequest`), ujian BM 5/5; deploy dev `440e5fb`. Tab admin + panel BELUM dirender di tapak — E5h tangkap (EN + BM) + tekan Load/Remove.
 - E3 ✅ 18 Dis `ef4b820` `ef0a3e9` `226c4b1`: panel membaca work item (REST Jira `asUser`, skop baharu `read:jira-work`) →
   `engine/report-text.ts` (baris berlabel; siri tanpa label hanya bila ada dalam daftar) → `routeClaim`; pilihan punca + tanda bukti
   disimpan KVS `report:<KEY>` (`src/answers.ts`); draf `engine/claim-pack.ts` untuk 4 keputusan (EN/BM, dialog boleh sunting, tiada
