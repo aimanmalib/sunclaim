@@ -1,5 +1,6 @@
 // Rovo actions. Each returns structured data so any agent (not only Sunclaim) can reuse it.
 import { DECISIONS } from '../engine/index';
+import { rovoActions, type ActionContext, type ActionPayload } from './rovo-actions';
 import { findInstallationBySerial, normaliseSerial } from './storage';
 
 export interface LookupPayload {
@@ -30,3 +31,20 @@ export async function lookupInstallation(payload: LookupPayload): Promise<Lookup
   console.log('lookup-installation', JSON.stringify({ issueKey: payload?.context?.jira?.issueKey ?? null, found: result.found }));
   return result;
 }
+
+type Named = 'routeClaim' | 'listMissingEvidence' | 'draftClaimPack' | 'recordDecision';
+
+/** Forge entry point for one routing action: runs it and logs the work item and decision (never the report text). */
+function entry(action: string, name: Named) {
+  return async (payload: ActionPayload, context?: ActionContext) => {
+    const result = await rovoActions()[name](payload, context);
+    const r = result as { ok: boolean; issueKey?: unknown; decision?: unknown; error?: unknown };
+    console.log(action, JSON.stringify({ issueKey: r.issueKey ?? null, ok: r.ok, decision: r.decision ?? null, error: r.error ?? null }));
+    return result;
+  };
+}
+
+export const routeClaimAction = entry('route-claim', 'routeClaim');
+export const listMissingEvidenceAction = entry('list-missing-evidence', 'listMissingEvidence');
+export const draftClaimPackAction = entry('draft-claim-pack', 'draftClaimPack');
+export const recordDecisionAction = entry('record-decision', 'recordDecision');

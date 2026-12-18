@@ -24,13 +24,30 @@ describe('manifest', () => {
     expect(lookup.description).toBe(en['manifest.action_lookup_description']);
     expect(lookup.inputs.serialNumber.title).toBe(en['manifest.input_serial_title']);
     expect(lookup.inputs.serialNumber.description).toBe(en['manifest.input_serial_description']);
+    const named: Record<string, string> = { 'route-claim': 'route', 'list-missing-evidence': 'missing', 'draft-claim-pack': 'draft', 'record-decision': 'record' };
+    const inputKey: Record<string, string> = { issueKey: 'issue', serialNumber: 'serial', reportedOn: 'reported', faultCause: 'cause', language: 'language', confirmed: 'confirmed' };
+    for (const [key, label] of Object.entries(named)) {
+      const action = m.action.find((a: { key: string }) => a.key === key);
+      expect(action.name).toBe(en[`manifest.action_${label}_name` as keyof typeof en]);
+      expect(action.description).toBe(en[`manifest.action_${label}_description` as keyof typeof en]);
+      for (const [input, def] of Object.entries(action.inputs as Record<string, { title: string; description: string }>)) {
+        expect(def.title).toBe(en[`manifest.input_${inputKey[input]}_title` as keyof typeof en]);
+        expect(def.description).toBe(en[`manifest.input_${inputKey[input]}_description` as keyof typeof en]);
+      }
+    }
   });
 
-  it('has no outbound network, no agent connector and only read verbs so far', () => {
+  it('gives the agent all five actions; only record-decision changes Jira and it needs a confirmation input', () => {
+    expect([...m['rovo:agent'][0].actions].sort()).toEqual(['draft-claim-pack', 'list-missing-evidence', 'lookup-installation', 'record-decision', 'route-claim']);
+    for (const action of m.action) expect(action.actionVerb).toBe(action.key === 'record-decision' ? 'UPDATE' : 'GET');
+    const record = m.action.find((a: { key: string }) => a.key === 'record-decision');
+    expect(record.inputs.confirmed).toMatchObject({ type: 'boolean', required: true });
+  });
+
+  it('has no outbound network and no agent connector', () => {
     expect(manifest.permissions?.external).toBeUndefined();
     expect(m['rovo:agentConnector']).toBeUndefined();
     expect(JSON.stringify(manifest)).not.toMatch(/external\.fetch|api\.openai|anthropic|llm/i);
-    for (const action of m.action) expect(action.actionVerb).toBe('GET');
   });
 
   it('asks only for app storage and work item access (the panel reads the report; the admin loads and removes the sample)', () => {

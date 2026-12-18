@@ -29,6 +29,10 @@ modules:
         - Look up the installation for serial number
       actions:
         - lookup-installation
+        - route-claim
+        - list-missing-evidence
+        - draft-claim-pack
+        - record-decision
   action:
     - key: lookup-installation
       name: Look up solar installation
@@ -43,6 +47,120 @@ modules:
           required: true
           description: Serial number of the panel, inverter or battery named in the fault
             report.
+    - key: route-claim
+      name: "Route a solar warranty claim"
+      function: route-claim-fn
+      actionVerb: GET
+      description: "Decides whose warranty covers a solar fault report: Manufacturer claim, Installer workmanship, Out of warranty or Needs information. Reads the Jira work item when a key is given or open, and returns the reasons, warranty end dates and missing evidence."
+      inputs:
+        issueKey:
+          title: "Work item key"
+          type: string
+          required: false
+          description: "Key of the Jira work item with the fault report, for example SUN-12. Leave empty to use the work item the conversation is about."
+        serialNumber:
+          title: "Serial number"
+          type: string
+          required: false
+          description: "Serial number of the panel, inverter or battery named in the fault report."
+        reportedOn:
+          title: "Report date"
+          type: string
+          required: false
+          description: "Day the fault was reported, as YYYY-MM-DD, only when the person states it."
+        faultCause:
+          title: "Fault cause"
+          type: string
+          required: false
+          description: "product, installation or unknown, only when the person states it."
+        language:
+          title: "Language"
+          type: string
+          required: false
+          description: "Language for the returned text: en or ms."
+    - key: list-missing-evidence
+      name: "List missing claim evidence"
+      function: missing-evidence-fn
+      actionVerb: GET
+      description: "Lists the facts and evidence still missing before a solar warranty claim can be sent, with the decision they belong to."
+      inputs:
+        issueKey:
+          title: "Work item key"
+          type: string
+          required: false
+          description: "Key of the Jira work item with the fault report, for example SUN-12. Leave empty to use the work item the conversation is about."
+        serialNumber:
+          title: "Serial number"
+          type: string
+          required: false
+          description: "Serial number of the panel, inverter or battery named in the fault report."
+        reportedOn:
+          title: "Report date"
+          type: string
+          required: false
+          description: "Day the fault was reported, as YYYY-MM-DD, only when the person states it."
+        faultCause:
+          title: "Fault cause"
+          type: string
+          required: false
+          description: "product, installation or unknown, only when the person states it."
+        language:
+          title: "Language"
+          type: string
+          required: false
+          description: "Language for the returned text: en or ms."
+    - key: draft-claim-pack
+      name: "Draft a solar claim pack"
+      function: draft-claim-pack-fn
+      actionVerb: GET
+      description: "Drafts the message for the decision (claim to the manufacturer, workmanship job, customer notice or information request) for a person to review and send. Sends nothing."
+      inputs:
+        issueKey:
+          title: "Work item key"
+          type: string
+          required: false
+          description: "Key of the Jira work item with the fault report, for example SUN-12. Leave empty to use the work item the conversation is about."
+        serialNumber:
+          title: "Serial number"
+          type: string
+          required: false
+          description: "Serial number of the panel, inverter or battery named in the fault report."
+        reportedOn:
+          title: "Report date"
+          type: string
+          required: false
+          description: "Day the fault was reported, as YYYY-MM-DD, only when the person states it."
+        faultCause:
+          title: "Fault cause"
+          type: string
+          required: false
+          description: "product, installation or unknown, only when the person states it."
+        language:
+          title: "Language"
+          type: string
+          required: false
+          description: "Language for the returned text: en or ms."
+    - key: record-decision
+      name: "Record the warranty decision on the work item"
+      function: record-decision-fn
+      actionVerb: UPDATE
+      description: "Adds the warranty decision as a comment on the Jira work item and assigns it back to its reporter. Call it only after the person has confirmed, with confirmed set to true."
+      inputs:
+        issueKey:
+          title: "Work item key"
+          type: string
+          required: false
+          description: "Key of the Jira work item with the fault report, for example SUN-12. Leave empty to use the work item the conversation is about."
+        confirmed:
+          title: "Confirmed by the person"
+          type: boolean
+          required: true
+          description: "true only after the person has said yes to recording the decision on this work item."
+        language:
+          title: "Language"
+          type: string
+          required: false
+          description: "Language for the returned text: en or ms."
   function:
     - key: resolver
       handler: index.handler
@@ -50,6 +168,14 @@ modules:
       handler: index.adminHandler
     - key: lookup-installation-fn
       handler: index.lookupInstallation
+    - key: route-claim-fn
+      handler: index.routeClaimAction
+    - key: missing-evidence-fn
+      handler: index.listMissingEvidenceAction
+    - key: draft-claim-pack-fn
+      handler: index.draftClaimPackAction
+    - key: record-decision-fn
+      handler: index.recordDecisionAction
 resources:
   - key: panel
     path: src/frontend/index.tsx
