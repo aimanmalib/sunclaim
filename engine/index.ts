@@ -16,3 +16,8 @@ export type Decision = (typeof DECISIONS)[number];
 export function isDecision(value: unknown): value is Decision {
   return typeof value === 'string' && (DECISIONS as readonly string[]).includes(value);
 }
+
+export * from './dates';
+export * from './terms';
+export * from './route';
+export { renderRoutingDoc } from './routing-doc';

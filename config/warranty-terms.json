@@ -1,0 +1,78 @@
+{
+  "label": "sample terms",
+  "note": "Fictional brands and warranty periods for demonstration only. They are not any real manufacturer's terms. Replace them on the admin page with the terms in your own supplier documents.",
+  "timeZone": "Asia/Kuala_Lumpur",
+  "componentTypes": [
+    "panel",
+    "inverter",
+    "battery"
+  ],
+  "faultCauses": [
+    "product",
+    "installation",
+    "unknown"
+  ],
+  "evidence": [
+    "fault_photos",
+    "serial_label_photo",
+    "proof_of_purchase",
+    "commissioning_report",
+    "monitoring_export",
+    "error_code_log",
+    "installer_inspection",
+    "string_test_results"
+  ],
+  "workmanship": {
+    "months": 60,
+    "evidence": [
+      "fault_photos",
+      "installer_inspection",
+      "commissioning_report"
+    ]
+  },
+  "terms": [
+    {
+      "componentType": "panel",
+      "brand": "Arunel",
+      "productMonths": 144,
+      "evidence": [
+        "fault_photos",
+        "serial_label_photo",
+        "proof_of_purchase",
+        "string_test_results"
+      ]
+    },
+    {
+      "componentType": "panel",
+      "brand": "Ostrid",
+      "productMonths": 120,
+      "evidence": [
+        "fault_photos",
+        "serial_label_photo",
+        "proof_of_purchase"
+      ]
+    },
+    {
+      "componentType": "inverter",
+      "brand": "Quillox",
+      "productMonths": 60,
+      "evidence": [
+        "serial_label_photo",
+        "proof_of_purchase",
+        "error_code_log",
+        "monitoring_export"
+      ]
+    },
+    {
+      "componentType": "battery",
+      "brand": "Vantrel",
+      "productMonths": 120,
+      "evidence": [
+        "serial_label_photo",
+        "proof_of_purchase",
+        "commissioning_report",
+        "monitoring_export"
+      ]
+    }
+  ]
+}
