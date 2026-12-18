@@ -1,11 +1,17 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: E5** (tindakan Rovo × 4 + ejen): `route-claim`, `list-missing-evidence`, `draft-claim-pack` (GET)
-  di sebelah `lookup-installation`; teras = `panelApi().assess` (`src/panel.ts`) — ia mengambil kunci work item; tindakan juga
-  perlu terima siri + tarikh + punca terus. Soalan skrip ejen sudah tertulis dalam `docs/JUDGES.md` §4 (kunci R1/R4 + siri
-  QX-50-0007) — E5 mesti menjawabnya. Susunan #8657: E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u
-  Ahd 20 Dis 20:00 MYT.
+- **Langkah seterusnya: E5h** (gerbang teras, [hos]): `forge deploy -e development` sudah 3.2.0 (E5); buktikan laluan E2→E3→E4 hujung
+  ke hujung melalui REST Jira + `forge logs`, rekod butir wakil (a) ikut `docs/JUDGES.md` → `docs/bukti/teras/` (EN + BM, tekan
+  Load/Remove, panel) dan (b) aliran ejen: assign work item contoh kepada Sunclaim (ADR 0011) + 3 soalan skrip JUDGES §4 →
+  `docs/bukti/ejen/`; log tindakan dicari dengan `forge logs | grep -E "route-claim|record-decision"`. Susunan #8657 selepas itu:
+  J2 → N10u (Ahd 20 Dis 20:00 MYT) → J3 → J7 → J1e → L1 → J5 → J8.
+- E5 ✅ 18 Dis `873628e` `296d680` `7b682be` `d81bbbc`: tindakan `route-claim`, `list-missing-evidence`, `draft-claim-pack` (GET) +
+  `record-decision` (UPDATE, input wajib `confirmed` = true; komen keputusan + serah semula kepada pelapor) dalam `src/rovo-actions.ts`
+  atas `panelApi().assess` (fakta yang orang sebut dalam chat menindih teks laporan; tiada work item = fakta sahaja). Ejen = 5
+  tindakan, prompt dikemas (`resources/agent/prompt.md`). Teks EN/BM `action.*` `comment.*` `manifest.*`. ADR 0018. Ujian root 186
+  (rovo-actions 22). Deploy dev 3.2.0 (minor, tiada skop baharu), `forge lint` 0, install one-atlas-asus Up-to-date
+  (`docs/bukti/e5/deploy.md`). Belum diukur di tapak: perbualan ejen yang memanggil tindakan baharu (E5h).
 - E4 ✅ 18 Dis `33a3f9e` `d116d5f` `64655b5` `935d006`: `config/sample-data.json` (6 pemasangan + 5 laporan EN/BM, tarikh
   berlabel) → keputusan MC · IW · OOW · NI (tiga penanggung) · OOW (kerja pasang tamat, panel masih berwaranti). Tab admin
   «Sample data» (`src/sample.ts`, `src/jira-write.ts`, `sample-tab.tsx`): pilih projek → Load sample (rekod `sample:loaded`,
