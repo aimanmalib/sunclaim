@@ -1,8 +1,14 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: E2** (daftar pemasangan KVS ikut ADR 0012 + `jira:adminPage` mengedit terma; ujian resolver storan) — susunan
-  #8657: N10 ✅ → E1 ✅ → E2 → E3 → E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- **Langkah seterusnya: E3** (panel work item: baca siri / tarikh / punca dari medan + teks, `register.getTerms()` + `register.findInstallationBySerial()`
+  dari `src/storage.ts` → `routeClaim`, papar keputusan + sebab + bukti hilang + «Draft claim pack»; ujian resolver panel) — susunan
+  #8657: N10 ✅ → E1 ✅ → E2 ✅ → E3 → E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- E2 ✅ 18 Dis: `src/storage.ts` kelas `Register` (KVS boleh suntik; kunci ADR 0012), `engine/installation.ts` (`checkInstallation`, kod
+  masalah → `admin.problem.*`), `src/admin.ts` + `src/admin-resolvers.ts` (fungsi Forge `admin-resolver` berasingan), halaman admin
+  `src/frontend/admin.tsx` + `src/frontend/admin/` (tab terma: draf → «Save terms»; tab pemasangan: daftar / sunting / buang dengan
+  dialog). ADR 0015. Ujian baharu: storan 12, admin 4, enjin pemasangan 8, draf 9, manifest +1. Halaman admin BELUM dirender di
+  tapak — E5h (deploy development) mesti menangkapnya (`docs/bukti/teras/`), termasuk BM.
 - E1 ✅ 18 Dis `61de4c7` + `27eed6d`: `engine/{dates,terms,route,routing-doc}.ts`, `config/warranty-terms.json` (jenama fiksyen
   Arunel/Ostrid/Quillox/Vantrel, `sample terms`; carian web: tiada pengeluar solar bernama begitu), `docs/ROUTING.md` DIJANA
   (`bash scripts/jana-routing.sh`; ujian «basi = merah»), ADR 0014. Ujian enjin 56 (dates 8 · terms 12 · route 34 · doc 2), jumlah
