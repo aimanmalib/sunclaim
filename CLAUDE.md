@@ -13,6 +13,7 @@ evidence, and drafts a claim pack. A person sends the claim; the app never submi
 
 ## Commands (Node 22)
 - `npm ci` · `npx tsc --noEmit` · `npx vitest run` · `node scripts/semak-i18n.mjs` · `npx forge lint` (once `manifest.yml` exists)
+- `bash scripts/jana-routing.sh` regenerates `docs/ROUTING.md` after any change to `engine/route.ts` or `config/warranty-terms.json`.
 - Full gate (root + site, including site build and Playwright): `bash scripts/gerbang-ujian.sh` — runs in CI.
 
 ## Rules
