@@ -23,7 +23,7 @@ export const TERMS_KEY = 'terms:active';
 export type TermsSource = 'default' | 'admin';
 export type SaveInstallationResult = { ok: true; installation: Installation } | { ok: false; problems: InstallationProblem[] };
 
-const forgeStore: KeyValueStore = {
+export const forgeStore: KeyValueStore = {
   get: (key) => kvs.get(key),
   set: (key, value) => kvs.set(key, value as never),
   delete: (key) => kvs.delete(key),
