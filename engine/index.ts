@@ -25,3 +25,4 @@ export { renderRoutingDoc } from './routing-doc';
 export * from './text';
 export * from './report-text';
 export * from './claim-pack';
+export * from './sample';

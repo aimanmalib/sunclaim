@@ -1,0 +1,164 @@
+{
+  "note": "Sample installations and fault reports for the admin page's \"Load sample\" button and docs/JUDGES.md. Sites, brands, serial numbers and warranty terms are fictional (\"sample terms\"). Every report names its report date, so the decisions do not depend on the day the sample is loaded.",
+  "installations": [
+    {
+      "ref": "A",
+      "site": "Sample site A, terrace house, 6 kW",
+      "installedOn": "2023-04-12",
+      "components": [
+        { "type": "panel", "brand": "Arunel", "model": "AR-410 (sample)", "serialNumber": "AR-24-0101" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-5 (sample)", "serialNumber": "QX-50-0012" }
+      ]
+    },
+    {
+      "ref": "B",
+      "site": "Sample site B, bungalow, 8 kW",
+      "installedOn": "2019-06-03",
+      "components": [
+        { "type": "panel", "brand": "Ostrid", "model": "OS-380 (sample)", "serialNumber": "OS-19-0420" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-8 (sample)", "serialNumber": "QX-50-0007" }
+      ]
+    },
+    {
+      "ref": "C",
+      "site": "Sample site C, shop lot, 10 kW with battery",
+      "installedOn": "2024-09-20",
+      "components": [
+        { "type": "panel", "brand": "Ostrid", "model": "OS-430 (sample)", "serialNumber": "OS-24-0033" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-10H (sample)", "serialNumber": "QX-50-0108" },
+        { "type": "battery", "brand": "Vantrel", "model": "VT-10 (sample)", "serialNumber": "VT-10-0045" }
+      ]
+    },
+    {
+      "ref": "D",
+      "site": "Sample site D, semi-detached house, 5 kW",
+      "installedOn": "2022-02-14",
+      "components": [
+        { "type": "panel", "brand": "Arunel", "model": "AR-400 (sample)", "serialNumber": "AR-22-0310" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-5 (sample)", "serialNumber": "QX-50-0051" }
+      ]
+    },
+    {
+      "ref": "E",
+      "site": "Sample site E, double-storey house, 9 kW with battery",
+      "installedOn": "2025-05-08",
+      "components": [
+        { "type": "panel", "brand": "Arunel", "model": "AR-430 (sample)", "serialNumber": "AR-25-0702" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-10H (sample)", "serialNumber": "QX-50-0230" },
+        { "type": "battery", "brand": "Vantrel", "model": "VT-10 (sample)", "serialNumber": "VT-10-0119" }
+      ]
+    },
+    {
+      "ref": "F",
+      "site": "Sample site F, small factory roof, 30 kW",
+      "installedOn": "2020-11-30",
+      "components": [
+        { "type": "panel", "brand": "Ostrid", "model": "OS-400 (sample)", "serialNumber": "OS-20-0815" },
+        { "type": "inverter", "brand": "Quillox", "model": "QX-30 (sample)", "serialNumber": "QX-50-0019" }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "ref": "R1",
+      "en": {
+        "summary": "Battery will not hold a charge overnight",
+        "lines": [
+          "The customer says the battery is empty by 9 pm since last week. Monitoring shows the battery stops charging at 40 %.",
+          "Serial number: VT-10-0045",
+          "Cause: product defect, the battery management system reports a cell fault",
+          "Reported on: 2026-11-24"
+        ]
+      },
+      "ms": {
+        "summary": "Bateri tidak menyimpan cas pada waktu malam",
+        "lines": [
+          "Pelanggan berkata bateri kosong menjelang 9 malam sejak minggu lepas. Pemantauan menunjukkan bateri berhenti dicas pada 40 %.",
+          "Nombor siri: VT-10-0045",
+          "Punca: kecacatan produk, sistem pengurusan bateri melaporkan kerosakan sel",
+          "Tarikh lapor: 2026-11-24"
+        ]
+      }
+    },
+    {
+      "ref": "R2",
+      "en": {
+        "summary": "Water inside the DC isolator after heavy rain",
+        "lines": [
+          "The technician found water in the rooftop DC isolator box. The cable gland was left open when the system was installed.",
+          "Serial number: QX-50-0230",
+          "Cause: installation, cable gland not sealed",
+          "Reported on: 2026-11-27"
+        ]
+      },
+      "ms": {
+        "summary": "Air masuk ke dalam pemencil DC selepas hujan lebat",
+        "lines": [
+          "Juruteknik menemui air dalam kotak pemencil DC di atas bumbung. Kelenjar kabel dibiarkan terbuka semasa sistem dipasang.",
+          "Nombor siri: QX-50-0230",
+          "Punca: pemasangan, kelenjar kabel tidak dimeterai",
+          "Tarikh lapor: 2026-11-27"
+        ]
+      }
+    },
+    {
+      "ref": "R3",
+      "en": {
+        "summary": "Inverter shows an earth fault and produces nothing",
+        "lines": [
+          "The inverter display shows an earth fault code every morning and the system produces no power.",
+          "Serial number: QX-50-0007",
+          "Cause: product, internal fault in the inverter",
+          "Reported on: 2026-11-30"
+        ]
+      },
+      "ms": {
+        "summary": "Penyongsang menunjukkan kerosakan bumi dan tidak menjana kuasa",
+        "lines": [
+          "Paparan penyongsang menunjukkan kod kerosakan bumi setiap pagi dan sistem tidak menjana kuasa.",
+          "Nombor siri: QX-50-0007",
+          "Punca: produk, kerosakan dalaman penyongsang",
+          "Tarikh lapor: 2026-11-30"
+        ]
+      }
+    },
+    {
+      "ref": "R4",
+      "en": {
+        "summary": "Output down by about a third since October",
+        "lines": [
+          "Monthly output has dropped by about a third since October. It could be the panels (AR-24-0101), the inverter (QX-50-0012) or the roof wiring. Nobody has been on the roof yet.",
+          "Reported on: 2026-12-01"
+        ]
+      },
+      "ms": {
+        "summary": "Penjanaan turun kira-kira satu pertiga sejak Oktober",
+        "lines": [
+          "Penjanaan bulanan turun kira-kira satu pertiga sejak Oktober. Puncanya mungkin panel (AR-24-0101), penyongsang (QX-50-0012) atau pendawaian bumbung. Belum ada sesiapa naik ke bumbung.",
+          "Tarikh lapor: 2026-12-01"
+        ]
+      }
+    },
+    {
+      "ref": "R5",
+      "en": {
+        "summary": "Panel string disconnected, mounting clamp worked loose",
+        "lines": [
+          "One panel string is offline. A mounting clamp worked loose and pulled a connector apart.",
+          "Serial number: OS-20-0815",
+          "Cause: installation, mounting clamp not torqued",
+          "Reported on: 2026-12-02"
+        ]
+      },
+      "ms": {
+        "summary": "Rentetan panel terputus, pengapit pemasangan longgar",
+        "lines": [
+          "Satu rentetan panel tidak berfungsi. Pengapit pemasangan menjadi longgar dan menarik penyambung terpisah.",
+          "Nombor siri: OS-20-0815",
+          "Punca: pemasangan, pengapit tidak diketatkan",
+          "Tarikh lapor: 2026-12-02"
+        ]
+      }
+    }
+  ]
+}
