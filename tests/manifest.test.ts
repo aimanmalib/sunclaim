@@ -9,6 +9,7 @@ const m = manifest.modules;
 describe('manifest', () => {
   it('keeps its labels identical to locales/en.json', () => {
     expect(m['jira:issuePanel'][0].title).toBe(en['manifest.panel_title']);
+    expect(m['jira:adminPage'][0].title).toBe(en['manifest.admin_title']);
     const agent = m['rovo:agent'][0];
     expect(agent.name).toBe(en['manifest.agent_name']);
     expect(agent.description).toBe(en['manifest.agent_description']);
@@ -32,6 +33,12 @@ describe('manifest', () => {
     for (const action of m.action) expect(action.actionVerb).toBe('GET');
   });
 
+  it('gives the admin page its own resolver function, separate from the panel', () => {
+    const admin = m['jira:adminPage'][0];
+    expect(admin.resolver.function).not.toBe(m['jira:issuePanel'][0].resolver.function);
+    expect(m.function.find((f: { key: string }) => f.key === admin.resolver.function).handler).toBe('index.adminHandler');
+  });
+
   it('lists only actions that exist and points every function at an exported handler', async () => {
     const actionKeys = new Set(m.action.map((a: { key: string }) => a.key));
     for (const key of m['rovo:agent'][0].actions) expect(actionKeys.has(key)).toBe(true);
@@ -41,5 +48,6 @@ describe('manifest', () => {
       expect(file).toBe('index');
       expect(typeof (entry as Record<string, unknown>)[name!]).toBe('function');
     }
-  });
+    // Importing the whole entry graph (Forge runtime packages) takes seconds on a busy CI host.
+  }, 30_000);
 });

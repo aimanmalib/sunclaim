@@ -9,6 +9,13 @@ modules:
       render: native
       title: Sunclaim
       icon: resource:assets;sunclaim-icon.svg
+  jira:adminPage:
+    - key: sunclaim-admin
+      resource: admin
+      resolver:
+        function: admin-resolver
+      render: native
+      title: Sunclaim
   rovo:agent:
     - key: sunclaim-agent
       name: Sunclaim
@@ -39,11 +46,15 @@ modules:
   function:
     - key: resolver
       handler: index.handler
+    - key: admin-resolver
+      handler: index.adminHandler
     - key: lookup-installation-fn
       handler: index.lookupInstallation
 resources:
   - key: panel
     path: src/frontend/index.tsx
+  - key: admin
+    path: src/frontend/admin.tsx
   - key: agent
     path: resources/agent
   - key: assets
