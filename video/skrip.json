@@ -1,0 +1,49 @@
+{
+ "_nota": "Narration for the Sunclaim film (J3), about 110 s. Every claim traces to docs/JUDGES.md, docs/ROUTING.md, config/sample-data.json, manifest.yml or the captures listed in video/SHOTS.md. sari = on-screen caption, baca = what the voice reads (only where it differs).",
+ "baris": [
+  {
+   "id": "buka",
+   "sari": "A fault report reaches a solar installer's service desk. Output is down by a third since October."
+  },
+  {
+   "id": "masalah",
+   "sari": "The panel maker, the inverter maker or the installer could pay for the fix. Someone has to decide which before a truck goes out."
+  },
+  {
+   "id": "panel",
+   "sari": "Sunclaim is a Forge app for Jira. It reads the serial number on the work item, finds the installation and checks the dates against the warranty terms. Manufacturer claim, with the reasons and the evidence still needed."
+  },
+  {
+   "id": "sebab",
+   "sari": "This report names the panels, the inverter and the roof wiring, so Sunclaim asks for the cause. Once a technician says product, the claim goes to the panel maker."
+  },
+  {
+   "id": "tamat",
+   "sari": "Here the panel warranty is still running, but a loose clamp is an installation fault and workmanship has ended. Out of warranty, with the dates."
+  },
+  {
+   "id": "draf",
+   "sari": "Tick the evidence as it arrives, then draft the claim pack. A person edits it and sends it. Sunclaim sends nothing."
+  },
+  {
+   "id": "admin",
+   "sari": "The terms live in the app, not in the code. An admin edits each period and the evidence each maker asks for. These brands and terms are fictional samples."
+  },
+  {
+   "id": "rovo",
+   "sari": "The Sunclaim agent in Rovo uses the same engine through its own actions: look up an installation, route a claim, list missing evidence, draft the pack."
+  },
+  {
+   "id": "rekod",
+   "sari": "Assign it a fault report and it decides. It writes the decision on the work item and hands it back, only after a person says yes."
+  },
+  {
+   "id": "forge",
+   "sari": "Built on Forge: a work item panel, an admin page and a Rovo agent with five actions. The app calls nothing outside the Jira site."
+  },
+  {
+   "id": "tutup",
+   "sari": "Sunclaim. Whose warranty pays, decided before anyone drives out."
+  }
+ ]
+}

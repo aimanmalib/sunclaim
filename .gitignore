@@ -20,3 +20,7 @@ site/deploy/preview.token
 # Test artefacts
 test-results/
 playwright-report/
+
+# Video work files (voice cache, raw renders)
+video/work/
+video/out/

@@ -1,0 +1,81 @@
+{
+ "_nota": "Film values (kaedah v2): length, start of each voice line (s), caption limits, {{key}} texts. Starts follow the measured voice lines (video/work/suara, 18 Dec); scene starts in index.tmpl follow these. After a change: python3 -P -E ~/hackathon/pakej video bina ~/sunclaim --semak-sahaja",
+ "tempoh": 102.8,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "tutup"
+  ]
+ },
+ "suara": [
+  {
+   "id": "buka",
+   "mula": 0.4
+  },
+  {
+   "id": "masalah",
+   "mula": 7.3
+  },
+  {
+   "id": "panel",
+   "mula": 15.6
+  },
+  {
+   "id": "sebab",
+   "mula": 29.4
+  },
+  {
+   "id": "tamat",
+   "mula": 39.7
+  },
+  {
+   "id": "draf",
+   "mula": 48.6
+  },
+  {
+   "id": "admin",
+   "mula": 57.1
+  },
+  {
+   "id": "rovo",
+   "mula": 67.9
+  },
+  {
+   "id": "rekod",
+   "mula": 77.9
+  },
+  {
+   "id": "forge",
+   "mula": 86.8
+  },
+  {
+   "id": "tutup",
+   "mula": 96.6
+  }
+ ],
+ "teks": {
+  "tajuk": "Sunclaim",
+  "slogan": "Whose warranty pays, decided before anyone drives out.",
+  "url": "sunclaim.sasateguh.com",
+  "label_ai": "",
+  "buka_tajuk": "Output down by about a third since October",
+  "buka_baris": "Panels? Inverter? Roof wiring?",
+  "t_masalah": "Who pays for the fix?",
+  "pihak_1": "Panel maker",
+  "pihak_2": "Inverter maker",
+  "pihak_3": "Installer workmanship",
+  "t_panel": "One decision on the work item",
+  "t_sebab": "Three possible causes: Sunclaim asks",
+  "t_tamat": "Product warranty running, workmanship ended",
+  "t_draf": "A draft. A person sends it.",
+  "t_admin": "Terms in the app, not in code",
+  "s_admin": "Brands and terms in the sample are fictional (sample terms).",
+  "t_rovo": "The Sunclaim agent in Rovo",
+  "t_rekod": "Written to the work item after a person says yes",
+  "t_forge": "Built on Forge",
+  "forge_1": "Jira work item panel",
+  "forge_2": "Admin page",
+  "forge_3": "Rovo agent, five actions",
+  "forge_4": "Forge storage, no outbound calls"
+ }
+}
