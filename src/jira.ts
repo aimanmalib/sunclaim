@@ -18,8 +18,9 @@ export function toWorkItem(key: string, body: unknown): WorkItem {
   const fields = ((body as { fields?: Record<string, unknown> })?.fields ?? {}) as Record<string, unknown>;
   const summary = typeof fields.summary === 'string' ? fields.summary : '';
   const description = fields.description ? adfToText(fields.description) : '';
+  const ownKey = (body as { key?: unknown })?.key;
   return {
-    key,
+    key: typeof ownKey === 'string' && ownKey ? ownKey : key,
     summary,
     text: [summary, description].filter(Boolean).join('\n'),
     created: typeof fields.created === 'string' ? fields.created : null,

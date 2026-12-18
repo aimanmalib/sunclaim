@@ -32,6 +32,13 @@ export type PanelError = { ok: false; error: 'no_issue' | 'issue_unreadable' };
 export type PanelResult = { ok: true; view: PanelView } | PanelError;
 type Assessment = { ok: true; view: PanelView; installation: Installation | null; item: WorkItem } | PanelError;
 
+/** Facts stated outside the work item (by a person in Rovo chat); each one replaces what the report text says. */
+export interface StatedFacts {
+  serialNumber?: string | null;
+  reportedOn?: string | null;
+  faultCause?: FaultCause | null;
+}
+
 export interface PanelDeps {
   register?: Register;
   answers?: AnswersStore;
@@ -56,17 +63,19 @@ export function panelApi(deps: PanelDeps = {}) {
   const fetchWorkItem = deps.fetchWorkItem ?? forgeFetch;
   const parsing = deps.parsing ?? parseReportParsing(parsingConfig);
 
-  async function assess(issueKey: string | null): Promise<Assessment> {
+  async function assess(issueKey: string | null, facts: StatedFacts = {}): Promise<Assessment> {
     if (!issueKey) return { ok: false, error: 'no_issue' };
     const item = await fetchWorkItem(issueKey);
     if (!item) return { ok: false, error: 'issue_unreadable' };
     const { terms, source } = await register.getTerms();
     const extracted = extractReport(item.text, parsing);
     const answers = await answersStore.get(issueKey, terms.evidence);
-    const found = await findInstallation(register, extracted.serials);
-    const cause = answers.cause ?? extracted.cause;
+    const candidates = facts.serialNumber ? [{ serial: facts.serialNumber, labelled: true }] : extracted.serials;
+    const found = await findInstallation(register, candidates);
+    const cause = facts.faultCause ?? answers.cause ?? extracted.cause;
+    const reportedOn = facts.reportedOn ?? extracted.reportedOn ?? item.created;
     const result = routeClaim(
-      { serialNumber: found.serial, reportedOn: extracted.reportedOn ?? item.created, faultCause: cause ?? 'unknown', evidence: answers.evidence },
+      { serialNumber: found.serial, reportedOn, faultCause: cause ?? 'unknown', evidence: answers.evidence },
       found.installation,
       terms,
     );
@@ -75,7 +84,7 @@ export function panelApi(deps: PanelDeps = {}) {
       summary: item.summary,
       result,
       site: found.installation?.site ?? null,
-      causeSource: answers.cause ? 'panel' : extracted.cause ? 'report' : 'none',
+      causeSource: facts.faultCause || answers.cause ? 'panel' : extracted.cause ? 'report' : 'none',
       reportCause: extracted.cause,
       serialSource: found.source,
       answers,
