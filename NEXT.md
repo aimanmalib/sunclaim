@@ -1,8 +1,11 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya** (PELAN hos, peraturan susunan masa): jam > Sel 15 Dis 12:00 MYT dan J1 belum ✅ → **J1** (rangka pakej
-  juri dari tangkapan SEMASA: panel dev + laman pratonton) kemudian **J1e** (item Sunclaim dalam `hantar.json`); S2 menyusul.
+- **Langkah seterusnya: E1** (enjin laluan + terma dalam `engine/` + `config/`, ≥ 30 ujian unit) — susunan pindaan pra-hantar
+  #8657: N10 ✅ → E1 → E2 → E3 → E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- N10 ✅ 18 Dis: ADR 0012 storan (KVS, kunci ikut siri + indeks tapak), ADR 0013 nama kekal «Sunclaim» (Marketplace REST
+  `count: 0`; satu produk web tidak berkaitan `sunclaim.online`), `docs/SOURCES.md` (S1 terma pengeluar, S2 energy.gov.au),
+  `docs/REKA.md`, `video/SKRIP.md` draf (≥ 90 s, PASTE §8.3).
 - README (bahagian J5 awal) ✅ 16 Dis `e35f239`: `README.md` + `README.ms.md`, gambar `docs/images/` (potongan bukti panel MSD-19 +
   halaman menunggu; logo = `site/app/icon.svg`). `gilap readme ~/sunclaim` LULUS ⚠3. Baki J5: pautan video/dek, keluarkan nota agen dari git.
 - W1 + W1h ✅ 16 Dis: `https://sunclaim.sasateguh.com` = halaman menunggu (noindex, 4 `<h2>`, tanda jenama, og/favicon) sehingga
