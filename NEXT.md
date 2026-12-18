@@ -1,10 +1,17 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J3** (video V1–V12, [hos]): rekod butir wakil senarai syot `video/SHOTS.md`, kemudian `pakej video` 90–120 s.
-  SEBELUM J3, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud → tulis
+- **Langkah seterusnya: J3b** (babak + render draf, [hos]): bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/catatan.txt`
+  wujud (butir wakil **`k-f16bfe84`**, sasaran Sab 19 Dis 18:00 MYT) → salin 01–11 ke `video/assets/` (potong kotak bila perlu),
+  tulis babak `video/index.tmpl` ikut `video/SHOTS.md` (syot yang tiada/berlainan = babak dipotong/ditulis semula, ADR 0019),
+  `pakej video bina --semak-sahaja` → render melalui `berat` (bukan hos) → `pakej video akhir` → `video/demo.mp4` + `JANA.json`.
+  Babak teks (buka, masalah, forge, tutup) boleh ditulis dahulu. Skil reka `impeccable` + `frontend-design` sebelum `index.tmpl`.
+  SEBELUM itu, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud → tulis
   `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + `UKUR_SITE=sasateguh-dev… bash scripts/ukur-tapak.sh <projek>`,
-  tanda J2 ✅, kemudian N10u (Ahd 20 Dis 20:00 MYT). Susunan #8657: N10u → J3 → J7 → J1e → L1 → J5 → J8.
+  tanda J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J7 → J1e → L1 → J5 → J8.
+- J3a 🟡 19 Dis 00:30 UTC `7f75240`: `pakej video init` + `video/skrip.json` 11 baris naratif (legasi LULUS, gaya lulus) + `suara`
+  vp (klon pemilik, cache `video/work/suara/`, diabaikan git) → `video/filem.json` masa diukur, **102.8 s**; `video/SHOTS.md`
+  (11 tangkapan PRODUCTION, perkataan wajib); ADR 0019. `index.tmpl` masih rangka enjin (8 s) — J3b.
 - J2 🟡 18 Dis 23:35 UTC: `bash scripts/forge-deploy.sh production` di `1517d6c` (lint 0, production 2.0.0) + `forge install -e
   production` one-atlas-asus = Up-to-date (dev v3 juga kekal dipasang) — `docs/bukti/j2/deploy.md`. Butir wakil terbuka:
   **`k-818f7e88`** (Sharing → baris `sunclaim` dalam `~/ops/codegeist/pautan-pasang.txt`, sasaran Sab 19 Dis 12:00) dan
