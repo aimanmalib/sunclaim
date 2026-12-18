@@ -1,8 +1,13 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: E1** (enjin laluan + terma dalam `engine/` + `config/`, ≥ 30 ujian unit) — susunan pindaan pra-hantar
-  #8657: N10 ✅ → E1 → E2 → E3 → E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- **Langkah seterusnya: E2** (daftar pemasangan KVS ikut ADR 0012 + `jira:adminPage` mengedit terma; ujian resolver storan) — susunan
+  #8657: N10 ✅ → E1 ✅ → E2 → E3 → E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- E1 ✅ 18 Dis `61de4c7` + `27eed6d`: `engine/{dates,terms,route,routing-doc}.ts`, `config/warranty-terms.json` (jenama fiksyen
+  Arunel/Ostrid/Quillox/Vantrel, `sample terms`; carian web: tiada pengeluar solar bernama begitu), `docs/ROUTING.md` DIJANA
+  (`bash scripts/jana-routing.sh`; ujian «basi = merah»), ADR 0014. Ujian enjin 56 (dates 8 · terms 12 · route 34 · doc 2), jumlah
+  root 72 lulus dalam klon `git archive`. E2 guna `parseTermsConfig` untuk mengesahkan suntingan admin; E3/E4 guna `routeClaim` +
+  kunci locale `reason.*` / `missing.*` / `evidence.*` + `format()` dalam `src/i18n.ts`.
 - N10 ✅ 18 Dis: ADR 0012 storan (KVS, kunci ikut siri + indeks tapak), ADR 0013 nama kekal «Sunclaim» (Marketplace REST
   `count: 0`; satu produk web tidak berkaitan `sunclaim.online`), `docs/SOURCES.md` (S1 terma pengeluar, S2 energy.gov.au),
   `docs/REKA.md`, `video/SKRIP.md` draf (≥ 90 s, PASTE §8.3).
