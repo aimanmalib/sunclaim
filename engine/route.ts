@@ -74,6 +74,8 @@ export interface RoutingResult {
   decision: Decision;
   reasons: Reason[];
   missingInformation: MissingInformation[];
+  /** Evidence ids the chosen claim asks for, in the order the terms list them (empty unless the decision is a claim). */
+  requiredEvidence: string[];
   /** Evidence ids still needed for the chosen claim (empty unless the decision is a claim). */
   missingEvidence: string[];
   serialNumber: string | null;
@@ -148,6 +150,7 @@ export function routeClaim(report: FaultReport, installation: Installation | nul
     decision: 'needs_information',
     reasons: [],
     missingInformation: [],
+    requiredEvidence: [],
     missingEvidence: [],
     serialNumber: serial,
     installationId: null,
@@ -199,6 +202,7 @@ export function routeClaim(report: FaultReport, installation: Installation | nul
     decision,
     reasons,
     missingInformation: missing,
+    requiredEvidence: [...required],
     missingEvidence: required.filter((id) => !provided.has(id)),
   };
 }

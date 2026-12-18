@@ -1,0 +1,15 @@
+{
+  "note": "How the work item panel reads a fault report. A line such as \"Serial number: QX-50-0012\" or \"Punca: pemasangan\" is read when its label is listed here (case ignored). Unlabelled text is only searched for serial numbers that are already in the installation register.",
+  "labels": {
+    "serial": ["serial number", "serial no", "serial no.", "serial", "s/n", "sn", "nombor siri", "no. siri", "no siri"],
+    "cause": ["suspected cause", "fault cause", "cause", "punca kerosakan", "punca"],
+    "reported": ["reported on", "report date", "date reported", "tarikh lapor", "tarikh laporan", "dilaporkan pada"]
+  },
+  "causeWords": {
+    "product": ["product", "manufacturing", "manufacturer", "defect", "defective", "produk", "kecacatan", "rosak kilang"],
+    "installation": ["installation", "install", "workmanship", "wiring", "mounting", "pemasangan", "pendawaian", "kerja pasang"],
+    "unknown": ["unknown", "not known", "not sure", "tidak diketahui", "belum diketahui"]
+  },
+  "serialPattern": "[A-Za-z0-9][A-Za-z0-9-]{2,30}[A-Za-z0-9]",
+  "maxSerialCandidates": 20
+}

@@ -11,7 +11,4 @@ export function messagesFor(locale: string | undefined | null): Messages {
   return TABLES[lang] ?? en;
 }
 
-/** Fills "{name}" placeholders; a placeholder without a value is left as written so the gap is visible. */
-export function format(template: string, params: Record<string, string | number> = {}): string {
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in params ? String(params[name]) : whole));
-}
+export { format } from '../engine/text';
