@@ -1,16 +1,23 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: E4** (contoh satu klik + `docs/JUDGES.md`): 6 pemasangan fiksyen + 5 laporan yang meliputi keempat-empat
-  keputusan. Laporan contoh MESTI memakai baris berlabel yang `config/report-parsing.json` baca (`Serial number: …`, `Cause: …`,
-  `Reported on: YYYY-MM-DD`) — tanpa `Reported on` tarikh = `created` work item (hari ini), jadi keputusan bergantung pada hari
-  dijalankan. Ujian 5/5 = `panelApi({ register, answers, parsing, fetchWorkItem })` atas data contoh (corak `tests/panel.test.ts`).
-  Susunan #8657: E4 → E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u Ahd 20 Dis 20:00 MYT.
+- **Langkah seterusnya: E5** (tindakan Rovo × 4 + ejen): `route-claim`, `list-missing-evidence`, `draft-claim-pack` (GET)
+  di sebelah `lookup-installation`; teras = `panelApi().assess` (`src/panel.ts`) — ia mengambil kunci work item; tindakan juga
+  perlu terima siri + tarikh + punca terus. Soalan skrip ejen sudah tertulis dalam `docs/JUDGES.md` §4 (kunci R1/R4 + siri
+  QX-50-0007) — E5 mesti menjawabnya. Susunan #8657: E5 → E5h → J2 → N10u → J3 → J7 → J1e → L1 → J5 → J8. Titik ukur N10u
+  Ahd 20 Dis 20:00 MYT.
+- E4 ✅ 18 Dis `33a3f9e` `d116d5f` `64655b5` `935d006`: `config/sample-data.json` (6 pemasangan + 5 laporan EN/BM, tarikh
+  berlabel) → keputusan MC · IW · OOW · NI (tiga penanggung) · OOW (kerja pasang tamat, panel masih berwaranti). Tab admin
+  «Sample data» (`src/sample.ts`, `src/jira-write.ts`, `sample-tab.tsx`): pilih projek → Load sample (rekod `sample:loaded`,
+  undur bila separuh gagal) / Remove sample (satu dialog, senarai kunci; work item yang Jira enggan padam disimpan + dinamakan).
+  Skop baharu `write:jira-work`. `docs/JUDGES.md` jadual DIJANA melalui panel (`bash scripts/jana-contoh.sh`; ujian 5/5 + 4
+  keputusan). ADR 0017. Ujian root 161. Deploy dev v3 (`--approve MAJOR_VERSION_RULE`) + `forge install --upgrade` one-atlas-asus
+  = Up-to-date (skop read+write diterima). Tab admin + panel BELUM dirender di tapak — E5h tangkap (EN + BM) + tekan Load/Remove.
 - E3 ✅ 18 Dis `ef4b820` `ef0a3e9` `226c4b1`: panel membaca work item (REST Jira `asUser`, skop baharu `read:jira-work`) →
   `engine/report-text.ts` (baris berlabel; siri tanpa label hanya bila ada dalam daftar) → `routeClaim`; pilihan punca + tanda bukti
   disimpan KVS `report:<KEY>` (`src/answers.ts`); draf `engine/claim-pack.ts` untuk 4 keputusan (EN/BM, dialog boleh sunting, tiada
   butang hantar). `src/panel.ts` `panelApi().assess` = teras yang tindakan Rovo E5 boleh guna semula. ADR 0016. Ujian root 146
-  (klon `git archive`). **Skop baharu → E5h WAJIB `forge install --upgrade`** (terima skop) sebelum panel baharu berfungsi di tapak;
+  (klon `git archive`). Skop diterima (`install --upgrade` pada E4);
   panel belum dirender di tapak — tangkap pada E5h (`docs/bukti/teras/`, EN + BM).
 - E2 ✅ 18 Dis: `src/storage.ts` `Register` (KVS), `src/admin.ts` + `src/admin-resolvers.ts`, halaman admin; ADR 0015. Halaman admin
   BELUM dirender di tapak — E5h tangkap.
