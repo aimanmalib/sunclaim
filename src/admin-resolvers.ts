@@ -1,7 +1,7 @@
 // Forge resolver for the admin page; definitions come from src/admin.ts.
 import Resolver from '@forge/resolver';
 import { adminApi } from './admin';
-import { sampleApi } from './sample';
+import { loadRequest, sampleApi } from './sample';
 
 const api = adminApi();
 const sample = sampleApi();
@@ -13,7 +13,7 @@ resolver.define('saveInstallation', ({ payload }) => api.saveInstallation(payloa
 resolver.define('deleteInstallation', ({ payload }) => api.deleteInstallation(payload as { id?: unknown }));
 
 resolver.define('getSampleState', () => sample.getState());
-resolver.define('loadSample', ({ payload }) => sample.load(payload as { projectKey?: unknown; locale?: unknown }));
+resolver.define('loadSample', ({ payload, context }) => sample.load(loadRequest(payload, context)));
 resolver.define('removeSample', () => sample.remove());
 
 export const adminHandler = resolver.getDefinitions();

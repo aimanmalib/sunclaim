@@ -9,6 +9,17 @@ import { forgeStore, register as forgeRegister, type KeyValueStore, type Registe
 
 export const SAMPLE_KEY = 'sample:loaded';
 
+/**
+ * The Load sample request as the resolver gets it: the page sends the admin's Jira language; when it does not, the
+ * resolver context's locale is used, so a Malay admin never gets English reports by accident.
+ */
+export function loadRequest(payload: unknown, context: unknown): { projectKey?: unknown; locale?: unknown } {
+  const p = (payload ?? {}) as { projectKey?: unknown; locale?: unknown };
+  const fromContext = (context as { locale?: unknown } | null | undefined)?.locale;
+  const locale = typeof p.locale === 'string' && p.locale !== '' ? p.locale : fromContext;
+  return { projectKey: p.projectKey, locale };
+}
+
 export interface SampleRecord {
   projectKey: string;
   locale: SampleLocale;

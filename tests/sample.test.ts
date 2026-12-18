@@ -5,7 +5,7 @@ import { parseSampleData, SampleDataError, sampleLocale, sampleReportText } from
 import { ANSWERS_PREFIX } from '../src/answers';
 import { pickIssueType } from '../src/jira-write';
 import { textToAdf, adfToText } from '../src/adf';
-import { SAMPLE_KEY, type SampleRecord } from '../src/sample';
+import { loadRequest, SAMPLE_KEY, type SampleRecord } from '../src/sample';
 import { keptText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
 import { SAMPLE, sampleDecisions, sampleWorld } from './helpers/sample-run';
 
@@ -41,6 +41,30 @@ describe('sample data file', () => {
 });
 
 describe('Load sample', () => {
+  it('creates the reports in Malay for a Malay admin, with the same five decisions as in English', async () => {
+    const w = sampleWorld();
+    // What the resolver passes on when the page sends no language: the Forge context's locale.
+    const r = await w.sample.load(loadRequest({ projectKey: 'SV' }, { locale: 'ms_MY' }));
+    expect(r.ok).toBe(true);
+    const items = [...w.jira.items.values()];
+    expect(items.map((i) => i.summary)).toEqual(SAMPLE.reports.map((rep) => rep.ms.summary));
+    expect((w.store.data.get(SAMPLE_KEY) as SampleRecord).locale).toBe('ms');
+    const decisions = [];
+    for (const item of items) {
+      const p = await w.panel.getPanel(item.key);
+      if (p.ok) decisions.push(p.view.result.decision);
+    }
+    const english = await sampleDecisions('en');
+    expect(decisions).toHaveLength(SAMPLE.reports.length);
+    expect(decisions).toEqual(english.map((row) => row.decision));
+  });
+
+  it('takes the language the page sends first, then the resolver context, otherwise English', () => {
+    expect(loadRequest({ projectKey: 'SV', locale: 'ms-MY' }, { locale: 'en_US' })).toEqual({ projectKey: 'SV', locale: 'ms-MY' });
+    expect(loadRequest({ projectKey: 'SV', locale: null }, { locale: 'ms_MY' }).locale).toBe('ms_MY');
+    expect(loadRequest(undefined, undefined)).toEqual({ projectKey: undefined, locale: undefined });
+  });
+
   it('registers every installation and creates every report as a work item, and remembers both', async () => {
     const w = sampleWorld();
     const r = await w.sample.load({ projectKey: 'SV', locale: 'en' });

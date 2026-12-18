@@ -14,11 +14,13 @@ interface Props {
   t: Messages;
   state: SampleState;
   busy: boolean;
+  /** The admin's Jira language; the sample reports are created in it when the sample has that language. */
+  locale?: string;
   /** Calls a sample resolver; null when Jira did not answer. */
   onCall: (name: 'loadSample' | 'removeSample', payload: Record<string, unknown>) => Promise<SampleResult | null>;
 }
 
-export function SampleTab({ t, state, busy, onCall }: Props) {
+export function SampleTab({ t, state, busy, locale, onCall }: Props) {
   const options = state.projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }));
   const [project, setProject] = useState<string | null>(options[0]?.value ?? null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -33,7 +35,7 @@ export function SampleTab({ t, state, busy, onCall }: Props) {
 
   const load = async () => {
     setExtra(null);
-    const r = await onCall('loadSample', { projectKey: project });
+    const r = await onCall('loadSample', { projectKey: project, locale: locale ?? null });
     if (r?.ok) setNotice({ kind: 'success', text: t['admin.sample.loaded'] });
     else failed(r);
   };
