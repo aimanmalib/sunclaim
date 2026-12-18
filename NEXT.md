@@ -1,11 +1,14 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J2** ([hos]): `bash scripts/forge-deploy.sh production` + `forge install` production di one-atlas-asus; rekod
-  butir wakil (1) Distribution → Sharing → pautan pasang + App ID → `~/ops/codegeist/pautan-pasang.txt` baris `sunclaim`; (2) pasang
-  di sasateguh-dev ikut `docs/JUDGES.md`, masa pautan → keputusan pertama → `docs/bukti/h1/`. Selepas wakil (2): `UKUR_SITE=sasateguh-dev…
-  bash scripts/ukur-tapak.sh <projek>` = 5/5 → `docs/TEST-RESULTS.md`. Susunan #8657 selepas itu: N10u (Ahd 20 Dis 20:00 MYT) → J3 → J7
-  → J1e → L1 → J5 → J8.
+- **Langkah seterusnya: J3** (video V1–V12, [hos]): rekod butir wakil senarai syot `video/SHOTS.md`, kemudian `pakej video` 90–120 s.
+  SEBELUM J3, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud → tulis
+  `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + `UKUR_SITE=sasateguh-dev… bash scripts/ukur-tapak.sh <projek>`,
+  tanda J2 ✅, kemudian N10u (Ahd 20 Dis 20:00 MYT). Susunan #8657: N10u → J3 → J7 → J1e → L1 → J5 → J8.
+- J2 🟡 18 Dis 23:35 UTC: `bash scripts/forge-deploy.sh production` di `1517d6c` (lint 0, production 2.0.0) + `forge install -e
+  production` one-atlas-asus = Up-to-date (dev v3 juga kekal dipasang) — `docs/bukti/j2/deploy.md`. Butir wakil terbuka:
+  **`k-818f7e88`** (Sharing → baris `sunclaim` dalam `~/ops/codegeist/pautan-pasang.txt`, sasaran Sab 19 Dis 12:00) dan
+  **`k-f419ff67`** (pasang di sasateguh-dev melalui pautan, berjam, 5 keputusan → `bukti/sunclaim-h1/`, sasaran Sab 19 Dis 16:00).
 - E5h ✅ 18 Dis: `scripts/ukur-tapak.sh` (Load sample → panel → Remove sample melalui REST Jira, kod app sendiri, KVS dalam memori)
   di one-atlas-asus projek MSD: 10/10 keputusan = JUDGES (EN + BM), 4 keputusan berbeza, teks Jira = teks dihantar, 10/10 dipadam
   (`docs/bukti/teras/rest-jira.md`, laporan `docs/bukti/teras/README.md`). `forge install list` dev v3 Up-to-date. `forge logs` 7 hari:
