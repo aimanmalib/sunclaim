@@ -20,4 +20,5 @@ export function isDecision(value: unknown): value is Decision {
 export * from './dates';
 export * from './terms';
 export * from './route';
+export * from './installation';
 export { renderRoutingDoc } from './routing-doc';
