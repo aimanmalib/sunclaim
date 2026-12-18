@@ -4,6 +4,6 @@
   (minor: no scope change, so the installation upgraded without consent).
 - `npx forge lint`: "No issues found."
 - `npx forge install list`: development · one-atlas-asus.atlassian.net: Jira · version 3 · Up-to-date.
-- Tests: `tests/rovo-actions.test.ts` (24) + `tests/manifest.test.ts` (6); root suite 186 passed; clean `git archive` copy:
+- Tests: `tests/rovo-actions.test.ts` (22) + `tests/manifest.test.ts` (6); root suite 186 passed; clean `git archive` copy:
   rovo-actions + manifest + panel 42 passed.
 - Not yet measured on the site: an agent conversation calling the new actions (E5h records it with `forge logs`).
