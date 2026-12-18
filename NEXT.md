@@ -1,11 +1,17 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: E5h** (gerbang teras, [hos]): `forge deploy -e development` sudah 3.2.0 (E5); buktikan laluan E2→E3→E4 hujung
-  ke hujung melalui REST Jira + `forge logs`, rekod butir wakil (a) ikut `docs/JUDGES.md` → `docs/bukti/teras/` (EN + BM, tekan
-  Load/Remove, panel) dan (b) aliran ejen: assign work item contoh kepada Sunclaim (ADR 0011) + 3 soalan skrip JUDGES §4 →
-  `docs/bukti/ejen/`; log tindakan dicari dengan `forge logs | grep -E "route-claim|record-decision"`. Susunan #8657 selepas itu:
-  J2 → N10u (Ahd 20 Dis 20:00 MYT) → J3 → J7 → J1e → L1 → J5 → J8.
+- **Langkah seterusnya: J2** ([hos]): `bash scripts/forge-deploy.sh production` + `forge install` production di one-atlas-asus; rekod
+  butir wakil (1) Distribution → Sharing → pautan pasang + App ID → `~/ops/codegeist/pautan-pasang.txt` baris `sunclaim`; (2) pasang
+  di sasateguh-dev ikut `docs/JUDGES.md`, masa pautan → keputusan pertama → `docs/bukti/h1/`. Selepas wakil (2): `UKUR_SITE=sasateguh-dev…
+  bash scripts/ukur-tapak.sh <projek>` = 5/5 → `docs/TEST-RESULTS.md`. Susunan #8657 selepas itu: N10u (Ahd 20 Dis 20:00 MYT) → J3 → J7
+  → J1e → L1 → J5 → J8.
+- E5h ✅ 18 Dis: `scripts/ukur-tapak.sh` (Load sample → panel → Remove sample melalui REST Jira, kod app sendiri, KVS dalam memori)
+  di one-atlas-asus projek MSD: 10/10 keputusan = JUDGES (EN + BM), 4 keputusan berbeza, teks Jira = teks dihantar, 10/10 dipadam
+  (`docs/bukti/teras/rest-jira.md`, laporan `docs/bukti/teras/README.md`). `forge install list` dev v3 Up-to-date. `forge logs` 7 hari:
+  hanya `getPanelState MSD-19` (S1) — panel/admin/tindakan belum pernah dipanggil di tapak. Butir wakil terbuka: **`k-50d5b077`**
+  (panel + tab Sample data → `docs/bukti/teras/`, sasaran Sab 19 Dis 12:00) dan **`k-3779ff24`** (ejen Rovo 3 soalan + empat
+  keputusan + assign + Remove → `docs/bukti/ejen/transkrip.md`, sasaran Sab 19 Dis 14:00). Hasilnya = bukti N10u (d).
 - E5 ✅ 18 Dis `873628e` `296d680` `7b682be` `d81bbbc`: tindakan `route-claim`, `list-missing-evidence`, `draft-claim-pack` (GET) +
   `record-decision` (UPDATE, input wajib `confirmed` = true; komen keputusan + serah semula kepada pelapor) dalam `src/rovo-actions.ts`
   atas `panelApi().assess` (fakta yang orang sebut dalam chat menindih teks laporan; tiada work item = fakta sahaja). Ejen = 5
