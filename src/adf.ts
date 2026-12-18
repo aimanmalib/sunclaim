@@ -32,3 +32,12 @@ export function adfToText(doc: unknown): string {
   flush();
   return out.join('\n');
 }
+
+/** Plain lines → an ADF document with one paragraph per line (the reverse of adfToText for plain text). */
+export function textToAdf(lines: string[]): { type: 'doc'; version: 1; content: unknown[] } {
+  return {
+    type: 'doc',
+    version: 1,
+    content: lines.filter((l) => l.trim()).map((l) => ({ type: 'paragraph', content: [{ type: 'text', text: l }] })),
+  };
+}

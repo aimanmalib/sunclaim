@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest';
+import en from '../locales/en.json';
+import ms from '../locales/ms.json';
+import { parseSampleData, SampleDataError, sampleLocale, sampleReportText } from '../engine/index';
+import { ANSWERS_PREFIX } from '../src/answers';
+import { pickIssueType } from '../src/jira-write';
+import { textToAdf, adfToText } from '../src/adf';
+import { SAMPLE_KEY, type SampleRecord } from '../src/sample';
+import { keptText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
+import { SAMPLE, sampleDecisions, sampleWorld } from './helpers/sample-run';
+
+const ownInstallation = (serial: string) => ({
+  site: 'Team site', installedOn: '2024-01-01', components: [{ type: 'panel', brand: 'Arunel', serialNumber: serial }],
+});
+
+describe('sample data file', () => {
+  it('is fictional and labelled, and gives the same decisions in English and Malay', async () => {
+    expect(SAMPLE.installations.every((i) => i.site.startsWith('Sample site'))).toBe(true);
+    expect(SAMPLE.installations.flatMap((i) => i.components).every((c) => c.model?.endsWith('(sample)'))).toBe(true);
+    const [enRows, msRows] = await Promise.all([sampleDecisions('en'), sampleDecisions('ms')]);
+    expect(msRows.map((r) => [r.serial, r.decision])).toEqual(enRows.map((r) => [r.serial, r.decision]));
+    expect(msRows[0]!.summary).not.toBe(enRows[0]!.summary);
+  });
+
+  it('rejects a sample file without reports, with repeated refs or with an empty language', () => {
+    expect(() => parseSampleData({ installations: [] })).toThrow(SampleDataError);
+    const one = { ref: 'X', en: { summary: 's', lines: ['l'] }, ms: { summary: 's', lines: ['l'] } };
+    const inst = { ref: 'X', site: 's', installedOn: '2024-01-01', components: [{}] };
+    expect(() => parseSampleData({ installations: [inst], reports: [one] })).toThrow(/ref must be unique/);
+    expect(() => parseSampleData({ installations: [{ ...inst, ref: 'A' }], reports: [{ ...one, ms: { summary: '', lines: [] } }] }))
+      .toThrow(/ms\.summary.*ms\.lines/);
+  });
+
+  it('picks the admin\'s language when the sample has it, otherwise English', () => {
+    expect(sampleLocale('ms-MY')).toBe('ms');
+    expect(sampleLocale('en_GB')).toBe('en');
+    expect(sampleLocale('fr-FR')).toBe('en');
+    expect(sampleLocale(undefined)).toBe('en');
+    expect(sampleReportText(SAMPLE.reports[0]!, 'ms').split('\n')[0]).toBe(SAMPLE.reports[0]!.ms.summary);
+  });
+});
+
+describe('Load sample', () => {
+  it('registers every installation and creates every report as a work item, and remembers both', async () => {
+    const w = sampleWorld();
+    const r = await w.sample.load({ projectKey: 'SV', locale: 'en' });
+    expect(r.ok).toBe(true);
+    expect(await w.register.listInstallations()).toHaveLength(SAMPLE.installations.length);
+    expect(w.jira.items.size).toBe(SAMPLE.reports.length);
+    const rec = w.store.data.get(SAMPLE_KEY) as SampleRecord;
+    expect(rec).toMatchObject({ projectKey: 'SV', locale: 'en', loadedAt: '2026-12-18T02:00:00.000Z' });
+    expect(rec.workItems).toEqual([...w.jira.items.keys()]);
+    expect(r.ok && r.state.loaded).toEqual(rec);
+  });
+
+  it('refuses a second load, an unknown project and a project without a work item type', async () => {
+    const w = sampleWorld();
+    expect(await w.sample.load({ projectKey: 'NOPE' })).toEqual({ ok: false, error: 'project_unknown' });
+    w.jira.issueType = null;
+    expect(await w.sample.load({ projectKey: 'SV' })).toEqual({ ok: false, error: 'no_issue_type' });
+    w.jira.issueType = '10001';
+    await w.sample.load({ projectKey: 'SV' });
+    expect(await w.sample.load({ projectKey: 'SV' })).toEqual({ ok: false, error: 'already_loaded' });
+    expect(w.jira.items.size).toBe(SAMPLE.reports.length);
+  });
+
+  it('loads nothing when a sample serial is already registered, and names it', async () => {
+    const w = sampleWorld();
+    const taken = SAMPLE.installations[2]!.components[0]!.serialNumber;
+    await w.register.saveInstallation(ownInstallation(taken));
+    expect(await w.sample.load({ projectKey: 'SV' })).toEqual({ ok: false, error: 'serial_taken', serials: [taken] });
+    expect((await w.register.listInstallations()).map((i) => i.site)).toEqual(['Team site']);
+    expect(w.jira.items.size).toBe(0);
+    expect(w.store.data.has(SAMPLE_KEY)).toBe(false);
+  });
+
+  it('rolls back work items and installations when Jira stops creating work items part way', async () => {
+    const w = sampleWorld();
+    w.jira.createLimit = 2;
+    expect(await w.sample.load({ projectKey: 'SV' })).toEqual({ ok: false, error: 'create_failed' });
+    expect(w.jira.items.size).toBe(0);
+    expect(await w.register.listInstallations()).toEqual([]);
+    expect(w.store.data.has(SAMPLE_KEY)).toBe(false);
+  });
+});
+
+describe('Remove sample', () => {
+  it('deletes the sample work items, installations and panel answers, and nothing the team added', async () => {
+    const w = sampleWorld();
+    await w.register.saveInstallation(ownInstallation('TEAM-0001'));
+    await w.sample.load({ projectKey: 'SV' });
+    const first = [...w.jira.items.keys()][0]!;
+    await w.panel.saveAnswers(first, { cause: 'installation' });
+    await w.store.set(ANSWERS_PREFIX + 'SV-999', { cause: 'product', evidence: [] });
+
+    const r = await w.sample.remove();
+    expect(r.ok && r.removed).toEqual({ workItems: [first, 'SV-2', 'SV-3', 'SV-4', 'SV-5'], installations: SAMPLE.installations.length, keptWorkItems: [] });
+    expect(w.jira.items.size).toBe(0);
+    expect((await w.register.listInstallations()).map((i) => i.site)).toEqual(['Team site']);
+    expect(w.store.data.has(ANSWERS_PREFIX + first)).toBe(false);
+    expect(w.store.data.has(ANSWERS_PREFIX + 'SV-999')).toBe(true);
+    expect(w.store.data.has(SAMPLE_KEY)).toBe(false);
+    expect(await w.sample.remove()).toEqual({ ok: false, error: 'not_loaded' });
+  });
+
+  it('keeps and names work items Jira will not delete, so a second press finishes the job', async () => {
+    const w = sampleWorld();
+    await w.sample.load({ projectKey: 'SV' });
+    w.jira.undeletable.add('SV-3');
+    const r = await w.sample.remove();
+    expect(r.ok && r.removed?.keptWorkItems).toEqual(['SV-3']);
+    expect(r.ok && r.state.loaded?.workItems).toEqual(['SV-3']);
+    expect(await w.register.listInstallations()).toEqual([]);
+    w.jira.undeletable.clear();
+    const again = await w.sample.remove();
+    expect(again.ok && again.removed).toEqual({ workItems: ['SV-3'], installations: 0, keptWorkItems: [] });
+  });
+});
+
+describe('sample tab sentences and Jira helpers', () => {
+  const rec: SampleRecord = { projectKey: 'SV', locale: 'en', installationIds: ['a', 'b'], workItems: ['SV-1', 'SV-2'], loadedAt: '2026-12-18T02:00:00.000Z' };
+
+  it('lists what Remove sample deletes, in both languages', () => {
+    expect(removalLines(en, rec)).toEqual([
+      '2 work items: SV-1, SV-2',
+      '2 sample installations and their serial numbers',
+      en['admin.sample.remove_answers'],
+    ]);
+    expect(removalLines(ms, rec)[0]).toBe('2 item kerja: SV-1, SV-2');
+    expect(removalLines(en, { ...rec, installationIds: [] })).toHaveLength(2);
+  });
+
+  it('turns every loader error into a sentence and names kept work items', () => {
+    for (const e of ['already_loaded', 'not_loaded', 'project_unknown', 'serial_taken', 'sample_invalid', 'no_issue_type', 'create_failed'] as const) {
+      expect(sampleErrorText(en, e)).not.toContain('admin.sample');
+      expect(sampleErrorText(ms, e)).not.toBe(sampleErrorText(en, e));
+    }
+    expect(sampleErrorText(en, 'serial_taken', ['AR-1', 'QX-2'])).toContain('AR-1, QX-2');
+    expect(keptText(en, { workItems: [], installations: 0, keptWorkItems: ['SV-3'] })).toContain('SV-3');
+    expect(keptText(en, { workItems: ['SV-1'], installations: 1, keptWorkItems: [] })).toBeNull();
+  });
+
+  it('picks a standard work item type, never a sub-task', () => {
+    expect(pickIssueType({ issueTypes: [{ id: '1', subtask: true, hierarchyLevel: -1 }, { id: '2', subtask: false, hierarchyLevel: 1 }, { id: '3', subtask: false, hierarchyLevel: 0 }] })).toBe('3');
+    expect(pickIssueType({ values: [{ id: '7', subtask: false }] })).toBe('7');
+    expect(pickIssueType({ issueTypes: [{ id: '1', subtask: true }] })).toBeNull();
+    expect(pickIssueType(null)).toBeNull();
+  });
+
+  it('writes the report lines as paragraphs the panel reads back line by line', () => {
+    const lines = ['Serial number: VT-10-0045', 'Cause: product', ' '];
+    expect(adfToText(textToAdf(lines))).toBe('Serial number: VT-10-0045\nCause: product');
+  });
+});

@@ -33,8 +33,8 @@ describe('manifest', () => {
     for (const action of m.action) expect(action.actionVerb).toBe('GET');
   });
 
-  it('asks only for app storage and read access to work items (the panel reads the fault report)', () => {
-    expect([...manifest.permissions.scopes].sort()).toEqual(['read:jira-work', 'storage:app']);
+  it('asks only for app storage and work item access (the panel reads the report; the admin loads and removes the sample)', () => {
+    expect([...manifest.permissions.scopes].sort()).toEqual(['read:jira-work', 'storage:app', 'write:jira-work']);
   });
 
   it('gives the admin page its own resolver function, separate from the panel', () => {
