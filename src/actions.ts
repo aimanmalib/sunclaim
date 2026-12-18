@@ -13,7 +13,7 @@ export type LookupResult =
 
 export async function lookupInstallationCore(
   payload: LookupPayload,
-  find: (serial: string) => Promise<unknown | undefined> = findInstallationBySerial,
+  find: (serial: string) => Promise<unknown | null | undefined> = findInstallationBySerial,
 ): Promise<LookupResult> {
   const serial = normaliseSerial(payload?.serialNumber);
   if (!serial) return { found: false, serialNumber: null, reason: 'missing_serial', decision: DECISIONS[3] };
