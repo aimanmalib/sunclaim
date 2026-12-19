@@ -3,10 +3,10 @@ import en from '../locales/en.json';
 import ms from '../locales/ms.json';
 import { parseSampleData, SampleDataError, sampleLocale, sampleReportText } from '../engine/index';
 import { ANSWERS_PREFIX } from '../src/answers';
-import { pickIssueType } from '../src/jira-write';
+import { pickIssueType, projectsFrom } from '../src/jira-write';
 import { textToAdf, adfToText } from '../src/adf';
 import { loadRequest, SAMPLE_KEY, type SampleRecord } from '../src/sample';
-import { dateInZone, keptText, loadedText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
+import { dateInZone, defaultProjectKey, keptText, loadedText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
 import { SAMPLE, sampleDecisions, sampleWorld } from './helpers/sample-run';
 
 const ownInstallation = (serial: string) => ({
@@ -191,5 +191,30 @@ describe('loaded date in the admin time zone', () => {
   it('puts the zoned date into the loaded sentence', () => {
     const rec: SampleRecord = { projectKey: 'SV', locale: 'en', installationIds: ['i1'], workItems: ['SV-1'], loadedAt: at };
     expect(loadedText(en, rec, 'Asia/Kuala_Lumpur')).toContain('2026-12-19');
+  });
+});
+
+describe('project the Sample data tab selects first', () => {
+  it('prefers the first software project over a business project listed before it', () => {
+    const projects = [
+      { key: 'CUT', name: 'Business', type: 'business' },
+      { key: 'DEMO', name: 'Software', type: 'software' },
+      { key: 'LAST', name: 'Software too', type: 'software' },
+    ];
+    expect(defaultProjectKey(projects)).toBe('DEMO');
+  });
+  it('falls back to the first project when none is software, and to none for an empty list', () => {
+    expect(defaultProjectKey([{ key: 'A', name: 'A', type: 'business' }, { key: 'B', name: 'B' }])).toBe('A');
+    expect(defaultProjectKey([])).toBeNull();
+  });
+  it('reads the project type from the project search response', () => {
+    const body = { values: [{ key: 'CUT', name: 'C', projectTypeKey: 'business' }, { key: 'DEMO', projectTypeKey: 'software' }, { key: 'X', name: 'X' }] };
+    expect(projectsFrom(body)).toEqual([
+      { key: 'CUT', name: 'C', type: 'business' },
+      { key: 'DEMO', name: 'DEMO', type: 'software' },
+      { key: 'X', name: 'X' },
+    ]);
+    expect(defaultProjectKey(projectsFrom(body))).toBe('DEMO');
+    expect(projectsFrom(null)).toEqual([]);
   });
 });

@@ -48,7 +48,7 @@ describe('restJira', () => {
 
   it('reads projects, the standard issue type and a work item as the app does', async () => {
     const f = fakeFetch({
-      'GET /rest/api/3/project/search': { status: 200, body: { values: [{ key: 'SV', name: 'Service' }, { name: 'no key' }] } },
+      'GET /rest/api/3/project/search': { status: 200, body: { values: [{ key: 'SV', name: 'Service', projectTypeKey: 'software' }, { name: 'no key' }] } },
       'GET /rest/api/3/issue/createmeta/SV/issuetypes': {
         status: 200,
         body: { issueTypes: [{ id: '5', subtask: true }, { id: '7', hierarchyLevel: 1 }, { id: '9', hierarchyLevel: 0 }] },
@@ -59,7 +59,7 @@ describe('restJira', () => {
       },
     });
     const jira = restJira({ ...opts, fetchImpl: f.impl });
-    expect(await jira.listProjects()).toEqual([{ key: 'SV', name: 'Service' }]);
+    expect(await jira.listProjects()).toEqual([{ key: 'SV', name: 'Service', type: 'software' }]);
     expect(await jira.issueTypeFor('SV')).toBe('9');
     expect(await jira.fetchWorkItem('SV-3')).toEqual({ key: 'SV-3', summary: 'S', text: 'S\nL1', created: '2026-12-18T02:00:00.000+0000' });
     expect(await jira.fetchWorkItem('SV-404')).toBeNull();

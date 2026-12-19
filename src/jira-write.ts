@@ -6,6 +6,20 @@ import { textToAdf } from './adf';
 export interface ProjectRef {
   key: string;
   name: string;
+  /** Jira's projectTypeKey (software, business, service_desk); absent when Jira did not say. */
+  type?: string;
+}
+
+/** Projects from a /rest/api/3/project/search response, in Jira's order; entries without a key are skipped. */
+export function projectsFrom(body: unknown): ProjectRef[] {
+  const values = ((body ?? {}) as { values?: { key?: unknown; name?: unknown; projectTypeKey?: unknown }[] }).values;
+  return (Array.isArray(values) ? values : [])
+    .filter((p) => typeof p.key === 'string')
+    .map((p) => {
+      const ref: ProjectRef = { key: p.key as string, name: typeof p.name === 'string' ? p.name : (p.key as string) };
+      if (typeof p.projectTypeKey === 'string') ref.type = p.projectTypeKey;
+      return ref;
+    });
 }
 
 export interface SampleJira {
@@ -43,10 +57,7 @@ export const forgeSampleJira: SampleJira = {
       log('listProjects', { status: res.status });
       return [];
     }
-    const body = (await res.json()) as { values?: { key?: unknown; name?: unknown }[] };
-    return (body.values ?? [])
-      .filter((p) => typeof p.key === 'string')
-      .map((p) => ({ key: p.key as string, name: typeof p.name === 'string' ? p.name : (p.key as string) }));
+    return projectsFrom(await res.json());
   },
   async issueTypeFor(projectKey) {
     const res = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`, { headers: json });

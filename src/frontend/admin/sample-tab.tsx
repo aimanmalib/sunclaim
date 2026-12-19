@@ -8,7 +8,7 @@ import {
 import { format, type Messages } from '../../i18n';
 import type { SampleResult, SampleState } from '../../sample';
 import { NoticeMessage, type Notice } from './shared';
-import { introText, keptText, loadedText, removalLines, removedText, sampleErrorText } from './sample-text';
+import { introText, keptText, loadedText, removalLines, removedText, sampleErrorText, defaultProjectKey } from './sample-text';
 
 interface Props {
   t: Messages;
@@ -24,7 +24,7 @@ interface Props {
 
 export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
   const options = state.projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }));
-  const [project, setProject] = useState<string | null>(options[0]?.value ?? null);
+  const [project, setProject] = useState<string | null>(defaultProjectKey(state.projects));
   const [notice, setNotice] = useState<Notice>(null);
   const [extra, setExtra] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);

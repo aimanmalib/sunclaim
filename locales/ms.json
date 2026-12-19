@@ -227,7 +227,7 @@
   "admin.sample.notice": "Pemasangan, jenama dan terma waranti contoh adalah rekaan (\"sample terms\").",
   "admin.sample.intro": "Muatkan {installations} pemasangan rekaan dan {reports} laporan kerosakan untuk melihat setiap satu daripada empat keputusan dalam panel item kerja. Buang semula dengan satu klik.",
   "admin.sample.field_project": "Projek untuk item kerja contoh",
-  "admin.sample.field_project_help": "{reports} laporan kerosakan dicipta sebagai item kerja dalam projek ini, dalam bahasa anda jika Sunclaim menyokongnya.",
+  "admin.sample.field_project_help": "{reports} laporan kerosakan dicipta sebagai item kerja dalam projek ini, dalam bahasa anda jika Sunclaim menyokongnya. Pilih projek perisian jika anda juga mahu menugaskan item kerja kepada ejen Sunclaim.",
   "admin.sample.no_projects": "Anda tiada projek yang membenarkan anda mencipta item kerja. Cipta projek dahulu, kemudian kembali ke sini.",
   "admin.sample.load": "Muatkan contoh",
   "admin.sample.loaded": "Contoh dimuatkan. Buka salah satu item kerja di bawah untuk melihat keputusannya.",

@@ -227,7 +227,7 @@
   "admin.sample.notice": "Sample installations, brands and warranty terms are fictional (\"sample terms\").",
   "admin.sample.intro": "Load {installations} fictional installations and {reports} fault reports to see each of the four decisions in the work item panel. Remove them again with one click.",
   "admin.sample.field_project": "Project for the sample work items",
-  "admin.sample.field_project_help": "The {reports} fault reports are created as work items in this project, in your language when Sunclaim has it.",
+  "admin.sample.field_project_help": "The {reports} fault reports are created as work items in this project, in your language when Sunclaim has it. Choose a software project if you also want to assign a work item to the Sunclaim agent.",
   "admin.sample.no_projects": "You have no projects where you can create work items. Create a project first, then come back.",
   "admin.sample.load": "Load sample",
   "admin.sample.loaded": "Sample loaded. Open one of the work items below to see its decision.",

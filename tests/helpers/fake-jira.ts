@@ -5,7 +5,7 @@ import type { ProjectRef, SampleJira } from '../../src/jira-write';
 
 export class FakeJira implements SampleJira {
   readonly items = new Map<string, WorkItem>();
-  projects: ProjectRef[] = [{ key: 'SV', name: 'Service' }];
+  projects: ProjectRef[] = [{ key: 'SV', name: 'Service', type: 'software' }];
   issueType: string | null = '10001';
   /** Create calls after this many succeed return null (Jira refused). */
   createLimit = Infinity;

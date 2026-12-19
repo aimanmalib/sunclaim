@@ -1,5 +1,6 @@
 // Sentences for the "Sample data" tab, built from the message table. Pure, so tests cover both languages.
 import { format, type Messages } from '../../i18n';
+import type { ProjectRef } from '../../jira-write';
 import type { RemovedSummary, SampleError, SampleRecord, SampleState } from '../../sample';
 import { lookup } from '../../../engine/text';
 
@@ -53,3 +54,11 @@ export const loadedText = (t: Messages, rec: SampleRecord, timeZone?: string | n
 
 export const introText = (t: Messages, s: Pick<SampleState, 'installationCount' | 'reportCount'>): string =>
   format(t['admin.sample.intro'], { installations: s.installationCount, reports: s.reportCount });
+
+/**
+ * The project the Sample data tab selects first: the first software project, because only work items in a software
+ * project can be assigned to the Rovo agent (ADR 0011); otherwise the first project; none when the list is empty.
+ */
+export function defaultProjectKey(projects: ProjectRef[]): string | null {
+  return (projects.find((p) => p.type === 'software') ?? projects[0])?.key ?? null;
+}

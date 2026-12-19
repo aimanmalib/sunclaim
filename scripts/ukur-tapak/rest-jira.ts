@@ -4,7 +4,7 @@
 // is how a real Jira site stores and returns what the app writes.
 import { textToAdf } from '../../src/adf';
 import { toWorkItem, type FetchWorkItem } from '../../src/jira';
-import { pickIssueType, type SampleJira } from '../../src/jira-write';
+import { pickIssueType, projectsFrom, type SampleJira } from '../../src/jira-write';
 
 export interface RestJiraOptions {
   /** Site host, with or without https:// (for example example.atlassian.net). */
@@ -37,10 +37,7 @@ export function restJira(opts: RestJiraOptions): RestJira {
     calls,
     async listProjects() {
       const r = await call('GET', '/rest/api/3/project/search?maxResults=50&orderBy=name');
-      const values = r.ok ? ((r.json as { values?: { key?: unknown; name?: unknown }[] }).values ?? []) : [];
-      return values
-        .filter((p) => typeof p.key === 'string')
-        .map((p) => ({ key: p.key as string, name: typeof p.name === 'string' ? p.name : (p.key as string) }));
+      return r.ok ? projectsFrom(r.json) : [];
     },
     async issueTypeFor(projectKey) {
       const r = await call('GET', `/rest/api/3/issue/createmeta/${encodeURIComponent(projectKey)}/issuetypes`);
