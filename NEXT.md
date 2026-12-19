@@ -1,10 +1,20 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J5d** — HANYA selepas kerja **#8808** (gerbang §5) SIAP (19 Dis 08:50 UTC: `barisan senarai` = BARIS, ⏳ brek
-  kuota DITAHAN pemilik). Sementara itu: baca wakil `k-be2cf455` (Restore installations, sasateguh-dev) + `k-aae2e3e0` (saat
-  dialog → butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens»; tutup `docs/bukti/k0d/deploy.md` baris
-  19 «Not yet measured» = AMARAN P19 terakhir) bila tiba (sasaran Ahd 20 Dis 18:00 MYT). ADR seterusnya = **0028**.
+- **Langkah seterusnya: JG8a** (pindaan jurang #8817; baris PELAN: JG8a → JG6 → JG7s → JG8b bila `bukti/sunclaim-jg8/` tiba →
+  J5d selepas #8808/#8815 → JG13s → JG10a–c). ADR seterusnya = **0028**. Wakil terbuka: `k-be2cf455`, `k-aae2e3e0` (sasaran Ahd 20 Dis
+  18:00 MYT; tutup `docs/bukti/k0d/deploy.md` baris 19 bila tiba).
+- **JG2s ✅ 19 Dis** `334190e`: SUBMISSION += `## Image gallery` (8 kapsyen tanpa laluan, dari syot production 01/02/03/04/06/07/08/10
+  yang DILIHAT; kapsyen 1 = Manufacturer claim + tarikh tamat; JG6 menambah laluan fail), `## Start date` (11 December 2026, New —
+  komit pertama `84aa1ef` 2026-12-11 01:42 UTC), `## Installation link` (pautan production dari `pautan-pasang.txt`, laluan memuat App
+  ID; `sharing.png` = Distribution «Sharing with anyone», last deployed to production), `## Eligibility checkboxes` (empat `[x]`, teks
+  sendiri — JG3 Cutoff ✅ D120 memilih SUBMISSION setiap repo). Ayat «filled in on the form…» dibuang. `tests/submission.test.ts`
+  (2 it): lulus; sabotaj salinan `[x] Rules` → `[ ]` = MERAH «want four ticked boxes», dipulihkan hijau. Suite akar **221 / 26 fail**
+  (README + SUBMISSION dikemas; `semak-kiraan.mjs` setuju). `hantar.json` += 4 item `teks[]` Sunclaim (had ikut item Cutoff yang sama:
+  galeri 1500 aksara, Start date 200, pautan 2000, Eligibility 1000; os.replace; tidak dikomit di `~/hackathon` kerana fail itu sudah
+  kotor dengan item sesi lain). `entri.py helaian` → komit hackathon `5c9adf3d0`: `grep -c '11 December 2026' HANTAR.md` = 2,
+  `grep -c 'console/install'` = 2. `semak_hantar … --repo ~/sunclaim` **GAGAL 0 · AMARAN 9 · LULUS 249**; AMARAN baharu = P17 (HEAD
+  satu komit docs di depan `v1.0.1`) — tag semula sekali selepas JG7s, bukan setiap komit teks. Gaya + `legasi semak --kandidat` LULUS.
 - **J8 ✅ 19 Dis** `1aabbd0` + tag **`v1.0.1`** (anotasi, di origin): `semak_hantar 2026-codegeist-2026 --repo ~/sunclaim` rc 0
   **GAGAL 0 · AMARAN 8 · LANGKAU 4 · LULUS 199** (sebelum: AMARAN 9 / 198). Dibaiki: P17 (HEAD 1 komit kod di depan v1.0.0 →
   CHANGELOG 1.0.1 + tag), P19 tiga daripada empat (`docs/bukti/{e5,k0,k0c}/deploy.md` kini memetik ukuran kemudian: ejen 4/4
