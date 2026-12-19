@@ -1,9 +1,36 @@
 // docs/SUBMISSION.md is the source of the Devpost form: the form sheet reads one section per field.
 // These checks keep the fields that the form needs and that the sheet cannot fill from anywhere else.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const DOC = new URL('../docs/SUBMISSION.md', import.meta.url);
+const ROOT = new URL('../', import.meta.url);
+const GALLERY = JSON.parse(readFileSync(new URL('docs/gallery/sources.json', ROOT), 'utf8')) as {
+  ratio: [number, number];
+  maxBytes: number;
+};
+
+// Width and height from the PNG header (IHDR), so the test needs no image library.
+function pngSize(path: URL): [number, number] | undefined {
+  const b = readFileSync(path);
+  if (b.toString('latin1', 1, 4) !== 'PNG') return undefined;
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+}
+
+function imageProblems(captions: string[], root: URL = ROOT): string[] {
+  const problems: string[] = [];
+  const [rw, rh] = GALLERY.ratio;
+  captions.forEach((c, i) => {
+    const m = /^\d+\. `(docs\/gallery\/[\w-]+\.png)` \S/.exec(c);
+    if (!m) return problems.push(`Image gallery: caption ${i + 1} has no docs/gallery/*.png file`);
+    const file = new URL(m[1], root);
+    if (!existsSync(file)) return problems.push(`Image gallery: ${m[1]} missing`);
+    if (statSync(file).size > GALLERY.maxBytes) problems.push(`Image gallery: ${m[1]} over ${GALLERY.maxBytes} bytes`);
+    const size = pngSize(file);
+    if (!size || size[0] * rh !== size[1] * rw) problems.push(`Image gallery: ${m[1]} not ${rw}:${rh}`);
+  });
+  return problems;
+}
 
 function section(doc: string, title: string): string | undefined {
   const lines = doc.split('\n');
@@ -38,6 +65,7 @@ function formProblems(doc: string): string[] {
     captions.forEach((c, i) => {
       if (!c.startsWith(`${i + 1}. `)) problems.push(`Image gallery: caption ${i + 1} out of order`);
     });
+    problems.push(...imageProblems(captions));
     const first = captions[0] ?? '';
     if (!/Manufacturer claim|Installer workmanship/i.test(first) || !/until \d{4}-\d{2}-\d{2}/.test(first))
       problems.push('Image gallery: caption 1 must say who pays and the warranty end date');
@@ -59,7 +87,7 @@ function formProblems(doc: string): string[] {
 describe('docs/SUBMISSION.md form fields', () => {
   const doc = readFileSync(DOC, 'utf8');
 
-  it('has the start date, the production install link, 6–8 gallery captions and the eligibility boxes', () => {
+  it('has the start date, the production install link, 6–8 gallery images with captions and the eligibility boxes', () => {
     expect(formProblems(doc)).toEqual([]);
   });
 
@@ -71,7 +99,16 @@ describe('docs/SUBMISSION.md form fields', () => {
     );
     expect(broken(/^8\. .*\n/m, '')).toEqual([]);
     expect(broken(/^[3-8]\. .*\n/gm, '')).toContain('Image gallery: 2 captions, want 6–8');
-    expect(broken(/^1\. Manufacturer claim.*$/m, '1. The panel.')).toContain(
+    expect(broken('docs/gallery/03-product-fault-chosen.png', 'docs/gallery/03-gone.png')).toContain(
+      'Image gallery: docs/gallery/03-gone.png missing',
+    );
+    expect(broken('docs/gallery/05-claim-pack-draft.png', 'docs/gallery/../../video/assets/shots/06-draft.png')).toEqual([
+      'Image gallery: caption 5 has no docs/gallery/*.png file',
+    ]);
+    expect(broken('`docs/gallery/06-admin-terms.png` ', '')).toContain(
+      'Image gallery: caption 6 has no docs/gallery/*.png file',
+    );
+    expect(broken(/^1\. `[^`]+` Manufacturer claim.*$/m, '1. `docs/gallery/01-manufacturer-claim.png` The panel.')).toContain(
       'Image gallery: caption 1 must say who pays and the warranty end date',
     );
     expect(broken('- [x] Age', '- [ ] Age')).toContain('Eligibility checkboxes: want four ticked boxes');

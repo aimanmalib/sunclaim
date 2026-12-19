@@ -1,0 +1,15 @@
+{
+  "ratio": [3, 2],
+  "pad": "#ffffff",
+  "maxBytes": 5000000,
+  "images": [
+    { "file": "01-manufacturer-claim.png", "from": "video/assets/shots/01-panel-r1.png" },
+    { "file": "02-needs-information.png", "from": "video/assets/shots/02-r4-needs.png" },
+    { "file": "03-product-fault-chosen.png", "from": "video/assets/shots/03-r4-product.png" },
+    { "file": "04-out-of-warranty.png", "from": "video/assets/shots/04-r5.png" },
+    { "file": "05-claim-pack-draft.png", "from": "video/assets/shots/06-draft.png" },
+    { "file": "06-admin-terms.png", "from": "video/assets/shots/07-admin-terms.png", "crop": [0, 0, 1920, 905] },
+    { "file": "07-rovo-chat.png", "from": "video/assets/shots/08-rovo-r1.png" },
+    { "file": "08-agent-assigned.png", "from": "video/assets/shots/10-assigned.png" }
+  ]
+}

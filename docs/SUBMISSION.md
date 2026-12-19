@@ -104,16 +104,16 @@ https://youtu.be/84P4x8PlpF0 (1 min 43 s, English captions)
 
 ## Image gallery
 
-Captions in upload order. Every image is a capture of the production app on a Jira test site; brands and serial numbers are the fictional sample data.
+Each line: the file, then its caption. Captures of the production app, padded to 3:2 by `scripts/jana-galeri.py`; brands and serials are fictional sample data.
 
-1. Manufacturer claim on a battery fault: claim it from Vantrel (a sample brand). Product warranty until 2034-09-19, workmanship until 2029-09-19, and the evidence the claim needs.
-2. A panel fault with no known cause: Needs information. Sunclaim asks whether the product or the installation failed instead of guessing.
-3. The same report after the technician picks Product fault: a manufacturer claim against the panel maker, covered until 2035-04-11.
-4. Out of warranty: the installation work failed after the 60-month workmanship warranty ended on 2025-11-29.
-5. The claim pack: subject and message addressed to the manufacturer, editable, with no send button.
-6. The admin page: the workmanship period and the evidence each claim needs are a form, not code.
-7. Rovo chat: the Sunclaim agent gives the same manufacturer claim, with the end dates and the evidence still missing.
-8. A fault report assigned to the Sunclaim agent: Installer workmanship, the reasons, and a question before it records anything.
+1. `docs/gallery/01-manufacturer-claim.png` Manufacturer claim on a battery fault: claim it from Vantrel. Product warranty until 2034-09-19, workmanship until 2029-09-19, and the evidence the claim needs.
+2. `docs/gallery/02-needs-information.png` A panel fault with no known cause: Needs information. Sunclaim asks whether the product or the installation failed.
+3. `docs/gallery/03-product-fault-chosen.png` The same report after the technician picks Product fault: a manufacturer claim against the panel maker, covered until 2035-04-11.
+4. `docs/gallery/04-out-of-warranty.png` Out of warranty: the installation work failed after the 60-month workmanship warranty ended on 2025-11-29.
+5. `docs/gallery/05-claim-pack-draft.png` The claim pack: subject and message addressed to the manufacturer, editable, with no send button.
+6. `docs/gallery/06-admin-terms.png` The admin page: the workmanship period and the evidence a workmanship claim needs are a form, not code.
+7. `docs/gallery/07-rovo-chat.png` Rovo chat, asked about the battery fault from another work item: the same manufacturer claim, end dates and missing evidence.
+8. `docs/gallery/08-agent-assigned.png` A fault report assigned to the Sunclaim agent: Installer workmanship, the reasons, and a question before it records anything.
 
 ## Start date
 
