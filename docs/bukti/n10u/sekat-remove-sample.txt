@@ -1,0 +1,19 @@
+Sunclaim K0c (butir k-06963ad3) — TIDAK SIAP: Remove sample di PRODUCTION separa. 19 Dis 2026, sesi:tangan-2026-codegeist-2026-202612190408. Masa = UTC.
+Tapak: sasateguh-dev.atlassian.net (Jira), app Sunclaim PROD e3a02ad3 (2.2.0 menurut docs/bukti/k0c/deploy.md).
+Sengaja BUKAN catatan.txt: fail itu = syarat tutup butir; K0c belum diukur.
+
+04:27  Settings → Apps → Sunclaim → tab Sample data: «Sample data is loaded — 6 installations and 5 work items in project DEMO, loaded on 2026-12-19» (DEMO-8..12).
+04:28  «Remove sample» → dialog «Remove the sample data?» (5 work items DEMO-8..12, 6 installations, jawapan sebab/bukti) → «Remove sample» dalam dialog.
+       +36 s: «Sample removed: 0 work items and 6 installations.» + amaran «Jira would not delete DEMO-8, DEMO-9, DEMO-10, DEMO-11, DEMO-12.
+       Delete them by hand, or ask a Jira admin, then press Remove sample again.» + kad «Sample data is loaded — 0 installations and 5 work items».
+       TIADA butang «Load sample» (hanya Remove sample)  [sample-tab-remove-gagal.png]
+PUNCA (REST dari halaman, akaun pemilik = pengguna asUser app):
+       GET /rest/api/3/mypermissions?projectKey=DEMO → DELETE_ISSUES false · CREATE_ISSUES true · ADMINISTER_PROJECTS false
+       GET /rest/api/3/project/DEMO → software, classic, «Ratchet demo». src/jira-write.ts deleteWorkItem = api.asUser() DELETE /issue/{key}.
+       DEMO-8: 0 sub-tugas, 0 pautan (bukan punca).
+04:31  /browse/DEMO-8 (1920x1080): panel Sunclaim SUDAH terbuka di bawah Description (dibuka sesi 18/19 Dis; «stays on that work item») —
+       tiada butang «Sunclaim» di bawah tajuk dan tiada butang aria-label «View app actions» dikesan pada muatan ini.
+       Keputusan R1 kini «Needs information — Serial number VT-10-0045 is not in the installation register.» (pemasangan sudah dibuang)
+       [panel-r1-tanpa-pemasangan.png] — BUKAN ukuran K0c (JUDGES §3 jangka Manufacturer claim).
+KEADAAN DITINGGALKAN: DEMO-8..12 wujud; 0 pemasangan Sunclaim; tab Sample data tanpa Load sample. Tiada padam tangan (Delete = larangan sesi wakil),
+       tiada ubah skim kebenaran.

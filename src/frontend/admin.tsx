@@ -8,7 +8,7 @@ import type { TermsConfig } from '../../engine/terms';
 import { messagesFor } from '../i18n';
 import { TermsTab } from './admin/terms-tab';
 import { InstallationsTab } from './admin/installations-tab';
-import { SampleTab } from './admin/sample-tab';
+import { SampleTab, type SampleCall } from './admin/sample-tab';
 import type { SampleResult, SampleState } from '../sample';
 import { problemText } from './admin/shared';
 import type { InstallationInput } from './admin/installation-draft';
@@ -57,7 +57,7 @@ const App = () => {
   };
 
   /** Loads or removes the sample, then refreshes the register shown on the installations tab. */
-  const callSample = async (name: 'loadSample' | 'removeSample', payload: Record<string, unknown>): Promise<SampleResult | null> => {
+  const callSample = async (name: SampleCall, payload: Record<string, unknown>): Promise<SampleResult | null> => {
     setBusy(true);
     try {
       const r = (await invoke<SampleResult>(name, payload)) as SampleResult;

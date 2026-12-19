@@ -6,7 +6,7 @@ import { ANSWERS_PREFIX } from '../src/answers';
 import { pickIssueType, projectsFrom } from '../src/jira-write';
 import { textToAdf, adfToText } from '../src/adf';
 import { loadRequest, SAMPLE_KEY, type SampleRecord } from '../src/sample';
-import { dateInZone, defaultProjectKey, keptText, loadedText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
+import { dateInZone, defaultProjectKey, keptText, loadedText, removalLines, restoreText, sampleErrorText } from '../src/frontend/admin/sample-text';
 import { SAMPLE, sampleDecisions, sampleWorld } from './helpers/sample-run';
 
 const ownInstallation = (serial: string) => ({
@@ -108,6 +108,16 @@ describe('Load sample', () => {
   });
 });
 
+/** The panel decision of every work item Jira still has, in key order. */
+async function decisionsIn(w: ReturnType<typeof sampleWorld>): Promise<string[]> {
+  const out: string[] = [];
+  for (const key of [...w.jira.items.keys()].sort()) {
+    const r = await w.panel.getPanel(key);
+    out.push(r.ok ? r.view.result.decision : `error:${r.error}`);
+  }
+  return out;
+}
+
 describe('Remove sample', () => {
   it('deletes the sample work items, installations and panel answers, and nothing the team added', async () => {
     const w = sampleWorld();
@@ -127,17 +137,48 @@ describe('Remove sample', () => {
     expect(await w.sample.remove()).toEqual({ ok: false, error: 'not_loaded' });
   });
 
-  it('keeps and names work items Jira will not delete, so a second press finishes the job', async () => {
+  it('keeps the installations while Jira keeps a sample work item, so it keeps its decision; a second press finishes the job', async () => {
     const w = sampleWorld();
     await w.sample.load({ projectKey: 'SV' });
-    w.jira.undeletable.add('SV-3');
+    const before = await decisionsIn(w);
+    w.jira.undeletable.add('SV-1');
     const r = await w.sample.remove();
-    expect(r.ok && r.removed?.keptWorkItems).toEqual(['SV-3']);
-    expect(r.ok && r.state.loaded?.workItems).toEqual(['SV-3']);
-    expect(await w.register.listInstallations()).toEqual([]);
+    expect(r.ok && r.removed).toEqual({ workItems: ['SV-2', 'SV-3', 'SV-4', 'SV-5'], installations: 0, keptWorkItems: ['SV-1'] });
+    expect(r.ok && r.state.loaded?.workItems).toEqual(['SV-1']);
+    expect(await w.register.listInstallations()).toHaveLength(SAMPLE.installations.length);
+    expect((await decisionsIn(w))[0]).toEqual(before[0]);
+    expect(await w.sample.restore()).toEqual({ ok: false, error: 'nothing_to_restore' });
     w.jira.undeletable.clear();
     const again = await w.sample.remove();
-    expect(again.ok && again.removed).toEqual({ workItems: ['SV-3'], installations: 0, keptWorkItems: [] });
+    expect(again.ok && again.removed).toEqual({ workItems: ['SV-1'], installations: SAMPLE.installations.length, keptWorkItems: [] });
+    expect(await w.register.listInstallations()).toEqual([]);
+  });
+
+  it('restores the installations of a record an earlier version left with work items only, and their decisions come back', async () => {
+    const w = sampleWorld();
+    await w.sample.load({ projectKey: 'SV' });
+    const before = await decisionsIn(w);
+    const rec = (await w.store.get(SAMPLE_KEY)) as SampleRecord;
+    for (const id of rec.installationIds) await w.register.deleteInstallation(id);
+    await w.store.set(SAMPLE_KEY, { ...rec, installationIds: [] });
+    expect(await decisionsIn(w)).not.toEqual(before);
+
+    const r = await w.sample.restore();
+    expect(r.ok && r.state.loaded?.installationIds).toHaveLength(SAMPLE.installations.length);
+    expect(r.ok && r.state.loaded?.workItems).toEqual(rec.workItems);
+    expect(await decisionsIn(w)).toEqual(before);
+    expect(await w.sample.restore()).toEqual({ ok: false, error: 'nothing_to_restore' });
+  });
+
+  it('restores nothing without a record, and nothing when a sample serial is taken meanwhile', async () => {
+    const w = sampleWorld();
+    expect(await w.sample.restore()).toEqual({ ok: false, error: 'not_loaded' });
+    await w.store.set(SAMPLE_KEY, { projectKey: 'SV', locale: 'en', installationIds: [], workItems: ['SV-9'], loadedAt: '2026-12-19T04:00:00.000Z' });
+    const serial = SAMPLE.installations[1]!.components[0]!.serialNumber;
+    await w.register.saveInstallation(ownInstallation(serial));
+    const r = await w.sample.restore();
+    expect(r).toEqual({ ok: false, error: 'serial_taken', serials: [serial] });
+    expect((await w.register.listInstallations()).map((i) => i.site)).toEqual(['Team site']);
   });
 });
 
@@ -155,13 +196,22 @@ describe('sample tab sentences and Jira helpers', () => {
   });
 
   it('turns every loader error into a sentence and names kept work items', () => {
-    for (const e of ['already_loaded', 'not_loaded', 'project_unknown', 'serial_taken', 'sample_invalid', 'no_issue_type', 'create_failed'] as const) {
+    for (const e of ['already_loaded', 'not_loaded', 'nothing_to_restore', 'project_unknown', 'serial_taken', 'sample_invalid', 'no_issue_type', 'create_failed'] as const) {
       expect(sampleErrorText(en, e)).not.toContain('admin.sample');
       expect(sampleErrorText(ms, e)).not.toBe(sampleErrorText(en, e));
     }
     expect(sampleErrorText(en, 'serial_taken', ['AR-1', 'QX-2'])).toContain('AR-1, QX-2');
     expect(keptText(en, { workItems: [], installations: 0, keptWorkItems: ['SV-3'] })).toContain('SV-3');
     expect(keptText(en, { workItems: ['SV-1'], installations: 1, keptWorkItems: [] })).toBeNull();
+  });
+
+  it('asks to restore only a record whose work items are left without installations, in both languages', () => {
+    expect(restoreText(en, rec)).toBeNull();
+    expect(restoreText(en, { ...rec, workItems: [], installationIds: [] })).toBeNull();
+    const left = { ...rec, installationIds: [] };
+    expect(restoreText(en, left)).toContain('SV-1, SV-2');
+    expect(restoreText(ms, left)).toContain('SV-1, SV-2');
+    expect(restoreText(ms, left)).not.toBe(restoreText(en, left));
   });
 
   it('picks a standard work item type, never a sub-task', () => {

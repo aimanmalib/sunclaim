@@ -28,6 +28,9 @@ export interface SampleRecord {
   loadedAt: string;
 }
 
+/** A record whose work items are still in Jira while its installations are gone. */
+export const needsRestore = (rec: SampleRecord): boolean => rec.installationIds.length === 0 && rec.workItems.length > 0;
+
 export interface SampleState {
   loaded: SampleRecord | null;
   projects: ProjectRef[];
@@ -35,7 +38,9 @@ export interface SampleState {
   reportCount: number;
 }
 
-export type SampleError = 'already_loaded' | 'not_loaded' | 'project_unknown' | 'serial_taken' | 'sample_invalid' | 'no_issue_type' | 'create_failed';
+export type SampleError =
+  | 'already_loaded' | 'not_loaded' | 'nothing_to_restore' | 'project_unknown' | 'serial_taken' | 'sample_invalid' | 'no_issue_type'
+  | 'create_failed';
 
 export interface RemovedSummary {
   workItems: string[];
@@ -74,7 +79,10 @@ export function sampleApi(deps: SampleDeps = {}) {
     reportCount: data.reports.length,
   });
 
-  /** Removes what a record lists; keeps the record (shrunk to what is left) when Jira would not delete a work item. */
+  /**
+   * Removes what a record lists. When Jira would not delete a work item, the record shrinks to what is left and the
+   * installations stay, so the work items still there keep their decisions (docs/decisions/0026).
+   */
   async function removeRecord(rec: SampleRecord): Promise<RemovedSummary> {
     const removed: string[] = [];
     const kept: string[] = [];
@@ -84,11 +92,30 @@ export function sampleApi(deps: SampleDeps = {}) {
         await store.delete(ANSWERS_PREFIX + key);
       } else kept.push(key);
     }
+    if (kept.length > 0) {
+      await store.set(SAMPLE_KEY, { ...rec, workItems: kept });
+      return { workItems: removed, installations: 0, keptWorkItems: kept };
+    }
     let installations = 0;
     for (const id of rec.installationIds) if (await register.deleteInstallation(id)) installations += 1;
-    if (kept.length > 0) await store.set(SAMPLE_KEY, { ...rec, installationIds: [], workItems: kept });
-    else await store.delete(SAMPLE_KEY);
+    await store.delete(SAMPLE_KEY);
     return { workItems: removed, installations, keptWorkItems: kept };
+  }
+
+  /** Registers every sample installation; on the first refusal removes the ones it saved and names the problem. */
+  async function registerAll(): Promise<{ ok: true; ids: string[] } | { ok: false; error: SampleError; serials?: string[] }> {
+    const ids: string[] = [];
+    for (const inst of data.installations) {
+      const { ref: _ref, ...fields } = inst;
+      const saved = await register.saveInstallation(fields);
+      if (!saved.ok) {
+        for (const id of ids) await register.deleteInstallation(id);
+        const serials = saved.problems.map((p) => p.serial).filter((s): s is string => Boolean(s));
+        return serials.length > 0 ? { ok: false, error: 'serial_taken', serials } : { ok: false, error: 'sample_invalid' };
+      }
+      ids.push(saved.installation.id);
+    }
+    return { ok: true, ids };
   }
 
   return {
@@ -103,17 +130,10 @@ export function sampleApi(deps: SampleDeps = {}) {
       const locale = sampleLocale(payload?.locale);
       const rec: SampleRecord = { projectKey, locale, installationIds: [], workItems: [], loadedAt: now().toISOString() };
 
-      for (const inst of data.installations) {
-        const { ref: _ref, ...fields } = inst;
-        const saved = await register.saveInstallation(fields);
-        if (!saved.ok) {
-          await removeRecord(rec);
-          const serials = saved.problems.map((p) => p.serial).filter((s): s is string => Boolean(s));
-          return serials.length > 0 ? { ok: false, error: 'serial_taken', serials } : { ok: false, error: 'sample_invalid' };
-        }
-        rec.installationIds.push(saved.installation.id);
-        await store.set(SAMPLE_KEY, rec);
-      }
+      const registered = await registerAll();
+      if (!registered.ok) return registered;
+      rec.installationIds = registered.ids;
+      await store.set(SAMPLE_KEY, rec);
       for (const report of data.reports) {
         const text = report[locale];
         const key = await jira.createWorkItem(projectKey, issueType, text.summary, text.lines);
@@ -124,6 +144,20 @@ export function sampleApi(deps: SampleDeps = {}) {
         rec.workItems.push(key);
         await store.set(SAMPLE_KEY, rec);
       }
+      return { ok: true, state: await state() };
+    },
+
+    /**
+     * Registers the sample installations again for sample work items that are still there without them (an earlier
+     * Remove sample deleted the installations but Jira kept the work items), so those work items get their decisions back.
+     */
+    async restore(): Promise<SampleResult> {
+      const rec = await record();
+      if (!rec) return { ok: false, error: 'not_loaded' };
+      if (!needsRestore(rec)) return { ok: false, error: 'nothing_to_restore' };
+      const registered = await registerAll();
+      if (!registered.ok) return registered;
+      await store.set(SAMPLE_KEY, { ...rec, installationIds: registered.ids });
       return { ok: true, state: await state() };
     },
 

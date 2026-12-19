@@ -1,7 +1,7 @@
 // Sentences for the "Sample data" tab, built from the message table. Pure, so tests cover both languages.
 import { format, type Messages } from '../../i18n';
 import type { ProjectRef } from '../../jira-write';
-import type { RemovedSummary, SampleError, SampleRecord, SampleState } from '../../sample';
+import { needsRestore, type RemovedSummary, type SampleError, type SampleRecord, type SampleState } from '../../sample';
 import { lookup } from '../../../engine/text';
 
 export const sampleErrorText = (t: Messages, error: SampleError, serials: string[] = []): string =>
@@ -20,6 +20,10 @@ export function removalLines(t: Messages, rec: SampleRecord): string[] {
 
 export const removedText = (t: Messages, r: RemovedSummary): string =>
   format(t['admin.sample.removed'], { items: r.workItems.length, installations: r.installations });
+
+/** The restore notice for sample work items left without their installations; null when nothing needs restoring. */
+export const restoreText = (t: Messages, rec: SampleRecord): string | null =>
+  needsRestore(rec) ? format(t['admin.sample.restore_body'], { keys: rec.workItems.join(', ') }) : null;
 
 export const keptText = (t: Messages, r: RemovedSummary): string | null =>
   r.keptWorkItems.length > 0 ? format(t['admin.sample.kept'], { keys: r.keptWorkItems.join(', ') }) : null;

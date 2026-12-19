@@ -15,5 +15,6 @@ resolver.define('deleteInstallation', ({ payload }) => api.deleteInstallation(pa
 resolver.define('getSampleState', () => sample.getState());
 resolver.define('loadSample', ({ payload, context }) => sample.load(loadRequest(payload, context)));
 resolver.define('removeSample', () => sample.remove());
+resolver.define('restoreSample', () => sample.restore());
 
 export const adminHandler = resolver.getDefinitions();

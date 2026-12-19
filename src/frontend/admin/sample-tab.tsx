@@ -2,13 +2,18 @@
 // click, and remove exactly those again after one confirmation that lists what goes.
 import React, { useState } from 'react';
 import {
-  Button, HelperMessage, Label, Link, List, ListItem, LoadingButton, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle,
+  Button, HelperMessage, Inline, Label, Link, List, ListItem, LoadingButton, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle,
   ModalTransition, SectionMessage, Select, Stack, Text,
 } from '@forge/react';
 import { format, type Messages } from '../../i18n';
 import type { SampleResult, SampleState } from '../../sample';
 import { NoticeMessage, type Notice } from './shared';
-import { introText, keptText, loadedText, removalLines, removedText, sampleErrorText, defaultProjectKey } from './sample-text';
+import {
+  introText, keptText, loadedText, removalLines, removedText, restoreText, sampleErrorText, defaultProjectKey,
+} from './sample-text';
+
+/** The sample resolvers the tab calls. */
+export type SampleCall = 'loadSample' | 'removeSample' | 'restoreSample';
 
 interface Props {
   t: Messages;
@@ -19,7 +24,7 @@ interface Props {
   /** The admin's Jira time zone; the "loaded on" date is shown in it. */
   timeZone?: string;
   /** Calls a sample resolver; null when Jira did not answer. */
-  onCall: (name: 'loadSample' | 'removeSample', payload: Record<string, unknown>) => Promise<SampleResult | null>;
+  onCall: (name: SampleCall, payload: Record<string, unknown>) => Promise<SampleResult | null>;
 }
 
 export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
@@ -29,6 +34,7 @@ export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
   const [extra, setExtra] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const loaded = state.loaded;
+  const restoreNotice = loaded ? restoreText(t, loaded) : null;
 
   const failed = (r: SampleResult | null) => {
     if (r === null) setNotice({ kind: 'error', text: t['admin.save_error'] });
@@ -39,6 +45,13 @@ export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
     setExtra(null);
     const r = await onCall('loadSample', { projectKey: project, locale: locale ?? null });
     if (r?.ok) setNotice({ kind: 'success', text: t['admin.sample.loaded'] });
+    else failed(r);
+  };
+
+  const restore = async () => {
+    setExtra(null);
+    const r = await onCall('restoreSample', {});
+    if (r?.ok) setNotice({ kind: 'success', text: t['admin.sample.restored'] });
     else failed(r);
   };
 
@@ -70,7 +83,17 @@ export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
               ))}
             </List>
           </SectionMessage>
-          <Button appearance="default" isDisabled={busy} onClick={() => setConfirming(true)}>{t['admin.sample.remove']}</Button>
+          {restoreNotice ? (
+            <SectionMessage appearance="warning" title={t['admin.sample.restore_title']}>
+              <Text>{restoreNotice}</Text>
+            </SectionMessage>
+          ) : null}
+          <Inline space="space.100">
+            {restoreNotice ? (
+              <LoadingButton appearance="primary" isLoading={busy} onClick={restore}>{t['admin.sample.restore']}</LoadingButton>
+            ) : null}
+            <Button appearance="default" isDisabled={busy} onClick={() => setConfirming(true)}>{t['admin.sample.remove']}</Button>
+          </Inline>
         </Stack>
       ) : options.length === 0 ? (
         <SectionMessage appearance="warning"><Text>{t['admin.sample.no_projects']}</Text></SectionMessage>

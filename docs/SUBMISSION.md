@@ -48,7 +48,7 @@ Sunclaim is a Forge app on Jira with UI Kit and a Rovo agent.
 - **The agent** (`rovo:agent`) has five actions. Four read (`lookup-installation`, `route-claim`, `list-missing-evidence`, `draft-claim-pack`) and call the same function as the panel, so the chat and the panel always agree. One writes (`record-decision`, `actionVerb: UPDATE`) and needs a required `confirmed` input that the agent sets only after the person says yes.
 - **No outbound network.** The app's scopes are `storage:app`, `read:jira-work` and `write:jira-work`. There is no `external.fetch`, no egress permission and no model call: the language understanding comes from the site's own Rovo agent, and every decision comes from the engine.
 
-The repository has 215 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
+The repository has 218 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
 
 ### Challenges we ran into
 
