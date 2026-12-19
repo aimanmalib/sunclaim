@@ -84,10 +84,12 @@ npx tsc --noEmit
 npx vitest run
 node scripts/semak-i18n.mjs      # English and Malay files carry the same keys
 node scripts/semak-manifest.mjs  # manifest checks that run without Forge credentials
+node scripts/semak-kiraan.mjs    # test counts quoted in README and docs/SUBMISSION.md match the suite
 ```
 
-On 16 December 2026 the root suite ran 13 tests in 4 files (engine, agent action, translations, manifest), all passing, with
-no skipped or focused tests. The routing rules land with one unit test per rule.
+The root suite has 207 tests in 23 files (engine, panel, admin page, agent actions, storage, translations, manifest), all
+passing, with no skipped or focused tests. `node scripts/semak-kiraan.mjs` fails when this sentence or the count in
+`docs/SUBMISSION.md` falls behind the suite. The routing rules land with one unit test per rule.
 
 `scripts/gerbang-ujian.sh` runs all of the above plus the site's unit tests, its production build and its browser tests in
 WebKit and Chromium. Measurements taken on the build site, with the commands used and what came back, are in `docs/P0.md`.

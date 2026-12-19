@@ -9,6 +9,7 @@ step "root: npm ci";        npm ci --no-audit --no-fund
 step "root: typecheck";     npx tsc --noEmit
 step "root: unit tests";    npx vitest run --reporter=dot
 step "root: i18n";          node scripts/semak-i18n.mjs
+step "root: test counts";   node scripts/semak-kiraan.mjs
 if [ -f manifest.yml ]; then
   step "root: manifest";    node scripts/semak-manifest.mjs
   # forge lint needs Forge credentials once manifest.yml carries an app id; credentials never enter CI.
