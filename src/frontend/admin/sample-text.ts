@@ -23,12 +23,32 @@ export const removedText = (t: Messages, r: RemovedSummary): string =>
 export const keptText = (t: Messages, r: RemovedSummary): string | null =>
   r.keptWorkItems.length > 0 ? format(t['admin.sample.kept'], { keys: r.keptWorkItems.join(', ') }) : null;
 
-export const loadedText = (t: Messages, rec: SampleRecord): string =>
+/**
+ * The calendar date of an ISO instant in the admin's time zone (YYYY-MM-DD). Without a usable time zone the date is
+ * the UTC one and says so, so a reader never mistakes it for their own day.
+ */
+export function dateInZone(iso: string, timeZone?: string | null): string {
+  const instant = new Date(iso);
+  if (Number.isNaN(instant.getTime())) return iso;
+  if (timeZone) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(instant);
+      const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+      return `${get('year')}-${get('month')}-${get('day')}`;
+    } catch {
+      // Unknown time zone name: fall through to UTC.
+    }
+  }
+  return `${instant.toISOString().slice(0, 10)} UTC`;
+}
+
+export const loadedText = (t: Messages, rec: SampleRecord, timeZone?: string | null): string =>
   format(t['admin.sample.loaded_body'], {
     installations: rec.installationIds.length,
     count: rec.workItems.length,
     project: rec.projectKey,
-    date: rec.loadedAt.slice(0, 10),
+    date: dateInZone(rec.loadedAt, timeZone),
   });
 
 export const introText = (t: Messages, s: Pick<SampleState, 'installationCount' | 'reportCount'>): string =>

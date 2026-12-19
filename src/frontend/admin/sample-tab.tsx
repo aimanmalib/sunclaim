@@ -16,11 +16,13 @@ interface Props {
   busy: boolean;
   /** The admin's Jira language; the sample reports are created in it when the sample has that language. */
   locale?: string;
+  /** The admin's Jira time zone; the "loaded on" date is shown in it. */
+  timeZone?: string;
   /** Calls a sample resolver; null when Jira did not answer. */
   onCall: (name: 'loadSample' | 'removeSample', payload: Record<string, unknown>) => Promise<SampleResult | null>;
 }
 
-export function SampleTab({ t, state, busy, locale, onCall }: Props) {
+export function SampleTab({ t, state, busy, locale, timeZone, onCall }: Props) {
   const options = state.projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }));
   const [project, setProject] = useState<string | null>(options[0]?.value ?? null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -61,7 +63,7 @@ export function SampleTab({ t, state, busy, locale, onCall }: Props) {
       {loaded ? (
         <Stack space="space.150">
           <SectionMessage appearance="success" title={t['admin.sample.loaded_title']}>
-            <Text>{loadedText(t, loaded)}</Text>
+            <Text>{loadedText(t, loaded, timeZone)}</Text>
             <List type="unordered">
               {loaded.workItems.map((key) => (
                 <ListItem key={key}><Link href={`/browse/${key}`}>{key}</Link></ListItem>

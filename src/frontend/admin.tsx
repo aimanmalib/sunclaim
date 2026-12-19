@@ -108,7 +108,8 @@ const App = () => {
             onSave={saveInstallation} onRemove={removeInstallation} />
         </TabPanel>
         <TabPanel>
-          {sample ? <SampleTab t={t} state={sample} busy={busy} locale={context?.locale} onCall={callSample} />
+          {sample ? <SampleTab t={t} state={sample} busy={busy} locale={context?.locale}
+            timeZone={context?.timezone} onCall={callSample} />
             : <Text>{sampleFailed ? t['admin.load_error'] : t['admin.loading']}</Text>}
         </TabPanel>
       </Tabs>

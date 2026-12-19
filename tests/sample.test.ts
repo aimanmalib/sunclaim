@@ -6,7 +6,7 @@ import { ANSWERS_PREFIX } from '../src/answers';
 import { pickIssueType } from '../src/jira-write';
 import { textToAdf, adfToText } from '../src/adf';
 import { loadRequest, SAMPLE_KEY, type SampleRecord } from '../src/sample';
-import { keptText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
+import { dateInZone, keptText, loadedText, removalLines, sampleErrorText } from '../src/frontend/admin/sample-text';
 import { SAMPLE, sampleDecisions, sampleWorld } from './helpers/sample-run';
 
 const ownInstallation = (serial: string) => ({
@@ -174,5 +174,22 @@ describe('sample tab sentences and Jira helpers', () => {
   it('writes the report lines as paragraphs the panel reads back line by line', () => {
     const lines = ['Serial number: VT-10-0045', 'Cause: product', ' '];
     expect(adfToText(textToAdf(lines))).toBe('Serial number: VT-10-0045\nCause: product');
+  });
+});
+
+describe('loaded date in the admin time zone', () => {
+  const at = '2026-12-18T23:26:04.000Z';
+  it('uses the admin time zone, not UTC', () => {
+    expect(dateInZone(at, 'Asia/Kuala_Lumpur')).toBe('2026-12-19');
+    expect(dateInZone(at, 'UTC')).toBe('2026-12-18');
+  });
+  it('falls back to a labelled UTC date without a usable zone', () => {
+    expect(dateInZone(at)).toBe('2026-12-18 UTC');
+    expect(dateInZone(at, null)).toBe('2026-12-18 UTC');
+    expect(dateInZone(at, 'Not/AZone')).toBe('2026-12-18 UTC');
+  });
+  it('puts the zoned date into the loaded sentence', () => {
+    const rec: SampleRecord = { projectKey: 'SV', locale: 'en', installationIds: ['i1'], workItems: ['SV-1'], loadedAt: at };
+    expect(loadedText(en, rec, 'Asia/Kuala_Lumpur')).toContain('2026-12-19');
   });
 });
