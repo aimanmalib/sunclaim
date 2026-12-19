@@ -1,11 +1,19 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J3b(2)** — salin syot wakil `k-f16bfe84` (`~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/`, 12 PNG;
-  `11-comment.png` = kad «Please review», kini sepadan `video/SHOTS.md`) ke `video/assets/shots/` → semak → render `berat` →
-  `pakej video akhir`. Sebelum render: semak `bukti/sunclaim-k0/catatan.txt` (wakil `k-69c05423`, Copy di production); gagal = baiki /
-  potong skop dahulu. Semak wakil J2 `bukti/sunclaim-h1/catatan.txt` → `docs/TEST-RESULTS.md` + J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT.
-  Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8. ADR seterusnya = **0023**.
+- **Langkah seterusnya: K0c** (PELAN, perancang #8728): bukti larian juri `bukti/sunclaim-h1/` → `docs/bukti/juri-h1/` +
+  `docs/TEST-RESULTS.md` (J2 ✅), dua laluan membuka panel dalam JUDGES/SUBMISSION/README, projek lalai Sample data = software
+  (`defaultProjectKey`), deploy dev + production, butir wakil `sunclaim-k0c`. ADR seterusnya = **0024** (bukan 0023 seperti teks K0c).
+  Kemudian **J3c**: bila butir wakil **`k-b73a5c81`** (YouTube Unlisted, `bukti/sunclaim-video/catatan.txt`, sasaran Ahd 20 Dis
+  12:00 MYT) tiba → sahkan sha = `video/JANA.json`, tambah item Sunclaim `youtube[]` hantar.json (os.replace), pautan ▶︎ video dalam
+  README/README.ms (25 baris pertama, P10) + SUBMISSION. N10u wajib Ahd 20 Dis 20:00 MYT. Lepas itu K0d (bingkai Copy ±12 s).
+- J3b(2) ✅ 19 Dis `3434a10` `03517d1` `1f2a0ef` `26a44a2`: 11 syot production `k-f16bfe84` → `video/assets/shots/` (tanpa suntingan;
+  `06-draft-hujung` tidak dipakai); SHOTS §Captures received (01 tiada «Still needed», 09 tanpa «Needs information»). Copy diukur
+  wakil `k-69c05423`: LULUS (tampal = dialog, sha sama; bingkai Copy muncul ±12 s selepas dialog dibuka). Render Hyperframes di Depot
+  sandbox melalui `berat --hanya sandbox --rangkaian` (bahan = index.html + assets + mp3, BUKAN di `~/.cache` — laluan larangan berat),
+  111 s; `pakej video akhir` di hos (salin video) → `video/demo.mp4` 102.8 s, −16.5 LUFS, −3.2 dBTP, sha256 `6402f99d` (tidak dikomit,
+  ADR 0023). `video/demo.srt` = `node scripts/sari-kata.mjs` (50 kiu dari klip kapsyen; ujian `tests/sari-kata.test.ts`). SUBMISSION
+  189 → 204 ujian. `semak_hantar` V12 GAGAL hanya kerana tiada URL YouTube (butir `k-b73a5c81`). `k-3779ff24` ditutup.
 - K0b ✅ 19 Dis: 9 fail wakil `k-3779ff24` dalam `docs/bukti/ejen/` (sha256 = cap PELAN) + `docs/bukti/ejen/README.md` (4/4 = JUDGES §3,
   dua dapatan); README teras: baris ejen dalam Measured, «Not yet measured» dibuang. `forge logs -e development --since 2d` =
   `route-claim` ×4 (MSD-30, MSD-31 ×2, MSD-32), `list-missing-evidence` MSD-33 `needs_information`, `lookup-installation` found, semua
