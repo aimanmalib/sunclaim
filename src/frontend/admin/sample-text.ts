@@ -1,7 +1,8 @@
 // Sentences for the "Sample data" tab, built from the message table. Pure, so tests cover both languages.
 import { format, type Messages } from '../../i18n';
 import type { ProjectRef } from '../../jira-write';
-import { needsRestore, type RemovedSummary, type SampleError, type SampleRecord, type SampleState } from '../../sample';
+import type { RemovedSummary, SampleError, SampleRecord, SampleState } from '../../sample';
+import { needsRestore } from '../../sample-restore';
 import { lookup } from '../../../engine/text';
 
 export const sampleErrorText = (t: Messages, error: SampleError, serials: string[] = []): string =>

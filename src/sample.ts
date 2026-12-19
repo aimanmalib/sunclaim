@@ -4,6 +4,7 @@
 import rawSample from '../config/sample-data.json';
 import { parseSampleData, sampleLocale, type SampleData, type SampleLocale } from '../engine/sample';
 import { ANSWERS_PREFIX } from './answers';
+import { needsRestore } from './sample-restore';
 import { forgeSampleJira, type ProjectRef, type SampleJira } from './jira-write';
 import { forgeStore, register as forgeRegister, type KeyValueStore, type Register } from './storage';
 
@@ -27,9 +28,6 @@ export interface SampleRecord {
   workItems: string[];
   loadedAt: string;
 }
-
-/** A record whose work items are still in Jira while its installations are gone. */
-export const needsRestore = (rec: SampleRecord): boolean => rec.installationIds.length === 0 && rec.workItems.length > 0;
 
 export interface SampleState {
   loaded: SampleRecord | null;
