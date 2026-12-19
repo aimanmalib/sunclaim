@@ -4,13 +4,16 @@ import { Rooftop, Routes } from "@/components/sunclaim/rooftop";
 import { Facts } from "@/components/sunclaim/facts";
 
 const STEPS = ["report", "decide", "draft"] as const;
+const JUDGE_STEPS = ["register", "report", "edit", "clean"] as const;
 
 /**
  * The full site, shown from the public switch (and before it, to holders of the preview link): the question the
  * product answers, the four answers, how a report becomes a draft, and the same plain sections as the holding page.
- * The product in a device frame and the demo are added here when the app is ready.
+ * The judge section repeats the «try your own installation» steps of docs/JUDGES.md (values in data/site.json).
  */
 export function FullPage({ t }: { t: T }) {
+  const judge = site.judgeTry;
+  const judgeVars = { serial: judge.serial, brand: judge.brand, years: judge.oldYears };
   return (
     <>
       <section className="mx-auto max-w-content px-5 pt-6 sm:px-8 lg:pt-12" data-mode="full">
@@ -43,6 +46,20 @@ export function FullPage({ t }: { t: T }) {
                   <li key={step}>{t(`how.${step}`)}</li>
                 ))}
               </ol>
+            ),
+          },
+          {
+            id: "judges",
+            title: t("judges.title"),
+            body: (
+              <>
+                <p>{t("judges.lead", { minutes: judge.minutes })}</p>
+                <ol className="mt-4 flex list-decimal flex-col gap-3 pl-6 marker:font-semibold">
+                  {JUDGE_STEPS.map((step) => (
+                    <li key={step}>{t(`judges.${step}`, judgeVars)}</li>
+                  ))}
+                </ol>
+              </>
             ),
           },
           { id: "forge", title: t("about.forgeTitle"), body: t("about.forgeBody") },

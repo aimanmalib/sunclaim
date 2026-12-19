@@ -47,6 +47,14 @@
     "decide": "{name} mencari komponen yang dipasang serta tarikhnya dan menyemaknya dengan terma waranti yang pasukan anda simpan dalam app.",
     "draft": "Ia menunjukkan waranti siapa yang terpakai, bukti yang masih tiada dan draf pek tuntutan. Manusia menyemak draf dan menghantar tuntutan."
   },
+  "judges": {
+    "title": "Untuk juri: cuba pemasangan anda sendiri",
+    "lead": "Pilihan, {minutes} minit. Jawapan datang daripada daftar pemasangan, bukan daripada sampel. Daftarkan pemasangan anda sendiri dan lihat jawapannya mengikut tarikh pasang.",
+    "register": "Di Settings, Apps, {name}, buka tab Installations. Daftarkan satu inverter, jenama {brand}, nombor siri {serial}, dipasang dua tahun lalu.",
+    "report": "Cipta work item yang huraiannya menyebut “Serial number: {serial}” dan “Suspected cause: product defect”. Panel memberi Manufacturer claim.",
+    "edit": "Tukar tarikh pasang kepada {years} tahun lalu dan muat semula work item: Out of warranty.",
+    "clean": "Padam work item dan buang pemasangan itu. Sampel tidak disentuh."
+  },
   "scene": {
     "label": "Panel solar di atas bumbung di bawah matahari. Satu panel retak."
   },

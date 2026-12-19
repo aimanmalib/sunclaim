@@ -28,4 +28,5 @@ export const siteUrl = (process.env.KIT_URL || config.url).replace(/\/$/, "");
 export const site = raw as {
   outcomes: string[];
   faultyPanel: number;
+  judgeTry: { serial: string; brand: string; minutes: number; oldYears: number };
 };

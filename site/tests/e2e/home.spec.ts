@@ -24,6 +24,10 @@ async function expectFull(page: Page) {
   await expect(answers).toHaveCount(site.outcomes.length);
   for (const id of site.outcomes) await expect(answers.filter({ hasText: en.outcome[id] })).toHaveCount(1);
   await expect(page.getByTestId("fact-how").locator("li")).toHaveCount(3);
+  const judges = page.getByTestId("fact-judges");
+  await expect(judges.getByRole("heading", { level: 2 })).toHaveText(en.judges.title);
+  await expect(judges.locator("li")).toHaveCount(4);
+  await expect(judges).toContainText(site.judgeTry.serial);
 }
 
 test.describe("before publicAt", () => {

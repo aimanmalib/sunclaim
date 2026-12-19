@@ -47,6 +47,14 @@
     "decide": "{name} looks up the installed parts and their dates and checks them against the warranty terms your team keeps in the app.",
     "draft": "It shows whose warranty applies, the evidence still missing and a draft claim pack. A person reviews the draft and sends the claim."
   },
+  "judges": {
+    "title": "For judges: try your own installation",
+    "lead": "Optional, {minutes} minutes. The answer comes from the installation register, not from the sample. Register your own and watch it follow the install date.",
+    "register": "In Settings, Apps, {name}, open the Installations tab. Register one inverter, brand {brand}, serial {serial}, installed two years ago.",
+    "report": "Create a work item whose description says “Serial number: {serial}” and “Suspected cause: product defect”. The panel gives Manufacturer claim.",
+    "edit": "Edit the install date to {years} years ago and reload the work item: Out of warranty.",
+    "clean": "Delete the work item and remove the installation. The sample is not touched."
+  },
   "scene": {
     "label": "Rooftop solar panels under the sun. One panel is cracked."
   },
