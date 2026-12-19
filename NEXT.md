@@ -1,10 +1,21 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: JG7s** (write-up bonus ke hujung About + peta kriteria; baris PELAN: JG7s → JG8b bila
-  `bukti/sunclaim-jg8/catatan.txt` tiba (butir `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; potong Isn 21 Dis 12:00) → J5d selepas
-  #8808/#8815 → JG13s → JG10a–c). ADR seterusnya = **0029**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0` (tutup
-  `docs/bukti/k0d/deploy.md` baris 19 bila tiba), `k-a1930075` (galeri JG6).
+- **Langkah seterusnya: JG8b** bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-jg8/catatan.txt` tiba (butir
+  `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; belum ada 19 Dis 15:00 UTC; potong Isn 21 Dis 12:00 → ➖ bersebab); sementara itu J5d
+  selepas #8808/#8815 → JG13s → JG10a–c. ADR seterusnya = **0029**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0`, `k-a1930075`.
+  JG8b ✅ nanti = baris `**Potential Impact**`/`**Technological Implementation**` About boleh menunjuk «Try your own installation».
+- **JG7s ✅ 19 Dis** `a346d8d`: About kini berakhir `### Best Agents - Rovo/Assignable agents` (teks `## Bonus prize write-up`
+  DIPINDAH sama tepat; bahagian asal KEKAL untuk helaian) + `### For judges: criteria and evidence` lima baris (Technological
+  Implementation → ROUTING + TEST-RESULTS, Design → galeri 1 + 5, Potential Impact → galeri 4 + SOURCES, Innovation/Idea → galeri 8 +
+  `docs/bukti/s1-tugasan/rest.md`, Presentation → video + laman + JUDGES; pautan `github.com/aimanmalib/sunclaim/blob/main/…`, tiada
+  angka baharu, tiada tanda baca melekat pada URL). Diringkaskan: Challenges (buang «Confirmation before a write» — ada dalam
+  write-up), Accomplishments, Learned, Next, Limits + pendua ejen dalam What it does / How we built it. **`semak_hantar` About = 1463
+  patah (had 1500)**, GAGAL 0 · AMARAN 9 · LULUS 249. `tests/submission.test.ts` += `aboutProblems` (dua subseksyen terakhir, write-up
+  = bahagiannya, lima kriteria tertib, fail pautan wujud): teks HEAD lama = MERAH («last subsections are What's next…, Limits»),
+  sabotaj 5 jenis MERAH, baharu hijau; kiraan ujian kekal 224 (`semak-kiraan.mjs` setuju). Helaian dijana (hackathon `40acafee5`,
+  `grep -c 'For judges: criteria and evidence' HANTAR.md` = 3). JG2s (e) Eligibility disemak semula: kekal ✅ (JG3 Cutoff D120).
+  Gaya + `legasi semak --kandidat` LULUS.
 - **Baiki gerbang 19 Dis** `70b1ff9`: Depot tsc merah `tests/submission.test.ts(26,26)` (`m[1]` = `string | undefined` di bawah
   `noUncheckedIndexedAccess`) → `const rel = m?.[1]`; tsc merah atas kod lama (stash), 0 selepas; vitest 224/224, i18n 263.
 - **JG6 ✅ 19 Dis** `720a987`: `docs/gallery/01…08-*.png` = syot production `video/assets/shots/` 01/02/03/04/06/07/08/10 (DILIHAT
