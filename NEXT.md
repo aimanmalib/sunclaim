@@ -1,9 +1,20 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: JG6** (galeri; baris PELAN: JG6 → JG7s → JG8b bila `bukti/sunclaim-jg8/catatan.txt` tiba (butir
-  `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; potong Isn 21 Dis 12:00) → J5d selepas #8808/#8815 → JG13s → JG10a–c). ADR seterusnya =
-  **0028**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0` (tutup `docs/bukti/k0d/deploy.md` baris 19 bila tiba).
+- **Langkah seterusnya: JG7s** (write-up bonus ke hujung About + peta kriteria; baris PELAN: JG7s → JG8b bila
+  `bukti/sunclaim-jg8/catatan.txt` tiba (butir `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; potong Isn 21 Dis 12:00) → J5d selepas
+  #8808/#8815 → JG13s → JG10a–c). ADR seterusnya = **0029**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0` (tutup
+  `docs/bukti/k0d/deploy.md` baris 19 bila tiba), `k-a1930075` (galeri JG6).
+- **JG6 ✅ 19 Dis** `720a987`: `docs/gallery/01…08-*.png` = syot production `video/assets/shots/` 01/02/03/04/06/07/08/10 (DILIHAT
+  satu-satu: tiada app lain dalam menu, tiada e-mel / avatar / jenama sebenar), dipad ke 3:2 putih 1920×1280, 108–283 KB;
+  `docs/gallery/sources.json` + `scripts/jana-galeri.py` (Pillow, potong/pad sahaja). Had: Devpost help «JPG, PNG or GIF format, 5 MB
+  max file size … 3:2 ratio» (spesifikasi thumbnail; galeri tiada spesifikasi) → ADR 0028. Admin (07) dipotong di atas jadual kerana
+  tajuk «Manufacturer product warranty» berganda (`terms-tab.tsx:120` Heading + caption DynamicTable) — pembaikan = susulan. Kapsyen
+  Rovo (08) menyebut chat dibuka dari work item lain. SUBMISSION `## Image gallery` = «N. `docs/gallery/…png` kapsyen», 1456 aksara
+  (had item 1500). `tests/submission.test.ts`: fail wujud, 3:2 (IHDR), ≤ 5 MB, laluan `[\w-]+` (tolak `..`); sabotaj nama hilang,
+  laluan `..`, tanpa laluan, 16:9 = MERAH, dipulihkan hijau. Helaian dijana (hackathon `6823507cc`, `grep -c docs/gallery/0` = 8).
+  Butir wakil **`k-a1930075`** (`wakil:draf-borang`, `--lorong sunting`, draf 1355406, 8 imej + kapsyen, TANPA Submit, sasaran Isn 21
+  Dis 12:00 MYT, bukti `bukti/sunclaim-galeri/catatan.txt`). Gaya + `legasi semak --kandidat` LULUS; pagar LULUS.
 - **JG8a ✅ 19 Dis**: `tests/judge-own-installation.test.ts` (3 it, config sebenar `warranty-terms.json` + `report-parsing.json`, bukan
   fixture): `adminApi.saveInstallation` siri `JUDGE-INV-7731` (bukan siri contoh — diuji) inverter jenama terma pertama, pasang 2 tahun
   sebelum laporan → work item berlabel → panel `manufacturer_claim`, `product.endsOn` dikira dari `productMonths` config; sunting tarikh
