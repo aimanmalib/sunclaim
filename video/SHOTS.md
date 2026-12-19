@@ -5,6 +5,8 @@ voice lines). Every product picture is a real capture inside Jira on the build s
 `one-atlas-asus.atlassian.net`, taken from the **production** install of Sunclaim with the one-click sample loaded. Scenes
 without a product picture are type only: no drawn diagrams of the product, no third-party logos, no real manufacturer names.
 
+Live screen recordings of the Rovo agent that may replace shots 08–11: `video/CLIPS.md` (generated from `video/clips.json`; ADR 0029).
+
 ## Running order
 
 | Scene | Starts at (s) | What it shows | Picture | Source |

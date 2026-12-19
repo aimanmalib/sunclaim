@@ -1,0 +1,71 @@
+{
+  "_nota": "Live screen recordings of the Rovo agent for the demo film (JG10). A delegate records the clips; `node scripts/semak-rakaman.mjs <folder>` checks the delivered folder, `--potong` cuts each clip to its film slot. video/CLIPS.md is generated from this file (`node scripts/semak-rakaman.mjs --doc`). Slots follow the scene times in video/index.tmpl (a test keeps them equal).",
+  "tapak": "one-atlas-asus.atlassian.net",
+  "app": "production",
+  "rakam": {
+    "lebar": 1920,
+    "tinggi": 1080,
+    "fps_min": 24,
+    "fps_maks": 60,
+    "bunyi": false,
+    "saat_min": 3,
+    "saat_maks": 120
+  },
+  "simpan_saat": { "min": 20, "maks": 45 },
+  "laju_maks": 3,
+  "pendek_min": 0.5,
+  "keluar": { "folder": "video/assets/clips", "fps": 30, "crf": 18 },
+  "aturan": [
+    "The production app only: agent «Sunclaim» with no development label beside its name (production = purple icon).",
+    "Screen recording of the browser page area, exactly 1920 × 1080, 24 to 60 frames per second, no sound track (MP4).",
+    "Light theme, Jira language English, browser zoom 125 %.",
+    "Left sidebar collapsed (it names other apps). No notification, e-mail address, avatar photo or personal name in view.",
+    "Mouse pointer visible; move it calmly to what is pressed and leave it still while the agent answers.",
+    "Use the sample loaded in project MSD (write the R1, R2 and R4 keys in catatan.txt). Never edit a recording.",
+    "If the screen says something other than the words below, record it as it is and write down what it says."
+  ],
+  "klip": [
+    {
+      "id": "r1",
+      "fail": "r1-rovo-route.mp4",
+      "tajuk": "Rovo chat: whose warranty covers R1",
+      "ganti": ["08-rovo-r1.png"],
+      "slot": { "mula": 67.5, "tamat": 72.6 },
+      "langkah": [
+        "Open Rovo chat and choose the agent «Sunclaim».",
+        "Start recording. Type «Whose warranty covers <R1 key>?» and send.",
+        "Stop recording 2 seconds after the full answer is shown."
+      ],
+      "mesti_kelihatan": ["the R1 key", "Manufacturer claim"]
+    },
+    {
+      "id": "r2",
+      "fail": "r2-rovo-evidence.mp4",
+      "tajuk": "Rovo chat: missing evidence for R4",
+      "ganti": ["09-rovo-r4.png"],
+      "slot": { "mula": 72.6, "tamat": 77.5 },
+      "langkah": [
+        "In the same chat, start recording.",
+        "Type «What evidence is missing before we can claim <R4 key>?» and send.",
+        "Stop recording 2 seconds after the full answer is shown."
+      ],
+      "mesti_kelihatan": ["the R4 key", "the list of what is missing"]
+    },
+    {
+      "id": "r3",
+      "fail": "r3-assign-confirm.mp4",
+      "tajuk": "Work item assigned to Sunclaim, a person confirms, the comment is written",
+      "ganti": ["10-assigned.png", "11-comment.png"],
+      "slot": { "mula": 77.5, "tamat": 86.4 },
+      "langkah": [
+        "Open R2 «Water inside the DC isolator after heavy rain». Start recording.",
+        "Assign R2 to «Sunclaim» and wait for the agent's reply in Agent sessions.",
+        "Answer «yes» in «Tell Sunclaim what to do…»; Rovo shows the «Please review» card.",
+        "Press «Confirm selected» (the person's step), go back to R2 and scroll to the new comment.",
+        "Stop recording 2 seconds after the comment is in view. Waiting time is cut later with «bahagian=»."
+      ],
+      "mesti_kelihatan": ["Please review", "Confirm selected", "the comment on R2"]
+    }
+  ],
+  "catatan": "catatan.txt beside the clips: one line per clip, «<file> · <UTC time> · bahagian=<from>-<to>[,<from>-<to>…] · <what the screen showed>». «bahagian=» (seconds in the recording) marks the parts the film keeps, in order; without it the whole clip is kept."
+}

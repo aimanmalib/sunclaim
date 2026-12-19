@@ -1,0 +1,109 @@
+// Live Rovo recordings (JG10): video/clips.json is checked against the film it feeds, the delegate's instructions
+// (video/CLIPS.md) are generated from it, and the folder checker and the cut plan work on ffprobe JSON fixtures.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  checkFolder, clipsDoc, cutArgs, parseNotes, rate, slotSeconds, type Probe, type Spec,
+} from '../scripts/semak-rakaman.mjs';
+
+const spec: Spec = JSON.parse(readFileSync('video/clips.json', 'utf8'));
+const tmpl = readFileSync('video/index.tmpl', 'utf8');
+
+const probe = (o: { w?: number; h?: number; fps?: string; s?: number; audio?: boolean } = {}): Probe => ({
+  streams: [
+    { codec_type: 'video', width: o.w ?? 1920, height: o.h ?? 1080, avg_frame_rate: o.fps ?? '30/1' },
+    ...(o.audio ? [{ codec_type: 'audio' }] : []),
+  ],
+  format: { duration: String(o.s ?? 12) },
+});
+const goodProbes = () => ({ 'r1-rovo-route.mp4': probe(), 'r2-rovo-evidence.mp4': probe(), 'r3-assign-confirm.mp4': probe({ s: 60 }) });
+const goodNotes = [
+  'r1-rovo-route.mp4 · 12:01 · bahagian=1-9 · answer «MSD-35 … Manufacturer claim»',
+  'r2-rovo-evidence.mp4 · 12:03 · bahagian=0.5-8 · list of missing evidence for MSD-38',
+  'r3-assign-confirm.mp4 · 12:06 · bahagian=0-6,30-38.5 · Please review, Confirm selected, comment on MSD-36',
+].join('\n');
+
+/** Scene start + length, and the cross-over times, as index.tmpl writes them. */
+function scene(id: string) {
+  const m = tmpl.match(new RegExp(`id="s-${id}"[^>]*data-start="([\\d.]+)" data-duration="([\\d.]+)"`));
+  if (!m) throw new Error(`scene ${id} not in index.tmpl`);
+  return { start: Number(m[1]), end: Math.round((Number(m[1]) + Number(m[2])) * 100) / 100 };
+}
+function crossover(id: string) {
+  const m = tmpl.match(new RegExp(`\\["#${id}", ([\\d.]+)\\]`));
+  if (!m) throw new Error(`cross-over ${id} not in index.tmpl`);
+  return Number(m[1]);
+}
+
+describe('live Rovo recordings', () => {
+  it('slots are the film times of the pictures they replace', () => {
+    const rovo = scene('rovo');
+    const rekod = scene('rekod');
+    const byId = Object.fromEntries(spec.klip.map((c) => [c.id, c]));
+    expect(byId.r1?.slot).toEqual({ mula: rovo.start, tamat: crossover('rovo-2') });
+    expect(byId.r2?.slot).toEqual({ mula: crossover('rovo-2'), tamat: rovo.end });
+    expect(byId.r3?.slot).toEqual({ mula: rekod.start, tamat: rekod.end });
+    for (const c of spec.klip) for (const g of c.ganti) expect(tmpl, g).toContain(`assets/shots/${g}`);
+    expect(spec.klip.reduce((s, c) => s + slotSeconds(c), 0)).toBeLessThanOrEqual(spec.simpan_saat.min);
+  });
+
+  it('records the production app on the build site, 1920 × 1080, silent', () => {
+    expect(spec).toMatchObject({ tapak: 'one-atlas-asus.atlassian.net', app: 'production' });
+    expect(spec.rakam).toMatchObject({ lebar: 1920, tinggi: 1080, fps_min: 24, fps_maks: 60, bunyi: false });
+    expect(spec.simpan_saat).toEqual({ min: 20, maks: 45 });
+    const r3 = spec.klip.find((c) => c.id === 'r3');
+    expect(r3?.langkah.join(' ')).toMatch(/Confirm selected/);
+  });
+
+  it('the committed CLIPS.md is generated from clips.json', () => {
+    expect(readFileSync('video/CLIPS.md', 'utf8')).toBe(clipsDoc(spec));
+  });
+
+  it('reads frame rates and catatan lines', () => {
+    expect(rate('30000/1001')).toBeCloseTo(29.97, 2);
+    expect(rate('0/0')).toBe(0);
+    const notes = parseNotes(goodNotes, spec.klip.map((c) => c.fail));
+    expect(notes['r3-assign-confirm.mp4']?.parts).toEqual([[0, 6], [30, 38.5]]);
+    expect(parseNotes('r1-rovo-route.mp4 · 12:01 · answer', ['r1-rovo-route.mp4'])['r1-rovo-route.mp4']?.parts).toBeNull();
+    expect(parseNotes('r1-rovo-route.mp4 · bahagian=3- · x', ['r1-rovo-route.mp4'])['r1-rovo-route.mp4']?.error).toMatch(/not read/);
+  });
+
+  it('a good folder passes', () => {
+    expect(checkFolder(spec, goodProbes(), goodNotes)).toEqual([]);
+  });
+
+  it('names every kind of bad folder', () => {
+    const bad = (change: (p: Record<string, Probe | null>) => void, notes: string | null = goodNotes) => {
+      const p: Record<string, Probe | null> = goodProbes();
+      change(p);
+      return checkFolder(spec, p, notes).join('\n');
+    };
+    expect(bad((p) => { p['r1-rovo-route.mp4'] = null; })).toMatch(/r1-rovo-route.mp4: missing/);
+    expect(bad((p) => { p['r1-rovo-route.mp4'] = probe({ w: 1280, h: 720 }); })).toMatch(/1280 × 720/);
+    expect(bad((p) => { p['r2-rovo-evidence.mp4'] = probe({ fps: '15/1' }); })).toMatch(/15 fps/);
+    expect(bad((p) => { p['r2-rovo-evidence.mp4'] = probe({ audio: true }); })).toMatch(/sound track/);
+    expect(bad((p) => { p['r1-rovo-route.mp4'] = probe({ s: 2 }); })).toMatch(/2 s long/);
+    expect(bad(() => {}, null)).toMatch(/catatan.txt: missing/);
+    expect(bad(() => {}, goodNotes.replace(/^r2.*$/m, ''))).toMatch(/r2-rovo-evidence.mp4: no line in catatan/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-30'))).toMatch(/outside the 12 s recording/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=0-6,30-38.5', 'bahagian=30-38,0-6'))).toMatch(/out of order/);
+    expect(bad((p) => { p['r3-assign-confirm.mp4'] = probe({ s: 60 }); }, goodNotes.replace('bahagian=0-6,30-38.5', 'bahagian=0-40'))).toMatch(/more than 3× speed/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-2'))).toMatch(/record longer/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-4').replace('bahagian=0.5-8', 'bahagian=0.5-3').replace('30-38.5', '30-37'))).toMatch(/kept 18\.5 s in all/);
+  });
+
+  it('cuts to the slot length, speeds up long clips only, keeps no sound', () => {
+    const r3 = spec.klip.find((c) => c.id === 'r3')!;
+    const fast = cutArgs(spec, r3, [[0, 6], [30, 38.5]], 'in.mp4', 'out.mp4');
+    const graph = fast[fast.indexOf('-filter_complex') + 1] ?? '';
+    expect(graph).toContain('[0:v]trim=start=0:end=6');
+    expect(graph).toContain('[0:v]trim=start=30:end=38.5');
+    expect(graph).toContain('concat=n=2:v=1:a=0');
+    expect(graph).toContain('setpts=(PTS-STARTPTS)/1.63');
+    expect(fast).toContain('-an');
+    expect(fast[fast.indexOf('-t') + 1]).toBe('8.9');
+    const r1 = spec.klip.find((c) => c.id === 'r1')!;
+    const slow = cutArgs(spec, r1, [[0, 3]], 'in.mp4', 'out.mp4');
+    expect(slow[slow.indexOf('-filter_complex') + 1]).toContain('setpts=(PTS-STARTPTS)/1,');
+  });
+});
