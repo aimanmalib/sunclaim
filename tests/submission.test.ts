@@ -22,12 +22,13 @@ function imageProblems(captions: string[], root: URL = ROOT): string[] {
   const [rw, rh] = GALLERY.ratio;
   captions.forEach((c, i) => {
     const m = /^\d+\. `(docs\/gallery\/[\w-]+\.png)` \S/.exec(c);
-    if (!m) return problems.push(`Image gallery: caption ${i + 1} has no docs/gallery/*.png file`);
-    const file = new URL(m[1], root);
-    if (!existsSync(file)) return problems.push(`Image gallery: ${m[1]} missing`);
-    if (statSync(file).size > GALLERY.maxBytes) problems.push(`Image gallery: ${m[1]} over ${GALLERY.maxBytes} bytes`);
+    const rel = m?.[1];
+    if (!rel) return problems.push(`Image gallery: caption ${i + 1} has no docs/gallery/*.png file`);
+    const file = new URL(rel, root);
+    if (!existsSync(file)) return problems.push(`Image gallery: ${rel} missing`);
+    if (statSync(file).size > GALLERY.maxBytes) problems.push(`Image gallery: ${rel} over ${GALLERY.maxBytes} bytes`);
     const size = pngSize(file);
-    if (!size || size[0] * rh !== size[1] * rw) problems.push(`Image gallery: ${m[1]} not ${rw}:${rh}`);
+    if (!size || size[0] * rh !== size[1] * rw) problems.push(`Image gallery: ${rel} not ${rw}:${rh}`);
   });
   return problems;
 }
