@@ -1,15 +1,18 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J3b(2)** (render draf, [hos]): bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/catatan.txt`
-  wujud (butir wakil **`k-f16bfe84`**, sasaran Sab 19 Dis 18:00 MYT) → salin 01–11 TANPA suntingan ke `video/assets/shots/` (nama
-  tepat `video/SHOTS.md`; syot yang tiada/berlainan = buang blok babak itu dari `index.tmpl` + baris `skrip.json`/`filem.json`, ADR
-  0019), semak masa silang (`#sebab-2` 35.0, `#draf-2` 52.4, `#rovo-2` 72.6, `#rekod-2` 82.4 dalam skrip GSAP) ikut suara,
-  `pakej video bina --semak-sahaja` (kini GAGAL HANYA kerana 11 fail `assets/shots/` belum ada) → render melalui `berat` (bukan hos;
-  `df -h /` 21 GB 19 Dis) → `pakej video akhir` → `video/demo.mp4` + `JANA.json`.
-  SEBELUM itu, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud (folder ada 3 png,
-  belum catatan 19 Dis 02:00 UTC) → `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + ukur tapak, tanda J2 ✅.
-  N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8.
+- **Langkah seterusnya: K0b** (bukti ejen Rovo wakil `k-3779ff24` → `docs/bukti/ejen/` + dua dapatan: SHOTS «Please review», SUBMISSION /
+  JUDGES §4 «Only visible to you» + Draft comment, ADR baharu `Refines: 0011, 0018` — nombor seterusnya **0022**; baris K0b PELAN penuh).
+  Selepas K0b: J3b(2) (syot `k-f16bfe84` SUDAH TIBA `bukti/sunclaim-syot/`) → render `berat`. Semak wakil J2 `bukti/sunclaim-h1/catatan.txt`
+  → `docs/TEST-RESULTS.md` + J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: K0b → N10u → J3 → J1e → L1 → J5 → J8.
+- K0 ✅ 19 Dis `59aca6a` `de382e8` `ac19473` `ba4044c`: bukti wakil `k-50d5b077` (5 fail, sha256 = cap PELAN) dalam `docs/bukti/teras/`
+  + baris Measured (5/5 = JUDGES, Load sample 9.5 s); JUDGES §3 «View app actions → Sunclaim»; tarikh Sample data dalam zon admin
+  (`dateInZone`, tiada zon = «… UTC»); butang **Copy** dalam dialog draf melalui `Frame` Custom UI `resources/copy-frame/` (bundle esbuild
+  `scripts/bina-copy-frame.mjs`, dibina dalam `forge-deploy.sh`, tidak dikomit; Events API; Clipboard API → execCommand → mesej gagal),
+  ADR 0021. Ujian root 201 (klon `git archive`). Deploy dev 3.3.0 + production (lihat `docs/bukti/k0/deploy.md`). Copy BELUM diukur di
+  tapak: butir wakil **`k-69c05423`** (production, tekan Copy + tampal; admin tarikh zon; `bukti/sunclaim-k0/catatan.txt`, sasaran Ahd 20
+  Dis 12:00 MYT). Gagal = pembina potongan seterusnya membaiki sebelum J3b render (potong skop: buang Frame, JUDGES «select the text and
+  copy it», ADR menindih 0021).
 - J3b(1) ✅ 19 Dis: `video/index.tmpl` 11 babak — babak teks (buka: petikan R4 + lukisan atap laman dengan retak dilukis; masalah:
   tiga penanggung + titik aksen; forge: empat modul; tutup: tanda SVG + nama + alamat) + 7 babak produk (bingkai pelayar, tajuk kiri,
   push-in / silang dua syot). Rupa = token laman, bukan tema dek (ADR 0020); Figtree + Geist Mono dibenam dari `video/assets/fonts/`
