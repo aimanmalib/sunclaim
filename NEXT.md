@@ -5,6 +5,8 @@
   `bukti/sunclaim-jg8/catatan.txt` tiba (butir `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; potong Isn 21 Dis 12:00) → J5d selepas
   #8808/#8815 → JG13s → JG10a–c). ADR seterusnya = **0029**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0` (tutup
   `docs/bukti/k0d/deploy.md` baris 19 bila tiba), `k-a1930075` (galeri JG6).
+- **Baiki gerbang 19 Dis** `70b1ff9`: Depot tsc merah `tests/submission.test.ts(26,26)` (`m[1]` = `string | undefined` di bawah
+  `noUncheckedIndexedAccess`) → `const rel = m?.[1]`; tsc merah atas kod lama (stash), 0 selepas; vitest 224/224, i18n 263.
 - **JG6 ✅ 19 Dis** `720a987`: `docs/gallery/01…08-*.png` = syot production `video/assets/shots/` 01/02/03/04/06/07/08/10 (DILIHAT
   satu-satu: tiada app lain dalam menu, tiada e-mel / avatar / jenama sebenar), dipad ke 3:2 putih 1920×1280, 108–283 KB;
   `docs/gallery/sources.json` + `scripts/jana-galeri.py` (Pillow, potong/pad sahaja). Had: Devpost help «JPG, PNG or GIF format, 5 MB
