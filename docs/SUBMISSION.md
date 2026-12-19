@@ -2,8 +2,7 @@
 
 Source text for the Devpost form, one section per field, in English. Numbers come from the app and its repository
 (tests counted with `npx vitest run`, scopes and modules from `manifest.yml`, measurements in `docs/P0.md` and
-`docs/bukti/`). The installation link and the image gallery are filled in on the form from the developer console and
-the finished film.
+`docs/bukti/`).
 
 ## Project name
 
@@ -48,7 +47,7 @@ Sunclaim is a Forge app on Jira with UI Kit and a Rovo agent.
 - **The agent** (`rovo:agent`) has five actions. Four read (`lookup-installation`, `route-claim`, `list-missing-evidence`, `draft-claim-pack`) and call the same function as the panel, so the chat and the panel always agree. One writes (`record-decision`, `actionVerb: UPDATE`) and needs a required `confirmed` input that the agent sets only after the person says yes.
 - **No outbound network.** The app's scopes are `storage:app`, `read:jira-work` and `write:jira-work`. There is no `external.fetch`, no egress permission and no model call: the language understanding comes from the site's own Rovo agent, and every decision comes from the engine.
 
-The repository has 219 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
+The repository has 221 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
 
 ### Challenges we ran into
 
@@ -103,6 +102,28 @@ https://youtu.be/84P4x8PlpF0 (1 min 43 s, English captions)
 - Organization: N/A
 - New or existing project: New
 
+## Image gallery
+
+Captions in upload order. Every image is a capture of the production app on a Jira test site; brands and serial numbers are the fictional sample data.
+
+1. Manufacturer claim on a battery fault: claim it from Vantrel (a sample brand). Product warranty until 2034-09-19, workmanship until 2029-09-19, and the evidence the claim needs.
+2. A panel fault with no known cause: Needs information. Sunclaim asks whether the product or the installation failed instead of guessing.
+3. The same report after the technician picks Product fault: a manufacturer claim against the panel maker, covered until 2035-04-11.
+4. Out of warranty: the installation work failed after the 60-month workmanship warranty ended on 2025-11-29.
+5. The claim pack: subject and message addressed to the manufacturer, editable, with no send button.
+6. The admin page: the workmanship period and the evidence each claim needs are a form, not code.
+7. Rovo chat: the Sunclaim agent gives the same manufacturer claim, with the end dates and the evidence still missing.
+8. A fault report assigned to the Sunclaim agent: Installer workmanship, the reasons, and a question before it records anything.
+
+## Start date
+
+- Start date: 11 December 2026
+- New or existing project: New
+
+## Installation link
+
+https://developer.atlassian.com/console/install/c9c17051-63c0-47b9-90cf-adeeb4aa2273?signature=AYABeIcMuJ9nm6MTd5DCBfwOYO0AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBUv7C5lTxxQ%2B%2B8ojJdh0azQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHeYgt6uQO3Mu3QXSQIBEIA7lh1aQGhYK3yAp6mistVdrad1b8kCQ0rmoTgQYf9saGAY7Z1sj8JiNCzDsof0iclj7jy7Ss2hKcfsNpgAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEHzcHs7LlPoVD0jwyseVWJAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMT%2BPxz6pcSArw6mE7AgEQgDupgr4T%2Fs9SK7TnOKF9cqLG8nwU3AtSzykkZDeHJMooKrkZQXzyvURrrp%2FbWMYErw7IrMB2vub6zVxGOAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdVtdmMO7478FpM7QMl5lfYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAydfRA6Tn%2Be29U%2BEdYCARCAOyhSfk%2BmOsO9vC%2FNiZD7aMlYU66Q83BVJBP1eU1Kn7QoaVi9ALjgeJpdHHR1%2BzGsyYNkz71V5xysShSmAgAAAAAMAAAQAAAAAAAAAAAAAAAAAKdblu0hTiYgBuyzAsSBGwj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIf%2FRug%2F16PwQEY%2BvFiPvwtppa0jI0pECSpDwgQVhVddV53P3TtOc%2FAgEDVbGWIfKEqWzb%2Fjy1%2FwNECOnFNVDcQ4CE%3D&product=jira
+
 ## Testing instructions
 
 Site requirement: Jira; Rovo optional for the agent steps. About 10 minutes.
@@ -156,6 +177,15 @@ One suggestion: document assignment of work items to Forge `rovo:agent` modules 
 
 - Experience with Forge: A lot
 - Likely to build on Forge again: Likely
+
+## Eligibility checkboxes
+
+Tick all four. The entrant is one person who lives in Malaysia; the Official Rules do not exclude Malaysia. The fourth box is on the last page before Submit.
+
+- [x] Age: the entrant has reached the age of majority where they live.
+- [x] Jurisdiction: the entrant lives in a place that may take part.
+- [x] Not connected to the organisers: the entrant does not work for, represent or act for the sponsor, the administrator or their affiliates.
+- [x] Rules: the entrant has read and accepts the Official Rules and the Devpost Terms of Service.
 
 ## Which AI tools have you leveraged while working on this project?
 
