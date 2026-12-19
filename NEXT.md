@@ -1,8 +1,16 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: K0d** (bingkai Copy dialog draf ±12 s: ukur punca, kurangkan atau tulis «Copy appears a moment after the
-  dialog opens» / potong skop ikut K0). N10u WAJIB Ahd 20 Dis 20:00 MYT (baca `k-06963ad3`). ADR seterusnya = **0025**.
+- **Langkah seterusnya: N10u** Ahd 20 Dis 20:00 MYT (baca wakil `k-06963ad3` + `k-aae2e3e0`). ADR seterusnya = **0026**.
+- K0d ✅ 19 Dis `8f1523d` `9cb3fa1`: punca diukur = bingkai Copy memuat (4 px = kandungan dengan butang tersembunyi) tetapi
+  menyembunyikan butang sehingga teks panel tiba melalui Events API, dan meminta SEKALI. Kini butang muncul sebaik skrip jalan
+  (label locales melalui `messagesFor`, kemudian locale Jira `view.getContext()`), minta teks setiap 500 ms ≤ 60 kali
+  (`config/copy-frame.json`, `src/copy-frame/handshake.ts`), tekan sebelum teks = tunggu ≤ 3 s lalu mesej gagal sedia ada;
+  `data-timing` pada `<body>` bingkai. Ukuran setempat `scripts/ukur-copy-frame.mjs` (Chromium + WebKit, jambatan tiruan):
+  minta pertama hilang → lama TIDAK PERNAH muncul, baharu teks ±0.4–0.7 s selepas panel mendengar (`docs/bukti/k0d/`). ADR 0025.
+  Ujian root 215/24 (SUBMISSION + README dikemas; gaya + legasi LULUS). Deploy dev 3.5.0 + production 2.3.0 Up-to-date.
+  Wakil **`k-aae2e3e0`** (production: dialog → butang Copy berapa saat + `data-timing` + tampal, sasaran Ahd 20 Dis 18:00 MYT):
+  butang masih > 3 s ⇒ N10u tambah ayat JUDGES «Copy appears a moment after the dialog opens».
 - J3c ✅ 19 Dis: URL wakil `k-b73a5c81` = https://youtu.be/84P4x8PlpF0 (Unlisted, saluran sandaran Aiman Malib, sha `6402f99d` =
   `video/JANA.json`; `youtube[]` hantar.json sudah ditambah oleh `youtube_kunci siap`). Pautan «▶︎ video, 103 s» baris 8 README +
   README.ms; SUBMISSION §Video demo link. `semak_hantar` GAGAL 0. Butir wakil baharu **`k-42fa9b5e`**: tukar video Sunclaim ke Public
