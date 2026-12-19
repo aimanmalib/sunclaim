@@ -185,6 +185,8 @@ resources:
     path: resources/agent
   - key: assets
     path: resources/assets
+  - key: copy-frame
+    path: resources/copy-frame
 permissions:
   scopes:
     - storage:app

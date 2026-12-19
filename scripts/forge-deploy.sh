@@ -10,6 +10,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 [ -z "$(git status --porcelain)" ] || { echo "working tree not clean; commit before deploying" >&2; exit 1; }
 now="forge-${env}-semasa"; before="forge-${env}-sebelum"
 if prev="$(git rev-parse -q --verify "refs/tags/$now^{commit}")"; then git tag -f "$before" "$prev" >/dev/null; fi
+node scripts/bina-copy-frame.mjs
 npx forge deploy -e "$env" --non-interactive "${@:2}"
 git tag -f "$now" HEAD >/dev/null
 echo "forge-deploy: $env = $(git rev-parse --short HEAD) (rollback tags are local to this clone)"

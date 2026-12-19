@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Button, Checkbox, Heading, Inline, Label, List, ListItem, Lozenge, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle,
+  Button, Checkbox, Frame, Heading, Inline, Label, List, ListItem, Lozenge, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle,
   ModalTransition, SectionMessage, Select, Stack, Strong, Text, TextArea, Textfield, useProductContext,
 } from '@forge/react';
-import { invoke } from '@forge/bridge';
+import { events, invoke } from '@forge/bridge';
 import { format, messagesFor } from '../i18n';
 import type { ClaimPack } from '../../engine/claim-pack';
 import type { PanelResult, PanelView } from '../panel';
 import { FROM_REPORT, panelModel } from './panel/model';
-import { checkedOf } from './admin/shared';
+import { checkedOf, valueOf } from './admin/shared';
+import { COPY_READY_EVENT, COPY_TEXT_EVENT, copyPayload } from './panel/copy-text';
 
 type DraftResult = { ok: true; draft: ClaimPack } | { ok: false };
 
@@ -22,10 +23,21 @@ const App = () => {
   const [saveFailed, setSaveFailed] = useState(false);
   const [draft, setDraft] = useState<ClaimPack | null>(null);
   const [draftFailed, setDraftFailed] = useState(false);
+  // The draft as the person edits it: the Copy frame copies this, not the text Sunclaim first suggested.
+  const [edited, setEdited] = useState<{ subject: string; body: string }>({ subject: '', body: '' });
 
   useEffect(() => {
     invoke<PanelResult>('getPanel').then((r) => setResult(r as PanelResult)).catch(() => setFailed(true));
   }, []);
+
+  // Keep the Copy frame in step with the dialog: send on every edit, and again when the frame says it is ready.
+  useEffect(() => {
+    if (!draft) return undefined;
+    const payload = copyPayload(table, edited.subject, edited.body);
+    void events.emit(COPY_TEXT_EVENT, payload).catch(() => undefined);
+    const ready = events.on(COPY_READY_EVENT, () => events.emit(COPY_TEXT_EVENT, payload));
+    return () => { void ready.then((sub) => sub.unsubscribe()).catch(() => undefined); };
+  }, [draft, edited, table]);
 
   if (failed) return <Text>{t['panel.error']}</Text>;
   if (!result) return <Text>{t['panel.loading']}</Text>;
@@ -50,7 +62,12 @@ const App = () => {
   const openDraft = () => {
     setDraftFailed(false);
     invoke<DraftResult>('getDraft', { locale: context?.locale ?? null })
-      .then((r) => ((r as DraftResult).ok ? setDraft((r as { draft: ClaimPack }).draft) : setDraftFailed(true)))
+      .then((r) => {
+        if (!(r as DraftResult).ok) return setDraftFailed(true);
+        const d = (r as { draft: ClaimPack }).draft;
+        setEdited({ subject: d.subject, body: d.body });
+        setDraft(d);
+      })
       .catch(() => setDraftFailed(true));
   };
 
@@ -116,10 +133,13 @@ const App = () => {
             <ModalBody>
               <Stack space="space.100">
                 <Label labelFor="sunclaim-draft-subject">{t['panel.draft_subject']}</Label>
-                <Textfield id="sunclaim-draft-subject" defaultValue={draft.subject} />
+                <Textfield id="sunclaim-draft-subject" defaultValue={draft.subject}
+                  onChange={(e: unknown) => setEdited((x) => ({ ...x, subject: valueOf(e) }))} />
                 <Label labelFor="sunclaim-draft-body">{t['panel.draft_body']}</Label>
-                <TextArea id="sunclaim-draft-body" defaultValue={draft.body} minimumRows={14} resize="vertical" />
+                <TextArea id="sunclaim-draft-body" defaultValue={draft.body} minimumRows={14} resize="vertical"
+                  onChange={(e: unknown) => setEdited((x) => ({ ...x, body: valueOf(e) }))} />
                 <Text>{t['panel.human_sends']}</Text>
+                <Frame resource="copy-frame" />
               </Stack>
             </ModalBody>
             <ModalFooter>
