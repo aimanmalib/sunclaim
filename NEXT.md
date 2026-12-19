@@ -1,12 +1,16 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: K0c** (PELAN, perancang #8728): bukti larian juri `bukti/sunclaim-h1/` → `docs/bukti/juri-h1/` +
-  `docs/TEST-RESULTS.md` (J2 ✅), dua laluan membuka panel dalam JUDGES/SUBMISSION/README, projek lalai Sample data = software
-  (`defaultProjectKey`), deploy dev + production, butir wakil `sunclaim-k0c`. ADR seterusnya = **0024** (bukan 0023 seperti teks K0c).
-  Kemudian **J3c**: bila butir wakil **`k-b73a5c81`** (YouTube Unlisted, `bukti/sunclaim-video/catatan.txt`, sasaran Ahd 20 Dis
+- **Langkah seterusnya: J3c** bila butir wakil **`k-b73a5c81`** (YouTube Unlisted, `bukti/sunclaim-video/catatan.txt`, sasaran Ahd 20 Dis
   12:00 MYT) tiba → sahkan sha = `video/JANA.json`, tambah item Sunclaim `youtube[]` hantar.json (os.replace), pautan ▶︎ video dalam
-  README/README.ms (25 baris pertama, P10) + SUBMISSION. N10u wajib Ahd 20 Dis 20:00 MYT. Lepas itu K0d (bingkai Copy ±12 s).
+  README/README.ms (25 baris pertama, P10) + SUBMISSION. Sehingga itu gerbang pelari GAGAL hanya pada V12 (tiada URL YouTube).
+  N10u wajib Ahd 20 Dis 20:00 MYT (baca juga `k-06963ad3`). Lepas itu K0d (bingkai Copy ±12 s). ADR seterusnya = **0025**.
+- K0c ✅ 19 Dis `3df7025` `05ab6cb` + rekod: 5 fail wakil `k-f419ff67` → `docs/bukti/juri-h1/` (sha256 = cap) + README; `docs/TEST-RESULTS.md`
+  (J2 ✅: 5/5, ~5 min 55 s, sasaran 2 min tidak dipenuhi). JUDGES §3 / SUBMISSION §Testing / README: dua laluan panel; README.ms satu ayat
+  BM. `projectsFrom` (projectTypeKey, panggilan carian sama, dikongsi skrip ukur) + `defaultProjectKey` → tab Sample data memilih projek
+  software dahulu; teks bantuan EN/BM; ADR 0024. Ujian root 207 (klon `git archive`). Deploy dev 3.4.0 + production 2.2.0, install list
+  Up-to-date ×3 (`docs/bukti/k0c/deploy.md`). Butir wakil **`k-06963ad3`** (Remove → lalai DEMO → Load → R1, sasaran Ahd 20 Dis 18:00
+  MYT): lalai bukan software ATAU buka → keputusan > 60 s = baiki dalam N10u.
 - J3b(2) ✅ 19 Dis `3434a10` `03517d1` `1f2a0ef` `26a44a2`: 11 syot production `k-f16bfe84` → `video/assets/shots/` (tanpa suntingan;
   `06-draft-hujung` tidak dipakai); SHOTS §Captures received (01 tiada «Still needed», 09 tanpa «Needs information»). Copy diukur
   wakil `k-69c05423`: LULUS (tampal = dialog, sha sama; bingkai Copy muncul ±12 s selepas dialog dibuka). Render Hyperframes di Depot
