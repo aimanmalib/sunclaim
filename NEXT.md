@@ -1,15 +1,20 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J3b** (babak + render draf, [hos]): bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/catatan.txt`
-  wujud (butir wakil **`k-f16bfe84`**, sasaran Sab 19 Dis 18:00 MYT) → salin 01–11 ke `video/assets/` (potong kotak bila perlu),
-  tulis babak `video/index.tmpl` ikut `video/SHOTS.md` (syot yang tiada/berlainan = babak dipotong/ditulis semula, ADR 0019),
-  `pakej video bina --semak-sahaja` → render melalui `berat` (bukan hos) → `pakej video akhir` → `video/demo.mp4` + `JANA.json`.
-  Babak teks (buka, masalah, forge, tutup) boleh ditulis dahulu. Skil reka `impeccable` + `frontend-design` sebelum `index.tmpl`.
-  SEBELUM itu, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud → tulis
-  `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + `UKUR_SITE=sasateguh-dev… bash scripts/ukur-tapak.sh <projek>`,
-  tanda J2 ✅. Pautan Sharing production SUDAH ada (baris `sunclaim` dalam `~/ops/codegeist/pautan-pasang.txt`, `bukti/sunclaim-pautan/sharing.png`
-  18 Dis 23:51 UTC) = N10u (a) lulus. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8.
+- **Langkah seterusnya: J3b(2)** (render draf, [hos]): bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/catatan.txt`
+  wujud (butir wakil **`k-f16bfe84`**, sasaran Sab 19 Dis 18:00 MYT) → salin 01–11 TANPA suntingan ke `video/assets/shots/` (nama
+  tepat `video/SHOTS.md`; syot yang tiada/berlainan = buang blok babak itu dari `index.tmpl` + baris `skrip.json`/`filem.json`, ADR
+  0019), semak masa silang (`#sebab-2` 35.0, `#draf-2` 52.4, `#rovo-2` 72.6, `#rekod-2` 82.4 dalam skrip GSAP) ikut suara,
+  `pakej video bina --semak-sahaja` (kini GAGAL HANYA kerana 11 fail `assets/shots/` belum ada) → render melalui `berat` (bukan hos;
+  `df -h /` 21 GB 19 Dis) → `pakej video akhir` → `video/demo.mp4` + `JANA.json`.
+  SEBELUM itu, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud (folder ada 3 png,
+  belum catatan 19 Dis 02:00 UTC) → `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + ukur tapak, tanda J2 ✅.
+  N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8.
+- J3b(1) ✅ 19 Dis: `video/index.tmpl` 11 babak — babak teks (buka: petikan R4 + lukisan atap laman dengan retak dilukis; masalah:
+  tiga penanggung + titik aksen; forge: empat modul; tutup: tanda SVG + nama + alamat) + 7 babak produk (bingkai pelayar, tajuk kiri,
+  push-in / silang dua syot). Rupa = token laman, bukan tema dek (ADR 0020); Figtree + Geist Mono dibenam dari `video/assets/fonts/`
+  (OFL). `index.html` + `.hyperframes/` diabaikan git. Semakan rupa = still Chromium dengan syot ganti (tidak dikomit; harness
+  `video/work/semak/foto.py`, diabaikan git — `seek()` mesti dibungkus `{ …; }` atau Playwright tergantung mensiri timeline).
 - J7 ✅ 19 Dis: `docs/SUBMISSION.md` (semua medan borang, EN; About 1412 patah; Testing 229; bonus 222; Forge 164; pitch 188 aksara;
   angka = 189 ujian root, 82 enjin/pembaca/pek) — `gilap sumbang --gaya` lulus, `legasi semak --ciptaan hk-2026-codegeist-2026-sunclaim`
   LULUS. 9 item `teks[]` Sunclaim dalam `hantar.json` (os.replace; item Cutoff/Linkproof tidak disentuh). Pautan video + pautan pasang +

@@ -24,3 +24,5 @@ playwright-report/
 # Video work files (voice cache, raw renders)
 video/work/
 video/out/
+video/index.html
+video/.hyperframes/

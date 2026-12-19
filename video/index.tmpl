@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). index.html DIJANA: python3 -P -E ~/hackathon/pakej video bina <repo>. Token rupa = token dek entri. -->
+<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). index.html DIJANA: python3 -P -E ~/hackathon/pakej video bina <repo>.
+     Scene order and starts: video/SHOTS.md + video/filem.json (ADR 0019). Look: the site's own tokens (ADR 0020), not the deck theme. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,30 +8,167 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <!--TOKEN-->
     <style>
+      /* Sunclaim identity = site/design/tokens.json (light). Fonts = site/public/fonts, copied to assets/fonts (OFL). */
+      @font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+      :root {
+        --latar: #fffcf6; --dakwat: #181818; --aksen: #ff2f00; --aksen-lembut: #ffdfd4; --garis: #e3e1db;
+        --lembut: color-mix(in srgb, #181818 68%, #fffcf6);
+        --fon-paparan: Figtree, sans-serif; --fon-teks: Figtree, sans-serif; --fon-mono: "Geist Mono", monospace;
+        --tepi: 160px; --unit: 8px;
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
-      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
-      .tajuk { font: 900 140px/1 var(--fon-paparan); letter-spacing: -0.02em; }
-      .slogan { font: 600 52px/1.2 var(--fon-teks); color: var(--lembut); margin-top: 32px; max-width: 1400px; }
-      .url { font: 500 40px/1 var(--fon-mono); color: var(--aksen); margin-top: 48px; }
-      .halus { position: absolute; left: 160px; bottom: 72px; font: 500 30px/1.3 var(--fon-mono); color: var(--lembut); }
-      .garis-aksen { width: 160px; height: 10px; background: var(--aksen); margin-bottom: 40px; }
-      .cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; z-index: 50; }
-      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.80); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+
+      /* Type-only scenes: text left, the rooftop drawing right. */
+      .kiri { position: absolute; left: var(--tepi); top: 270px; width: 980px; }
+      .petik { font: 800 104px/1.02 var(--fon-paparan); letter-spacing: -0.03em; text-wrap: balance; }
+      .soal { font: 600 52px/1.2 var(--fon-teks); color: var(--lembut); margin-top: calc(var(--unit) * 6); }
+      .tajuk-besar { font: 800 96px/1.02 var(--fon-paparan); letter-spacing: -0.03em; }
+      .atap { position: absolute; right: 110px; top: 280px; width: 760px; height: auto; }
+      .atap-kecil { top: 400px; width: 600px; }
+      .matahari { fill: var(--aksen); }
+      .sel { fill: var(--dakwat); }
+      .sel-rosak { fill: var(--aksen-lembut); stroke: var(--aksen); stroke-width: 3; }
+      .bahagi { stroke: var(--latar); stroke-width: 2; }
+      .bahagi-rosak { stroke: var(--aksen); stroke-width: 2; }
+      .retak { fill: none; stroke: var(--dakwat); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .bumbung { fill: var(--dakwat); }
+
+      /* Ruled rows with a ring; one accent dot walks through them (the site's "four answers" motif). */
+      .baris { list-style: none; margin-top: calc(var(--unit) * 8); width: 960px; border-bottom: 3px solid var(--dakwat); }
+      .baris li { display: flex; align-items: center; gap: 32px; border-top: 3px solid var(--dakwat); padding: 26px 0; font: 600 56px/1.1 var(--fon-teks); }
+      .cincin { position: relative; width: 40px; height: 40px; flex: none; border: 5px solid var(--dakwat); border-radius: 50%; }
+      .titik { position: absolute; inset: 6px; border-radius: 50%; background: var(--aksen); opacity: 0; }
+      .baris.kecil li { font-size: 48px; padding: 22px 0; }
+
+      /* Product scenes: heading left, the real capture right in a plain browser frame. */
+      .label { position: absolute; left: 80px; top: 96px; width: 340px; font: 800 52px/1.08 var(--fon-paparan); letter-spacing: -0.02em; text-wrap: balance; }
+      .nota { margin-top: calc(var(--unit) * 3); font: 500 28px/1.3 var(--fon-teks); color: var(--lembut); }
+      .pelayar { position: absolute; left: 480px; top: 70px; width: 1360px; border: 3px solid var(--dakwat); border-radius: 18px; overflow: hidden; background: var(--latar); box-shadow: 0 24px 60px -24px rgba(24, 24, 24, 0.35); }
+      .pelayar .bar { height: 52px; border-bottom: 3px solid var(--dakwat); display: flex; align-items: center; padding: 0 20px; font: 600 28px/1 var(--fon-teks); color: var(--lembut); }
+      .pelayar .skrin { position: relative; width: 1354px; height: 762px; overflow: hidden; }
+      .pelayar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+      /* Close. */
+      .tanda { width: 132px; height: 132px; }
+      .nama { font: 800 180px/0.95 var(--fon-paparan); letter-spacing: -0.04em; margin-top: calc(var(--unit) * 4); }
+      .slogan { font: 600 52px/1.2 var(--fon-teks); margin-top: calc(var(--unit) * 4); max-width: 1000px; text-wrap: balance; }
+      .url { display: inline-block; margin-top: calc(var(--unit) * 6); font: 500 40px/1 var(--fon-mono); padding-bottom: 10px; border-bottom: 6px solid var(--aksen); }
+      .halus { position: absolute; left: var(--tepi); bottom: 160px; font: 500 26px/1.3 var(--fon-mono); color: var(--lembut); }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: var(--latar); background: var(--dakwat); padding: 8px 24px 10px; border-radius: 12px; max-width: 1600px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
-      <div id="s-buka" class="clip scene" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics">
-        <div class="garis-aksen"></div>
-        <div id="buka-slogan" class="tajuk">{{slogan}}</div>
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><symbol id="atap-lukis" viewBox="0 0 480 300">
+          <circle class="matahari" cx="408" cy="58" r="36" />
+          <polygon class="sel" points="66,118 184,118 158,188 40,188" /><line class="bahagi" x1="105.3" y1="118" x2="79.3" y2="188" /><line class="bahagi" x1="144.7" y1="118" x2="118.7" y2="188" /><line class="bahagi" x1="53" y1="153" x2="171" y2="153" />
+          <polygon class="sel" points="192,118 310,118 284,188 166,188" /><line class="bahagi" x1="231.3" y1="118" x2="205.3" y2="188" /><line class="bahagi" x1="270.7" y1="118" x2="244.7" y2="188" /><line class="bahagi" x1="179" y1="153" x2="297" y2="153" />
+          <polygon class="sel" points="318,118 436,118 410,188 292,188" /><line class="bahagi" x1="357.3" y1="118" x2="331.3" y2="188" /><line class="bahagi" x1="396.7" y1="118" x2="370.7" y2="188" /><line class="bahagi" x1="305" y1="153" x2="423" y2="153" />
+          <polygon class="sel" points="66,196 184,196 158,266 40,266" /><line class="bahagi" x1="105.3" y1="196" x2="79.3" y2="266" /><line class="bahagi" x1="144.7" y1="196" x2="118.7" y2="266" /><line class="bahagi" x1="53" y1="231" x2="171" y2="231" />
+          <polygon class="sel-rosak" points="192,196 310,196 284,266 166,266" /><line class="bahagi-rosak" x1="231.3" y1="196" x2="205.3" y2="266" /><line class="bahagi-rosak" x1="270.7" y1="196" x2="244.7" y2="266" /><line class="bahagi-rosak" x1="179" y1="231" x2="297" y2="231" />
+          <polygon class="sel" points="318,196 436,196 410,266 292,266" /><line class="bahagi" x1="357.3" y1="196" x2="331.3" y2="266" /><line class="bahagi" x1="396.7" y1="196" x2="370.7" y2="266" /><line class="bahagi" x1="305" y1="231" x2="423" y2="231" />
+          <rect class="bumbung" x="16" y="280" width="448" height="6" rx="3" />
+        </symbol></defs></svg>
+
+      <!-- buka: the R4 fault report, three possible causes (type only; config/sample-data.json R4). Frame 0 already carries the words. -->
+      <div id="s-buka" class="clip scene" data-start="0" data-duration="6.9" data-track-index="1" data-track-kind="graphics">
+        <div class="kiri">
+          <div id="buka-tajuk" class="petik">“{{buka_tajuk}}”</div>
+          <div id="buka-baris" class="soal">{{buka_baris}}</div>
+        </div>
+        <svg id="buka-atap" class="atap" viewBox="0 0 480 300" aria-hidden="true"><use href="#atap-lukis" />
+          <polyline id="buka-retak" class="retak" points="222,202 238,222 226,234 244,260" />
+        </svg>
       </div>
-      <div id="s-tutup" class="clip scene" data-start="4.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics">
-        <div id="tutup-tajuk" class="tajuk">{{tajuk}}</div>
-        <div id="tutup-url" class="url">{{url}}</div>
+
+      <!-- masalah: three possible payers (docs/ROUTING.md). -->
+      <div id="s-masalah" class="clip scene" data-start="6.9" data-duration="8.3" data-track-index="1" data-track-kind="graphics">
+        <div class="kiri" style="top: 240px; width: 1000px">
+          <div id="masalah-tajuk" class="tajuk-besar">{{t_masalah}}</div>
+          <ul class="baris">
+            <li><span class="cincin"><span id="m-titik-1" class="titik"></span></span>{{pihak_1}}</li>
+            <li><span class="cincin"><span id="m-titik-2" class="titik"></span></span>{{pihak_2}}</li>
+            <li><span class="cincin"><span id="m-titik-3" class="titik"></span></span>{{pihak_3}}</li>
+          </ul>
+        </div>
+        <svg class="atap atap-kecil" viewBox="0 0 480 300" aria-hidden="true"><use href="#atap-lukis" />
+          <polyline class="retak" points="222,202 238,222 226,234 244,260" />
+        </svg>
+      </div>
+
+      <!-- Product scenes: production captures from video/SHOTS.md, copied to assets/shots/ unedited. -->
+      <div id="s-panel" class="clip scene" data-start="15.2" data-duration="13.8" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_panel}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin"><img id="panel-1" src="assets/shots/01-panel-r1.png" alt="" /></div></div>
+      </div>
+      <div id="s-sebab" class="clip scene" data-start="29.0" data-duration="10.3" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_sebab}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
+          <img id="sebab-1" src="assets/shots/02-r4-needs.png" alt="" /><img id="sebab-2" src="assets/shots/03-r4-product.png" alt="" style="opacity: 0" />
+        </div></div>
+      </div>
+      <div id="s-tamat" class="clip scene" data-start="39.3" data-duration="8.9" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_tamat}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin"><img id="tamat-1" src="assets/shots/04-r5.png" alt="" /></div></div>
+      </div>
+      <div id="s-draf" class="clip scene" data-start="48.2" data-duration="8.5" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_draf}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
+          <img id="draf-1" src="assets/shots/05-r1-evidence.png" alt="" /><img id="draf-2" src="assets/shots/06-draft.png" alt="" style="opacity: 0" />
+        </div></div>
+      </div>
+      <div id="s-admin" class="clip scene" data-start="56.7" data-duration="10.8" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_admin}}<div class="nota">{{s_admin}}</div></div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin"><img id="admin-1" src="assets/shots/07-admin-terms.png" alt="" /></div></div>
+      </div>
+      <div id="s-rovo" class="clip scene" data-start="67.5" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_rovo}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
+          <img id="rovo-1" src="assets/shots/08-rovo-r1.png" alt="" /><img id="rovo-2" src="assets/shots/09-rovo-r4.png" alt="" style="opacity: 0" />
+        </div></div>
+      </div>
+      <div id="s-rekod" class="clip scene" data-start="77.5" data-duration="8.9" data-track-index="1" data-track-kind="graphics">
+        <div class="label">{{t_rekod}}</div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
+          <img id="rekod-1" src="assets/shots/10-assigned.png" alt="" /><img id="rekod-2" src="assets/shots/11-comment.png" alt="" style="opacity: 0" />
+        </div></div>
+      </div>
+
+      <!-- forge: the modules in manifest.yml. -->
+      <div id="s-forge" class="clip scene" data-start="86.4" data-duration="9.8" data-track-index="1" data-track-kind="graphics">
+        <div class="kiri" style="top: 170px; width: 1000px">
+          <div class="tajuk-besar">{{t_forge}}</div>
+          <ul class="baris kecil">
+            <li id="f-1"><span class="cincin"><span class="titik" style="opacity: 1"></span></span>{{forge_1}}</li>
+            <li id="f-2"><span class="cincin"><span class="titik" style="opacity: 1"></span></span>{{forge_2}}</li>
+            <li id="f-3"><span class="cincin"><span class="titik" style="opacity: 1"></span></span>{{forge_3}}</li>
+            <li id="f-4"><span class="cincin"><span class="titik" style="opacity: 1"></span></span>{{forge_4}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- tutup: the mark (site/app/icon.svg), name, line, address. -->
+      <div id="s-tutup" class="clip scene" data-start="96.2" data-duration="6.6" data-track-index="1" data-track-kind="graphics">
+        <div class="kiri" style="top: 170px">
+          <svg class="tanda" viewBox="0 0 24 24" aria-hidden="true">
+            <circle id="tutup-matahari" cx="16.5" cy="7" r="4" fill="var(--aksen)" />
+            <polygon points="6,12 20,12 18,20 3,20" fill="var(--dakwat)" />
+            <line x1="11" y1="12" x2="9.5" y2="20" stroke="var(--latar)" stroke-width="1.2" />
+            <line x1="4.5" y1="16" x2="19" y2="16" stroke="var(--latar)" stroke-width="1.2" />
+          </svg>
+          <div id="tutup-tajuk" class="nama">{{tajuk}}</div>
+          <div id="tutup-slogan" class="slogan">{{slogan}}</div>
+          <div id="tutup-url" class="url">{{url}}</div>
+        </div>
         <div class="halus">{{label_ai}}</div>
       </div>
+
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -39,9 +177,38 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#buka-slogan", { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);  // bingkai 0 = kandungan (lakaran pemain sosial)
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 4.3);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+      const ease = "expo.out";
+
+      // buka: words visible at frame 0; the crack draws itself, then the three causes arrive.
+      tl.fromTo("#buka-tajuk", { y: 20 }, { y: 0, duration: 0.6, ease }, 0);
+      tl.fromTo("#buka-retak", { strokeDasharray: 80, strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#buka-baris", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease }, 3.4);
+
+      // masalah: one accent dot walks through the three payers, then all three stay lit (it could be any of them).
+      tl.fromTo("#masalah-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 7.0);
+      [["#m-titik-1", 8.4], ["#m-titik-2", 9.4], ["#m-titik-3", 10.5]].forEach(([id, t]) => {
+        tl.to(id, { opacity: 1, duration: 0.15, ease: "none" }, t);
+      });
+
+      // Product scenes: a slow push-in on the capture; two-capture scenes cross over when the voice reaches the change.
+      [["#panel-1", 15.2, 13.8], ["#tamat-1", 39.3, 8.9], ["#admin-1", 56.7, 10.8]].forEach(([id, t, d]) => {
+        tl.fromTo(id, { scale: 1 }, { scale: 1.03, duration: d, ease: "none", transformOrigin: "0 0" }, t);
+      });
+      [["#sebab-2", 35.0], ["#draf-2", 52.4], ["#rovo-2", 72.6], ["#rekod-2", 82.4]].forEach(([id, t]) => {
+        tl.to(id, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, t);
+      });
+
+      // forge: the four modules are named one by one.
+      ["#f-1", "#f-2", "#f-3", "#f-4"].forEach((id, i) => {
+        tl.fromTo(id, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease }, 88.6 + i * 1.1);
+      });
+
+      // tutup: the sun of the mark rises, then the name wipes in.
+      tl.fromTo("#tutup-matahari", { attr: { cy: 11 } }, { attr: { cy: 7 }, duration: 0.8, ease }, 96.3);
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 96.6);
+      tl.fromTo("#tutup-slogan", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 97.4);
+      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 98.0);
+
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
