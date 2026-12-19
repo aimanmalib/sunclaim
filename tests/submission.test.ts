@@ -8,6 +8,7 @@ const ROOT = new URL('../', import.meta.url);
 const GALLERY = JSON.parse(readFileSync(new URL('docs/gallery/sources.json', ROOT), 'utf8')) as {
   ratio: [number, number];
   maxBytes: number;
+  captionMax: number;
 };
 
 // Width and height from the PNG header (IHDR), so the test needs no image library.
@@ -24,6 +25,10 @@ function imageProblems(captions: string[], root: URL = ROOT): string[] {
     const m = /^\d+\. `(docs\/gallery\/[\w-]+\.png)` \S/.exec(c);
     const rel = m?.[1];
     if (!rel) return problems.push(`Image gallery: caption ${i + 1} has no docs/gallery/*.png file`);
+    // Devpost caps each gallery caption; the sheet pastes the text after the file name as it is.
+    const text = c.slice(c.indexOf(rel) + rel.length + 2);
+    if (text.length > GALLERY.captionMax)
+      problems.push(`Image gallery: caption ${i + 1} is ${text.length} characters, over ${GALLERY.captionMax}`);
     const file = new URL(rel, root);
     if (!existsSync(file)) return problems.push(`Image gallery: ${rel} missing`);
     if (statSync(file).size > GALLERY.maxBytes) problems.push(`Image gallery: ${rel} over ${GALLERY.maxBytes} bytes`);
@@ -143,6 +148,9 @@ describe('docs/SUBMISSION.md form fields', () => {
     );
     expect(broken(/^1\. `[^`]+` Manufacturer claim.*$/m, '1. `docs/gallery/01-manufacturer-claim.png` The panel.')).toContain(
       'Image gallery: caption 1 must say who pays and the warranty end date',
+    );
+    expect(broken(/^(2\. `[^`]+` .*)$/m, '$1 ' + 'x'.repeat(GALLERY.captionMax))).toContainEqual(
+      expect.stringMatching(new RegExp(`^Image gallery: caption 2 is \\d+ characters, over ${GALLERY.captionMax}$`)),
     );
     expect(broken('- [x] Age', '- [ ] Age')).toContain('Eligibility checkboxes: want four ticked boxes');
     expect(broken('## Start date', '## Started')).toContain('Start date: section missing');

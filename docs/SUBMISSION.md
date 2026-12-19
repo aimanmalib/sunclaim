@@ -121,7 +121,7 @@ https://youtu.be/84P4x8PlpF0 (1 min 43 s, English captions)
 
 Each line: the file, then its caption. Captures of the production app, padded to 3:2 by `scripts/jana-galeri.py`; brands and serials are fictional sample data.
 
-1. `docs/gallery/01-manufacturer-claim.png` Manufacturer claim on a battery fault: claim it from Vantrel. Product warranty until 2034-09-19, workmanship until 2029-09-19, and the evidence the claim needs.
+1. `docs/gallery/01-manufacturer-claim.png` Manufacturer claim on a battery fault: claim it from Vantrel. Product warranty until 2034-09-19, and the evidence the claim needs.
 2. `docs/gallery/02-needs-information.png` A panel fault with no known cause: Needs information. Sunclaim asks whether the product or the installation failed.
 3. `docs/gallery/03-product-fault-chosen.png` The same report after the technician picks Product fault: a manufacturer claim against the panel maker, covered until 2035-04-11.
 4. `docs/gallery/04-out-of-warranty.png` Out of warranty: the installation work failed after the 60-month workmanship warranty ended on 2025-11-29.

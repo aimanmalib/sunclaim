@@ -2,6 +2,7 @@
   "ratio": [3, 2],
   "pad": "#ffffff",
   "maxBytes": 5000000,
+  "captionMax": 140,
   "images": [
     { "file": "01-manufacturer-claim.png", "from": "video/assets/shots/01-panel-r1.png" },
     { "file": "02-needs-information.png", "from": "video/assets/shots/02-r4-needs.png" },
