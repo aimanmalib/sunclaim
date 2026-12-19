@@ -1,10 +1,15 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: L1** (lejar legasi `hk-2026-codegeist-2026-sunclaim`), kemudian J5 (README: AMARAN `P7-juri-2-minit` = seksyen
-  «Judging quick start» dalam 60 baris pertama; `P10` PDF tiada kerana dek dipotong J4 ➖), J8. ADR seterusnya = **0027**. Baca wakil
-  `k-be2cf455` (Restore installations di sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after
-  the dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
+- **Langkah seterusnya: J5** (README: AMARAN `P7-juri-2-minit` = seksyen «Judging quick start» dalam 60 baris pertama; `P10` PDF
+  tiada kerana dek dipotong J4 ➖), kemudian J8. ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di
+  sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba
+  (sasaran Ahd 20 Dis 18:00 MYT).
+- ⚠ Gerbang pelari J1e menuntut item `dek[]` Sunclaim dalam `hantar.json`, tetapi J4 (dek) dipotong ➖ (perancang #8657) — percanggahan
+  diserah kepada perancang (`kawalan_bercanggah`, 19 Dis). Jangan cipta item `dek[]` palsu; tunggu gerbang dikemas atau J4 dihidupkan semula.
+- L1 ✅ 19 Dis 07:45 UTC (langkau dengan bukti): `legasi kelas status` → `hk-2026-codegeist-2026-sunclaim: dilepaskan (direkod
+  2026-12-14T01:02:24Z)`; entri `masuk`; `python3 -m hantar.awam --cuba 2026-codegeist-2026` rc 0, satu baris «tiada isyarat repo awam»,
+  tiada `legasi_alat` bagi `~/sunclaim`.
 - J1e ✅ 19 Dis 07:40 UTC: `hantar.json` (os.replace, inden asal 1, hanya dua item ditambah): `video[]` += `~/sunclaim/video/demo.mp4`
   (`had_saat` 300 = peraturan «less than five (5) minutes», `jana` `video/JANA.json`), `url[]` += `https://sunclaim.sasateguh.com`
   (3 s). `youtube[]` sudah ada `https://youtu.be/84P4x8PlpF0` (J3c). `dek[]` TIDAK ditambah: J4 dek dipotong (➖ N10). Item Cutoff /
