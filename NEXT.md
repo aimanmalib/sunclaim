@@ -1,9 +1,17 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J1e** (item Sunclaim `hantar.json` — kebanyakan sudah ada dari J7/J3c; sahkan `semak_hantar` GAGAL 0), kemudian L1,
-  J5, J8. ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di sasateguh-dev, sasaran Ahd 20 Dis 18:00 MYT) +
-  `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba.
+- **Langkah seterusnya: L1** (lejar legasi `hk-2026-codegeist-2026-sunclaim`), kemudian J5 (README: AMARAN `P7-juri-2-minit` = seksyen
+  «Judging quick start» dalam 60 baris pertama; `P10` PDF tiada kerana dek dipotong J4 ➖), J8. ADR seterusnya = **0027**. Baca wakil
+  `k-be2cf455` (Restore installations di sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after
+  the dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
+- J1e ✅ 19 Dis 07:40 UTC: `hantar.json` (os.replace, inden asal 1, hanya dua item ditambah): `video[]` += `~/sunclaim/video/demo.mp4`
+  (`had_saat` 300 = peraturan «less than five (5) minutes», `jana` `video/JANA.json`), `url[]` += `https://sunclaim.sasateguh.com`
+  (3 s). `youtube[]` sudah ada `https://youtu.be/84P4x8PlpF0` (J3c). `dek[]` TIDAK ditambah: J4 dek dipotong (➖ N10). Item Cutoff /
+  Linkproof, `demo.url`, `piawai` tidak disentuh. `semak_hantar 2026-codegeist-2026 --repo ~/sunclaim` rc 0 — **GAGAL 0 · AMARAN 9 ·
+  LANGKAU 4 · LULUS 198**: `video:durasi` 102.8 s ≤ 295 s, V3–V5, V11 enjin sha `6402f99d` sepadan, V12 YouTube, `url` HTTP 200 0.1 s,
+  `url:meta awam` rc 0, `juri_sebenar:video_bersuara` −19.8 dB. AMARAN Sunclaim = pelajaran README (P7, P10, P15, P19, P22, P29, P40) +
+  `youtube:saluran` sandaran → J5/J8. Tiada GAGAL item repo lain.
 - N10u ✅ 19 Dis `ea8eb25` `bcbe633` + rekod: (a) baris `sunclaim` pautan-pasang ✓ (b) production 2.4.0 + dev 3.6.0 Up-to-date ✓
   (c) `ukur-tapak.sh MSD` 10/10 = JUDGES, 4 keputusan berbeza EN + BM ✓ (d) `forge logs -e production` route-claim MC + IW,
   list-missing-evidence NI; ejen DEV 4/4 termasuk OOW ✓ → `docs/TEST-RESULTS.md` §Submission check. K2 TIDAK perlu (semua LULUS).
