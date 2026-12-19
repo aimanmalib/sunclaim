@@ -1,10 +1,12 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J3c** bila butir wakil **`k-b73a5c81`** (YouTube Unlisted, `bukti/sunclaim-video/catatan.txt`, sasaran Ahd 20 Dis
-  12:00 MYT) tiba → sahkan sha = `video/JANA.json`, tambah item Sunclaim `youtube[]` hantar.json (os.replace), pautan ▶︎ video dalam
-  README/README.ms (25 baris pertama, P10) + SUBMISSION. Sehingga itu gerbang pelari GAGAL hanya pada V12 (tiada URL YouTube).
-  N10u wajib Ahd 20 Dis 20:00 MYT (baca juga `k-06963ad3`). Lepas itu K0d (bingkai Copy ±12 s). ADR seterusnya = **0025**.
+- **Langkah seterusnya: K0d** (bingkai Copy dialog draf ±12 s: ukur punca, kurangkan atau tulis «Copy appears a moment after the
+  dialog opens» / potong skop ikut K0). N10u WAJIB Ahd 20 Dis 20:00 MYT (baca `k-06963ad3`). ADR seterusnya = **0025**.
+- J3c ✅ 19 Dis: URL wakil `k-b73a5c81` = https://youtu.be/84P4x8PlpF0 (Unlisted, saluran sandaran Aiman Malib, sha `6402f99d` =
+  `video/JANA.json`; `youtube[]` hantar.json sudah ditambah oleh `youtube_kunci siap`). Pautan «▶︎ video, 103 s» baris 8 README +
+  README.ms; SUBMISSION §Video demo link. `semak_hantar` GAGAL 0. Butir wakil baharu **`k-42fa9b5e`**: tukar video Sunclaim ke Public
+  Sel 22 Dis 04:00 MYT + simpan sumber halaman `"isUnlisted":false` (had Rab 23 Dis 02:00 MYT) — JANGAN hantar selagi Unlisted.
 - K0c ✅ 19 Dis `3df7025` `05ab6cb` + rekod: 5 fail wakil `k-f419ff67` → `docs/bukti/juri-h1/` (sha256 = cap) + README; `docs/TEST-RESULTS.md`
   (J2 ✅: 5/5, ~5 min 55 s, sasaran 2 min tidak dipenuhi). JUDGES §3 / SUBMISSION §Testing / README: dua laluan panel; README.ms satu ayat
   BM. `projectsFrom` (projectTypeKey, panggilan carian sama, dikongsi skrip ukur) + `defaultProjectKey` → tab Sample data memilih projek

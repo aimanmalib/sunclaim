@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Codegeist-2026-181818" alt="Codegeist 2026"> <img src="https://img.shields.io/badge/Atlassian-Forge-ff2f00" alt="Atlassian Forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Assign a solar fault report to Sunclaim and it works out whose warranty applies.</b> · <i>Tugaskan laporan kerosakan solar kepada Sunclaim, ia menentukan waranti siapa yang terpakai.</i><br>
-<a href="https://sunclaim.sasateguh.com"><b>live site</b></a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/84P4x8PlpF0"><b>▶︎ video, 103 s</b></a> · <a href="https://sunclaim.sasateguh.com"><b>live site</b></a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 4 outcomes for every fault report, 1 Forge permission scope (`storage:app`) and 0 calls to any outside service.

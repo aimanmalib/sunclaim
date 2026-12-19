@@ -2,8 +2,8 @@
 
 Source text for the Devpost form, one section per field, in English. Numbers come from the app and its repository
 (tests counted with `npx vitest run`, scopes and modules from `manifest.yml`, measurements in `docs/P0.md` and
-`docs/bukti/`). The demo video link, the installation link and the image gallery are filled in on the form from the
-finished film and the developer console.
+`docs/bukti/`). The installation link and the image gallery are filled in on the form from the developer console and
+the finished film.
 
 ## Project name
 
@@ -85,6 +85,10 @@ The repository has 204 automated tests, 82 of them on the engine, the report rea
 ## Built with
 
 atlassian-forge, jira, rovo, ui-kit, typescript
+
+## Video demo link
+
+https://youtu.be/84P4x8PlpF0 (1 min 43 s, English captions)
 
 ## Try it out
 

@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Codegeist-2026-181818" alt="Codegeist 2026"> <img src="https://img.shields.io/badge/Atlassian-Forge-ff2f00" alt="Atlassian Forge"> <img src="https://img.shields.io/badge/lesen-MIT-181818" alt="Lesen: MIT"></p>
 
 <p align="center"><b>Tugaskan laporan kerosakan solar kepada Sunclaim, ia menentukan waranti siapa yang terpakai.</b> · <i>Assign a solar fault report to Sunclaim and it works out whose warranty applies.</i><br>
-<a href="https://sunclaim.sasateguh.com"><b>laman hidup</b></a> · <a href="#cara-menjalankan">Cara menjalankan</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/84P4x8PlpF0"><b>▶︎ video, 103 s</b></a> · <a href="https://sunclaim.sasateguh.com"><b>laman hidup</b></a> · <a href="#cara-menjalankan">Cara menjalankan</a> · <a href="#had">Had</a> · <a href="README.md">English</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 4 keputusan untuk setiap laporan kerosakan, 1 skop kebenaran Forge (`storage:app`) dan 0 panggilan ke mana-mana servis luar.
