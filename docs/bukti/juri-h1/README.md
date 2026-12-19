@@ -3,7 +3,7 @@
 Delegate item `k-f419ff67`. Site: a second Jira site (en_GB) where Sunclaim was **not** installed before the run.
 App: production, installed from the Sharing installation link. Browser automation on a desktop browser, 1920×1080;
 its clicks are 10–15 s apart, slower than a person. Times are UTC, from [catatan.txt](catatan.txt) (the delegate's notes,
-copied unchanged).
+copied unchanged except line 4, where a host file path was replaced by a description before the repository goes public).
 
 | Step | Time | Elapsed |
 |---|---|---|

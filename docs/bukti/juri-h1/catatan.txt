@@ -1,7 +1,7 @@
 Sunclaim J2(2) — larian juri tapak kedua (butir wakil k-f419ff67), 19 Dis 2026, sesi:tangan-2026-codegeist-2026-202612182338
 Tapak: https://sasateguh-dev.atlassian.net (Jira, en_GB). Sebelum larian: Sunclaim TIDAK dipasang di situ
 (GraphQL extensionsByType jira:adminPage = Ratchet connection DEV + Cutoff PROD sahaja) -> tiada nyahpasang.
-Pautan pasang: lajur kedua baris «sunclaim» ~/ops/codegeist/pautan-pasang.txt (production, Sharing with anyone; tidak dicetak).
+Pautan pasang: lajur kedua baris «sunclaim» fail pautan pasang hos (di luar repo) (production, Sharing with anyone; tidak dicetak).
 Pelayar: Chromium hos, 1920x1080, akaun pemilik (sudah log masuk). Masa = UTC.
 
 00:10:24.7  MULA JAM — buka pautan pasang

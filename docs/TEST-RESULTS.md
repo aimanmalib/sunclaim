@@ -18,7 +18,7 @@ scheduled.
 
 | Check | Command | Result |
 |---|---|---|
-| (a) Production installation link exists | `grep -i sunclaim ~/ops/codegeist/pautan-pasang.txt` (host file, not in the repository) | pass: one line |
+| (a) Production installation link exists | `grep -i sunclaim` on the host file that lists production installation links (not in the repository) | pass: one line |
 | (b) Production install is current | `npx forge install list` after `bash scripts/forge-deploy.sh production` (version 2.4.0, commit `bcbe633`) | pass: both sites Up-to-date |
 | (c) One-click sample gives four different decisions | `npx vitest run tests/sample.test.ts` and `bash scripts/ukur-tapak.sh MSD` on one-atlas-asus, 07:17 UTC ([n10u/rest-jira.md](bukti/n10u/rest-jira.md)) | pass: 10 of 10 equal `docs/JUDGES.md` (Manufacturer claim, Installer workmanship, Out of warranty, Needs information), English and Malay; 10 of 10 removed |
 | (d) Agent actions return the four decisions, not only Needs information | `npx forge logs -e production --since 3d` ([n10u/forge-logs-production.txt](bukti/n10u/forge-logs-production.txt)) and the development agent transcript ([ejen/README.md](bukti/ejen/README.md)) | pass: production `route-claim` gave Manufacturer claim (MSD-35) and Installer workmanship (MSD-36), `list-missing-evidence` Needs information (MSD-38); development agent 4 of 4, including Out of warranty (MSD-32) |
