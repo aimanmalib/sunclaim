@@ -1,0 +1,199 @@
+1
+00:00:00,350 --> 00:00:02,710
+A fault report reaches a solar installer's
+
+2
+00:00:02,720 --> 00:00:03,630
+service desk.
+
+3
+00:00:03,640 --> 00:00:05,110
+Output is down by a third since
+
+4
+00:00:05,120 --> 00:00:06,330
+October.
+
+5
+00:00:07,250 --> 00:00:08,140
+The panel maker,
+
+6
+00:00:08,150 --> 00:00:10,560
+the inverter maker or the installer could
+
+7
+00:00:10,570 --> 00:00:11,300
+pay for the fix.
+
+8
+00:00:11,310 --> 00:00:13,210
+Someone has to decide which before a
+
+9
+00:00:13,220 --> 00:00:14,430
+truck goes out.
+
+10
+00:00:15,550 --> 00:00:16,940
+Sunclaim is a Forge app for Jira.
+
+11
+00:00:16,950 --> 00:00:18,560
+It reads the serial number on the
+
+12
+00:00:18,570 --> 00:00:21,280
+work item, finds the installation and checks
+
+13
+00:00:21,290 --> 00:00:22,940
+the dates against the warranty terms.
+
+14
+00:00:22,950 --> 00:00:26,040
+Manufacturer claim, with the reasons and the
+
+15
+00:00:26,050 --> 00:00:27,930
+evidence still needed.
+
+16
+00:00:29,350 --> 00:00:30,960
+This report names the panels,
+
+17
+00:00:30,970 --> 00:00:32,830
+the inverter and the roof wiring,
+
+18
+00:00:32,840 --> 00:00:34,800
+so Sunclaim asks for the cause.
+
+19
+00:00:34,810 --> 00:00:36,640
+Once a technician says product,
+
+20
+00:00:36,650 --> 00:00:38,530
+the claim goes to the panel maker.
+
+21
+00:00:39,650 --> 00:00:41,760
+Here the panel warranty is still running,
+
+22
+00:00:41,770 --> 00:00:42,960
+but a loose clamp is an installation
+
+23
+00:00:42,970 --> 00:00:45,340
+fault and workmanship has ended.
+
+24
+00:00:45,350 --> 00:00:46,230
+Out of warranty,
+
+25
+00:00:46,240 --> 00:00:47,470
+with the dates.
+
+26
+00:00:48,550 --> 00:00:50,520
+Tick the evidence as it arrives,
+
+27
+00:00:50,530 --> 00:00:51,640
+then draft the claim pack.
+
+28
+00:00:51,650 --> 00:00:53,460
+A person edits it and sends it.
+
+29
+00:00:53,470 --> 00:00:55,890
+Sunclaim sends nothing.
+
+30
+00:00:57,050 --> 00:00:58,380
+The terms live in the app,
+
+31
+00:00:58,390 --> 00:00:59,160
+not in the code.
+
+32
+00:00:59,170 --> 00:01:00,940
+An admin edits each period and the
+
+33
+00:01:00,950 --> 00:01:02,880
+evidence each maker asks for.
+
+34
+00:01:02,890 --> 00:01:06,710
+These brands and terms are fictional samples.
+
+35
+00:01:07,850 --> 00:01:09,880
+The Sunclaim agent in Rovo uses the
+
+36
+00:01:09,890 --> 00:01:12,130
+same engine through its own actions: look
+
+37
+00:01:12,140 --> 00:01:12,620
+up an installation,
+
+38
+00:01:12,620 --> 00:01:13,830
+route a claim,
+
+39
+00:01:13,840 --> 00:01:15,720
+list missing evidence,
+
+40
+00:01:15,730 --> 00:01:16,710
+draft the pack.
+
+41
+00:01:17,850 --> 00:01:19,280
+Assign it a fault report and it
+
+42
+00:01:19,290 --> 00:01:20,080
+decides.
+
+43
+00:01:20,090 --> 00:01:21,520
+It writes the decision on the work
+
+44
+00:01:21,530 --> 00:01:22,540
+item and hands it back,
+
+45
+00:01:22,550 --> 00:01:25,670
+only after a person says yes.
+
+46
+00:01:26,750 --> 00:01:28,570
+Built on Forge: a work item panel,
+
+47
+00:01:28,580 --> 00:01:30,380
+an admin page and a Rovo agent
+
+48
+00:01:30,390 --> 00:01:31,840
+with five actions.
+
+49
+00:01:31,850 --> 00:01:34,640
+The app calls nothing outside the Jira
+
+50
+00:01:34,650 --> 00:01:35,370
+site.
