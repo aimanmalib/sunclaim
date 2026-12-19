@@ -1,9 +1,16 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: JG8a** (pindaan jurang #8817; baris PELAN: JG8a → JG6 → JG7s → JG8b bila `bukti/sunclaim-jg8/` tiba →
-  J5d selepas #8808/#8815 → JG13s → JG10a–c). ADR seterusnya = **0028**. Wakil terbuka: `k-be2cf455`, `k-aae2e3e0` (sasaran Ahd 20 Dis
-  18:00 MYT; tutup `docs/bukti/k0d/deploy.md` baris 19 bila tiba).
+- **Langkah seterusnya: JG6** (galeri; baris PELAN: JG6 → JG7s → JG8b bila `bukti/sunclaim-jg8/catatan.txt` tiba (butir
+  `k-f697a917`, sasaran Ahd 20 Dis 18:00 MYT; potong Isn 21 Dis 12:00) → J5d selepas #8808/#8815 → JG13s → JG10a–c). ADR seterusnya =
+  **0028**. Wakil terbuka juga: `k-be2cf455`, `k-aae2e3e0` (tutup `docs/bukti/k0d/deploy.md` baris 19 bila tiba).
+- **JG8a ✅ 19 Dis**: `tests/judge-own-installation.test.ts` (3 it, config sebenar `warranty-terms.json` + `report-parsing.json`, bukan
+  fixture): `adminApi.saveInstallation` siri `JUDGE-INV-7731` (bukan siri contoh — diuji) inverter jenama terma pertama, pasang 2 tahun
+  sebelum laporan → work item berlabel → panel `manufacturer_claim`, `product.endsOn` dikira dari `productMonths` config; sunting tarikh
+  pasang 15 tahun → panel sama `out_of_warranty`, `product.status` expired; padam → `needs_information`. Sabotaj (a) `Register` tidak
+  menulis rekod bila sunting, (b) panel cache keputusan setiap work item = kedua-dua MERAH «expected 'manufacturer_claim' to be
+  'out_of_warranty'», dipulihkan hijau. Suite akar **224 / 27 fail** (README + SUBMISSION dikemas; `semak-kiraan.mjs` setuju).
+  Butir wakil **`k-f697a917`** (`wakil:tangkap-skrin`, production sasateguh-dev, siri + teks sama dengan ujian, 3 syot + `catatan.txt`).
 - **JG2s ✅ 19 Dis** `334190e`: SUBMISSION += `## Image gallery` (8 kapsyen tanpa laluan, dari syot production 01/02/03/04/06/07/08/10
   yang DILIHAT; kapsyen 1 = Manufacturer claim + tarikh tamat; JG6 menambah laluan fail), `## Start date` (11 December 2026, New —
   komit pertama `84aa1ef` 2026-12-11 01:42 UTC), `## Installation link` (pautan production dari `pautan-pasang.txt`, laluan memuat App
