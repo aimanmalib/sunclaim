@@ -1,10 +1,19 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: K0b** (bukti ejen Rovo wakil `k-3779ff24` → `docs/bukti/ejen/` + dua dapatan: SHOTS «Please review», SUBMISSION /
-  JUDGES §4 «Only visible to you» + Draft comment, ADR baharu `Refines: 0011, 0018` — nombor seterusnya **0022**; baris K0b PELAN penuh).
-  Selepas K0b: J3b(2) (syot `k-f16bfe84` SUDAH TIBA `bukti/sunclaim-syot/`) → render `berat`. Semak wakil J2 `bukti/sunclaim-h1/catatan.txt`
-  → `docs/TEST-RESULTS.md` + J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: K0b → N10u → J3 → J1e → L1 → J5 → J8.
+- **Langkah seterusnya: J3b(2)** — salin syot wakil `k-f16bfe84` (`~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-syot/`, 12 PNG;
+  `11-comment.png` = kad «Please review», kini sepadan `video/SHOTS.md`) ke `video/assets/shots/` → semak → render `berat` →
+  `pakej video akhir`. Sebelum render: semak `bukti/sunclaim-k0/catatan.txt` (wakil `k-69c05423`, Copy di production); gagal = baiki /
+  potong skop dahulu. Semak wakil J2 `bukti/sunclaim-h1/catatan.txt` → `docs/TEST-RESULTS.md` + J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT.
+  Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8. ADR seterusnya = **0023**.
+- K0b ✅ 19 Dis: 9 fail wakil `k-3779ff24` dalam `docs/bukti/ejen/` (sha256 = cap PELAN) + `docs/bukti/ejen/README.md` (4/4 = JUDGES §3,
+  dua dapatan); README teras: baris ejen dalam Measured, «Not yet measured» dibuang. `forge logs -e development --since 2d` =
+  `route-claim` ×4 (MSD-30, MSD-31 ×2, MSD-32), `list-missing-evidence` MSD-33 `needs_information`, `lookup-installation` found, semua
+  `ok:true` (`docs/bukti/ejen/forge-logs-development.txt`) → N10u (d) boleh memetik ini + `forge logs -e production --since 3d`.
+  Dapatan: dua ejen «Sunclaim (Jira)» (PROD ungu; tiada kod; SHOTS diberi satu ayat); ejen tidak memos komen sendiri (Only visible to you
+  + Draft comment; «yes» → kad Rovo «Please review») → SHOTS babak `rekod` + `11-comment.png`, SUBMISSION §What it does / §Main
+  technology / §Bonus, JUDGES §4 (dua ayat di luar penanda; jadual tidak berubah), ADR 0022 `Refines: 0011, 0018`. Gaya + legasi +
+  semak_hantar (GAGAL 0) lulus. Tiada deploy.
 - K0 ✅ 19 Dis `59aca6a` `de382e8` `ac19473` `ba4044c`: bukti wakil `k-50d5b077` (5 fail, sha256 = cap PELAN) dalam `docs/bukti/teras/`
   + baris Measured (5/5 = JUDGES, Load sample 9.5 s); JUDGES §3 «View app actions → Sunclaim»; tarikh Sample data dalam zon admin
   (`dateInZone`, tiada zon = «… UTC»); butang **Copy** dalam dialog draf melalui `Frame` Custom UI `resources/copy-frame/` (bundle esbuild
