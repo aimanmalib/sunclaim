@@ -28,7 +28,7 @@ belum ada.
 
 ## Apa Sunclaim buat
 
-Penyelaras menugaskan work item kepada ejen Sunclaim, atau membuka panel Sunclaim padanya. Ejen mencari pemasangan melalui
+Penyelaras menugaskan work item kepada ejen Sunclaim, atau membuka panel Sunclaim padanya: butang **Sunclaim** di bawah tajuk work item, atau ikon **View app actions** di sebelah tajuk → **Sunclaim**. Ejen mencari pemasangan melalui
 nombor siri dalam laporan, memberi satu daripada empat keputusan (`Manufacturer claim`, `Installer workmanship`,
 `Out of warranty`, `Needs information`) dan menyenaraikan bukti yang belum ada. Jawapan ejen hanya kelihatan kepada orang yang
 bertanya sehingga dia menekan **Draft comment**.

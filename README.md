@@ -73,8 +73,9 @@ npx forge deploy -e development
 npx forge install -e development --site <your-site>.atlassian.net --product jira
 ```
 
-Open any work item in a Jira software project, choose **Apps > Sunclaim** to see the panel, then set the assignee to
-**Sunclaim** to start an agent session.
+Open any work item in a Jira software project and open the Sunclaim panel: a **Sunclaim** button below the work item title,
+or, when several apps on the site add a panel, the **View app actions** icon (a grid) next to the title, then **Sunclaim**.
+Then set the assignee to **Sunclaim** to start an agent session.
 
 ## Tests
 

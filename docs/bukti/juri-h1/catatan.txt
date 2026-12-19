@@ -1,0 +1,51 @@
+Sunclaim J2(2) — larian juri tapak kedua (butir wakil k-f419ff67), 19 Dis 2026, sesi:tangan-2026-codegeist-2026-202612182338
+Tapak: https://sasateguh-dev.atlassian.net (Jira, en_GB). Sebelum larian: Sunclaim TIDAK dipasang di situ
+(GraphQL extensionsByType jira:adminPage = Ratchet connection DEV + Cutoff PROD sahaja) -> tiada nyahpasang.
+Pautan pasang: lajur kedua baris «sunclaim» ~/ops/codegeist/pautan-pasang.txt (production, Sharing with anyone; tidak dicetak).
+Pelayar: Chromium hos, 1920x1080, akaun pemilik (sudah log masuk). Masa = UTC.
+
+00:10:24.7  MULA JAM — buka pautan pasang
+00:10:33.1  halaman «Sunclaim By Muhammad Aiman Malib (Sasa Teguh) · Get app» (developer.atlassian.com)
+            Kebenaran dipapar: View Jira issue data · Create and manage issues · App Storage scope
+00:10:42.8  klik 1 «Get app» -> dialog «Install 'Sunclaim' by Sasa Teguh»; amaran «Only install apps from developers you trust»
+00:10:57.0  klik 2 pilih tapak «sasateguh-dev.atlassian.net» (pemilih menyenarai 3 tapak admin)     [install.png]
+00:11:10.5  klik 3 «Install»
+00:11:56.4  «Success, this app was installed! Sunclaim app was installed on your site.» (46 s selepas Install)
+            Tiada skrin persetujuan tambahan; tiada ralat.
+00:12:06.7  buka Settings -> Apps (/plugins/servlet/upm); menu kiri Apps: Cutoff · Ratchet connection DEV · Sunclaim
+00:12:32.3  klik 4 «Sunclaim» -> halaman Sunclaim settings, tab Warranty terms («You are using the sample terms»)
+00:12:58.7  klik 5 tab «Sample data»; projek lalai = «Cutoff sample (CUT)»
+00:13:14.0  klik 6 pemilih projek; 00:13:19.1 klik 7 «Ratchet demo (DEMO)» (projek software; CUT dibiar untuk Cutoff)
+00:13:21.8  klik 8 «Load sample»
+00:13:29.8  «Sample loaded. Open one of the work items below to see its decision.» — DEMO-8..DEMO-12 (8 s)   [sample-tab.png]
+00:13:49.0  klik 9 pautan «DEMO-8» (R1)
+00:14:00–00:15:30  TIADA butang «Sunclaim» di bawah tajuk work item (JUDGES §3 berkata «the Sunclaim button under the
+            work item title»). Hanya ikon ⊞ «View app actions» di kanan tajuk. Masa ini = mencari butang.
+00:16:00.0  klik 10 ikon ⊞ «View app actions» -> menu: Cutoff · Linkproof · Ratchet · Ratchet spike · Sunclaim · Add apps
+00:16:15.3  klik 11 «Sunclaim» -> panel Sunclaim ditambah di bawah Description
+HENTI JAM   panel R1 «Manufacturer claim — Claim it from Vantrel under the product warranty.»
+            Pengesan automatik sesi tersalah tempat (mencari dalam iframe; panel UI Kit dirender dalam DOM hos), jadi
+            detik tepat tidak direkod. Had atas = tangkapan 00:17:50.4 (panel sudah penuh). Latensi panel yang diukur
+            untuk R3–R5 (klik «Sunclaim» -> keputusan dipapar) = 3.9 s, 5.4 s, 5.6 s  => anggaran henti ~00:16:20.
+JUMLAH      pautan -> keputusan R1: anggaran ~5 min 55 s (had atas 7 min 26 s).
+            Daripadanya ~2 min 10 s = mencari butang panel (00:13:49 -> 00:16:00); pasang + sampel = 3 min 05 s.
+            Rentak klik sesi (alat pelayar, 10–15 s setiap langkah) lebih perlahan daripada manusia.
+
+Keputusan R1–R5 (panel; semua sama dengan JUDGES §3):
+  R1 DEMO-8   VT-10-0045  Manufacturer claim     (product until 2034-09-19, workmanship until 2029-09-19; evidence 0 of 4) [panel-r1.png]
+  R2 DEMO-9   QX-50-0230  Installer workmanship  (both until 2030-05-07; «A product warranty does not cover faults caused by the installation»; evidence 0 of 3)
+  R3 DEMO-10  QX-50-0007  Out of warranty        (panel 3.9 s)
+  R4 DEMO-11  AR-24-0101  Needs information      (Still needed: «Whether the fault is in the product or in the installation»; Fault cause = «As the report says (not stated)»; butang «Draft information request»; panel 5.4 s) [panel-r4.png]
+  R5 DEMO-12  OS-20-0815  Out of warranty        (panel 5.6 s)
+Jangkaan butir: Manufacturer claim · Installer workmanship · Out of warranty · Needs information · Out of warranty = PADAN 5/5.
+
+Dapatan untuk JUDGES/README:
+  1. Pada tapak ini panel issuePanel TIDAK muncul sebagai butang di bawah tajuk; ia di bawah ikon ⊞ «View app actions»
+     (tapak dengan beberapa app issuePanel: Cutoff, Linkproof, Ratchet, Ratchet spike, Sunclaim). Cadangan teks JUDGES §3:
+     «open the Sunclaim panel (the ⊞ View app actions button next to the work item title → Sunclaim)».
+  2. Pemilih projek Sample data memilih projek pertama (Cutoff sample, jenis business) secara lalai — juri yang menekan
+     Load sample terus akan mendapat work item dalam projek itu; berfungsi, tetapi tidak dipilih secara sedar.
+  3. Panel kekal terbuka per work item selepas dibuka sekali (Jira); R2–R5 tiap satu perlu ⊞ -> Sunclaim sekali.
+
+Keadaan ditinggalkan: Sunclaim (production) DIPASANG di sasateguh-dev; sampel DIMUATKAN dalam DEMO (DEMO-8..12).
+Tiada nyahpasang, tiada Remove sample, tiada komen, tiada perubahan pada Cutoff/Linkproof/Ratchet.
