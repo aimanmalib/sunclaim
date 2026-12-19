@@ -49,6 +49,24 @@ Things to try in the panel:
   the workmanship period ended, so nobody's warranty applies. The reasons say so.
 - Every decision lists its reasons with the warranty end dates, so you can check the arithmetic.
 
+## Try your own installation (5 minutes)
+
+Optional: the decision comes from the installation register, not from the sample. Register one of your own and watch
+the answer follow its install date.
+
+1. On **Settings → Apps → Sunclaim**, open the **Installations** tab. Under **Register an installation**, enter a site
+   name, an install date two years ago, and one component: type **Inverter**, brand **Quillox** (a sample brand in the
+   warranty terms), serial number **JUDGE-INV-7731**. Press **Register installation**.
+2. Create a work item in any project with these lines in its description:
+   `Serial number: JUDGE-INV-7731` and `Suspected cause: product defect`.
+3. Open the Sunclaim panel on it: **Manufacturer claim**, with the product warranty end date.
+4. Back on the Installations tab, press **Edit** on your installation, change the install date to 15 years ago and
+   press **Save installation**. Reload the work item: **Out of warranty**, with the dates that ended.
+5. Delete the work item, then press **Remove** on your installation. The sample is not touched.
+
+We ran these steps on a second site with the production app: 4 min 27 s from Register to Remove
+([evidence](bukti/jg8/README.md)).
+
 ## 4. Ask the Rovo agent (2 minutes, needs Rovo)
 
 Open Rovo chat, choose the **Sunclaim** agent, and ask, using a key from the Sample data tab:

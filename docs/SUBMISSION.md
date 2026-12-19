@@ -47,7 +47,7 @@ Sunclaim is a Forge app on Jira with UI Kit and a Rovo agent.
 - **The agent** (`rovo:agent`) has five actions that call the same function as the panel, so the chat and the panel always agree.
 - **No outbound network.** The app's scopes are `storage:app`, `read:jira-work` and `write:jira-work`. There is no `external.fetch`, no egress permission and no model call: the language understanding comes from the site's own Rovo agent, and every decision comes from the engine.
 
-The repository has 234 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
+The repository has 239 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
 
 ### Challenges we ran into
 
@@ -146,6 +146,7 @@ Site requirement: Jira; Rovo optional for the agent steps. About 10 minutes.
 1. Install: open the installation link and choose your Jira site. Accept app storage and read and write access to work items. Sunclaim makes no calls outside your Atlassian site.
 2. Load the sample: as a Jira admin, open Settings, Apps, Sunclaim, then the Sample data tab. Choose a project you can create work items in and press Load sample. Sunclaim selects a software project first; step 4 needs one. It registers 6 fictional installations and creates 5 fault reports, and lists their keys.
 3. Check the decisions: open each sample work item and open the Sunclaim panel. Jira shows it in one of two places: a Sunclaim button below the work item title, or, when several apps on the site add a panel, the View app actions icon (a grid) next to the title, then Sunclaim in its menu. Once opened, the panel stays on that work item. R1 gives Manufacturer claim, R2 Installer workmanship, R3 Out of warranty, R4 Needs information, R5 Out of warranty. On R4, choose a cause: product gives a manufacturer claim against the panel maker, installation gives installer workmanship. On R1, tick evidence and press Draft claim pack; the draft is editable and there is no send button.
+Optional, 5 minutes: try your own installation. On the Installations tab, register one inverter, brand Quillox, serial JUDGE-INV-7731, installed two years ago. Create a work item whose description says "Serial number: JUDGE-INV-7731" and "Suspected cause: product defect"; the panel gives Manufacturer claim. Edit the install date to 15 years ago and reload: Out of warranty. Then delete the work item and remove the installation.
 4. Ask the agent (needs Rovo): in Rovo chat choose the Sunclaim agent and ask "Whose warranty covers <R1 key>?", "What evidence is missing before we can claim <R4 key>?" and "Look up the installation for serial number QX-50-0007." The answers match the panel.
 5. Remove the sample: on the Sample data tab press Remove sample. One dialog lists exactly what will be deleted.
 

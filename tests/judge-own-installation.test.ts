@@ -14,6 +14,7 @@ import { AnswersStore } from '../src/answers';
 import type { WorkItem } from '../src/jira';
 import { panelApi } from '../src/panel';
 import { Register } from '../src/storage';
+import { judgeSection, readDoc } from './helpers/judges-doc';
 import { MemoryStore, counterIds } from './helpers/memory-store';
 
 const TERMS = parseTermsConfig(defaultTerms);
@@ -102,4 +103,45 @@ describe("a judge's own installation (admin page → work item → panel)", () =
     await admin.deleteInstallation({ id: saved.state.installations[0]!.id });
     expect((await decide('SV-2')).decision).toBe('needs_information');
   });
+
+  // docs/JUDGES.md «Try your own installation» tells judges what to type. The description lines are read from the
+  // guide itself and run through the panel, so a guide that drifts from what the panel reads fails here.
+  it('the judge guide steps give the decisions it promises', async () => {
+    const section = judgeSection();
+    expect(section).toContain(`**${SERIAL}**`);
+    expect(section).toContain(`brand **${INVERTER.brand}**`);
+    const lines = [...section.matchAll(/`([^`]+)`/g)].map((m) => m[1]!);
+    expect(lines).toEqual([`Serial number: ${SERIAL}`, 'Suspected cause: product defect']);
+
+    const saved = await admin.saveInstallation({ installation: installation(yearsBefore(REPORTED, 2)) });
+    if (!saved.ok) throw new Error('save failed');
+    items['SV-3'] = { key: 'SV-3', summary: 'Inverter shows no output', text: ['Inverter shows no output', ...lines].join('\n'), created: `${REPORTED}T02:00:00.000+0000` };
+    const first = await decide('SV-3');
+    expect(first).toMatchObject({ decision: 'manufacturer_claim', reportedOn: REPORTED });
+    expect(section).toContain('**Manufacturer claim**');
+
+    const edited = await admin.saveInstallation({ installation: installation(yearsBefore(REPORTED, 15)), id: saved.state.installations[0]!.id });
+    if (!edited.ok) throw new Error('edit failed');
+    expect((await decide('SV-3')).decision).toBe('out_of_warranty');
+    expect(section).toContain('**Out of warranty**');
+  });
+
+  it('the guide time is not shorter than the measured production run', () => {
+    const minutes = Number(/^## Try your own installation \((\d+) minutes\)$/m.exec(readDoc('docs/JUDGES.md'))?.[1]);
+    const run = /\*\*Register → removed: (\d+) min (\d+) s\*\*/.exec(readDoc('docs/bukti/jg8/README.md'));
+    expect(run, 'measured time in docs/bukti/jg8/README.md').not.toBeNull();
+    expect(minutes * 60).toBeGreaterThanOrEqual(Number(run![1]) * 60 + Number(run![2]));
+    expect(judgeSection()).toContain(`${run![1]} min ${run![2]} s`);
+  });
+
+  it('the submission testing instructions carry the same step', () => {
+    const doc = readDoc('docs/SUBMISSION.md');
+    const from = doc.indexOf('## Testing instructions');
+    const testing = doc.slice(from, doc.indexOf('\n## ', from + 1));
+    for (const text of ['try your own installation', SERIAL, `brand ${INVERTER.brand}`, 'Manufacturer claim', 'Out of warranty']) {
+      expect(testing).toContain(text);
+    }
+    expect(testing.split(/\s+/).filter(Boolean).length).toBeLessThanOrEqual(600);
+  });
 });
+

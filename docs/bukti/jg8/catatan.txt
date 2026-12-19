@@ -1,0 +1,33 @@
+Sunclaim JG8a — data juri sendiri, PRODUCTION (app c9c17051 / env e3a02ad3), sasateguh-dev.atlassian.net
+Butir k-f697a917 · sesi:tangan-2026-codegeist-2026-202612191458 · Sabtu 19 Dis 2026 (masa MYT)
+
+23:03:13  Settings → Apps → Sunclaim → tab Installations → borang «Register an installation»:
+          Site «Judge test roof», Install date 12/20/2024 (input tersembunyi inst-date = 2024-12-20),
+          Component 1 Type Inverter, Brand Quillox, Serial JUDGE-INV-7731 → klik «Register installation».
+          Mesej dibaca: «Installation saved. Its serial numbers can be looked up now.»
+          Baris jadual baharu: «Judge test roof | 2024-12-20 | Inverter, Quillox, JUDGE-INV-7731 | Default (60 months)» (≤ 15.3 s selepas klik).
+          Tangkapan: 1-installations-tab.png
+23:03:55  Work item dicipta dalam projek software «Ratchet demo» (DEMO, classic, jenis Bug) melalui REST dari tab laman
+          (POST /rest/api/3/issue → 201): DEMO-18 «Inverter shows no output»; huraian tiga perenggan:
+          «Serial number: JUDGE-INV-7731» / «Suspected cause: product defect» / «Reported on: 2026-12-20».
+~23:04    DEMO-18 dibuka → «View app actions» → menuitem «Sunclaim» (outerHTML ∋ e3a02ad3) → panel UI Kit.
+          Keputusan dibaca dari skrin: «Manufacturer claim — Claim it from Quillox under the product warranty.»
+          Installed 2024-12-20 · Reported 2026-12-20, 730 days after install · Product warranty until 2029-12-19 ·
+          Workmanship warranty until 2029-12-19. (DIJANGKA: Manufacturer claim, tamat 2029-12-19 — SEPADAN.)
+          Masa klik menu → keputusan: TIDAK direkod (output larian itu terpotong; bukan ralat app).
+23:04:59  Ukuran masa ganti: muat semula halaman DEMO-18 (panel kekal terbuka) → teks keputusan dalam halaman = 16.7 s
+          (termasuk memuat seluruh halaman Jira; pelayar kongsi, hos sarat).
+          Tangkapan: 2-panel-sebelum.png
+23:06:19  Tab Installations → Edit baris «Judge test roof» → Install date 12/20/2011 (inst-date = 2011-12-20) → «Save installation».
+          Jadual menunjukkan «Judge test roof | 2011-12-20» 5.0 s selepas klik; mesej «Installation saved. …». Tiada ralat.
+23:06:32  Muat semula DEMO-18 → keputusan baharu dalam 12.5 s:
+          «Out of warranty — Neither warranty covers this fault.» Installed 2011-12-20 · Reported 2026-12-20, 5479 days after install ·
+          Product warranty ended 2016-12-19 · Workmanship warranty ended 2016-12-19. Butang kini «Draft customer notice».
+          (DIJANGKA: Out of warranty — SEPADAN; keputusan mengikut suntingan, tiada cache.)
+          Tangkapan: 3-panel-selepas.png
+23:07:00  Kemas: DELETE /rest/api/3/issue/DEMO-18 → 204; GET semula → 404 (dipadam).
+23:07:40  Kemas: tab Installations → Remove «Judge test roof» → pengesahan «Remove this installation? …» → Remove →
+          mesej «Installation removed.»; selepas muat semula halaman admin: 6 pemasangan sampel sahaja, JUDGE-INV-7731 tiada.
+
+Keadaan akhir laman: 6 pemasangan sampel + DEMO-13..17 tidak disentuh. Tangkapan tanpa e-mel / avatar (img header disorok);
+nama paparan pemilik (Assignee/Reporter) kelihatan dalam 2/3 — tiada e-mel.
