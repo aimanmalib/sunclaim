@@ -1,0 +1,22 @@
+# `npx forge logs -e production --since 3d -n 500`, run 2026-12-19 07:2x UTC (function lines only, request ids kept)
+
+INFO    2026-12-18T23:55:05.225Z 9dc39272-ab62-4510-b1fd-69f6c0b3965f route-claim {"issueKey":"MSD-30","ok":true,"decision":"needs_information","error":null}
+INFO    2026-12-19T00:16:22.253Z a71cec28-9459-496d-854b-b6a3a50d9ecf getPanel {"issueKey":"DEMO-8","decision":"manufacturer_claim"}
+INFO    2026-12-19T00:18:41.371Z 959cea34-e6c8-4b03-9236-9da9f59614f9 getPanel {"issueKey":"DEMO-9","decision":"installer_workmanship"}
+INFO    2026-12-19T00:19:49.706Z 62ab8bc5-035e-40bd-b478-24165486e9ba getPanel {"issueKey":"DEMO-10","decision":"out_of_warranty"}
+INFO    2026-12-19T00:20:24.557Z 94da6f6a-c7af-4277-af14-5788cc21f1ef getPanel {"issueKey":"DEMO-11","decision":"needs_information"}
+INFO    2026-12-19T00:20:55.486Z 26793fc6-0713-4081-a3c5-61a7dfba405d getPanel {"issueKey":"DEMO-12","decision":"out_of_warranty"}
+INFO    2026-12-19T00:35:30.261Z 49c7a0d8-545c-4cce-a64d-809028ed1274 getPanel {"issueKey":"MSD-35","decision":"manufacturer_claim"}
+INFO    2026-12-19T00:39:13.801Z 58801957-7e30-4f2f-b4f6-5f070d3f1e95 getPanel {"issueKey":"MSD-38","decision":"needs_information"}
+INFO    2026-12-19T00:41:13.022Z 5fe341c6-bfd2-47df-8b68-e47dfd166c47 getPanel {"issueKey":"MSD-39","decision":"out_of_warranty"}
+INFO    2026-12-19T00:43:15.264Z 0bae75c5-84fa-4905-b0ed-4c544ed3d71b route-claim {"issueKey":"MSD-35","ok":true,"decision":"manufacturer_claim","error":null}
+INFO    2026-12-19T00:44:15.310Z dceee03f-022c-4547-8372-4ac4500c89e4 list-missing-evidence {"issueKey":"MSD-38","ok":true,"decision":"needs_information","error":null}
+INFO    2026-12-19T00:45:23.440Z 04126d49-65c1-473f-8294-390e2bd6d170 getPanel {"issueKey":"MSD-36","decision":"installer_workmanship"}
+INFO    2026-12-19T00:45:40.357Z ea8ba55a-8812-493f-97c3-4a0e923e4031 route-claim {"issueKey":"MSD-36","ok":true,"decision":"installer_workmanship","error":null}
+INFO    2026-12-19T02:51:53.078Z a53003af-531f-410b-9ec5-7a4facb4226d getPanel {"issueKey":"MSD-35","decision":"manufacturer_claim"}
+INFO    2026-12-19T04:28:35.701Z ddcebb52-eb69-4a46-b5bd-92bec6758d6a deleteWorkItem {"key":"DEMO-8","status":403}
+INFO    2026-12-19T04:28:35.946Z ddcebb52-eb69-4a46-b5bd-92bec6758d6a deleteWorkItem {"key":"DEMO-9","status":403}
+INFO    2026-12-19T04:28:36.245Z ddcebb52-eb69-4a46-b5bd-92bec6758d6a deleteWorkItem {"key":"DEMO-10","status":403}
+INFO    2026-12-19T04:28:36.482Z ddcebb52-eb69-4a46-b5bd-92bec6758d6a deleteWorkItem {"key":"DEMO-11","status":403}
+INFO    2026-12-19T04:28:36.708Z ddcebb52-eb69-4a46-b5bd-92bec6758d6a deleteWorkItem {"key":"DEMO-12","status":403}
+INFO    2026-12-19T04:30:54.919Z 0587737b-c2e8-4684-9bd4-efc4f5277351 getPanel {"issueKey":"DEMO-8","decision":"needs_information"}

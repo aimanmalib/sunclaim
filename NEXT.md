@@ -1,7 +1,17 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: N10u** Ahd 20 Dis 20:00 MYT (baca wakil `k-06963ad3` + `k-aae2e3e0`). ADR seterusnya = **0026**.
+- **Langkah seterusnya: J1e** (item Sunclaim `hantar.json` — kebanyakan sudah ada dari J7/J3c; sahkan `semak_hantar` GAGAL 0), kemudian L1,
+  J5, J8. ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di sasateguh-dev, sasaran Ahd 20 Dis 18:00 MYT) +
+  `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba.
+- N10u ✅ 19 Dis `ea8eb25` `bcbe633` + rekod: (a) baris `sunclaim` pautan-pasang ✓ (b) production 2.4.0 + dev 3.6.0 Up-to-date ✓
+  (c) `ukur-tapak.sh MSD` 10/10 = JUDGES, 4 keputusan berbeza EN + BM ✓ (d) `forge logs -e production` route-claim MC + IW,
+  list-missing-evidence NI; ejen DEV 4/4 termasuk OOW ✓ → `docs/TEST-RESULTS.md` §Submission check. K2 TIDAK perlu (semua LULUS).
+  Dapatan wakil `k-06963ad3` (`bukti/sunclaim-k0c/sekat-remove-sample.txt`): Remove sample di sasateguh-dev memadam 6 pemasangan,
+  Jira enggan padam DEMO-8..12 (tiada DELETE_ISSUES) → panel R1 Needs information, tab tanpa jalan balik. Dibaiki ADR 0026:
+  pemasangan kekal selagi work item contoh kekal + butang **Restore installations** (`restoreSample`). Deploy dev pertama GAGAL
+  (bundle admin mengimport `@forge/api` melalui `sample.ts`) → `src/sample-restore.ts` tulen + `tests/frontend-bundle.test.ts`
+  (merah atas kod lama). Ujian root 219/25. `k-06963ad3` KEKAL terbuka (lalai DEMO tidak boleh diuji selagi DEMO-8..12 wujud).
 - K0d ✅ 19 Dis `8f1523d` `9cb3fa1`: punca diukur = bingkai Copy memuat (4 px = kandungan dengan butang tersembunyi) tetapi
   menyembunyikan butang sehingga teks panel tiba melalui Events API, dan meminta SEKALI. Kini butang muncul sebaik skrip jalan
   (label locales melalui `messagesFor`, kemudian locale Jira `view.getContext()`), minta teks setiap 500 ms ≤ 60 kali
