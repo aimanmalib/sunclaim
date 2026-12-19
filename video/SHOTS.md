@@ -25,6 +25,21 @@ If a capture does not arrive, or shows something other than the words listed bel
 never shows a decision the installed app did not produce. Captures from the development app (the earlier evidence in
 `docs/bukti/`) are not used in the film.
 
+## Captures received (2026-12-19, butir k-f16bfe84)
+
+All eleven arrived from the production app, 1920 × 1080, unedited, and are in `video/assets/shots/`. Where the screen
+said something other than the words wanted above, the film uses what the screen said:
+
+- `01-panel-r1.png`: the R1 panel has no «Still needed» box (nothing is missing for a decision); its evidence list is
+  titled «Evidence for this claim», «0 of 4 attached». The narration says "the evidence still needed", which the list shows.
+- `06-draft.png`: «Review and edit before sending» is at the end of the Message box and only shows after scrolling it; the
+  film keeps the top of the draft. The dialog's own line «Sunclaim drafts the claim. A person reviews and sends it.» is in view.
+- `09-rovo-r4.png`: the agent lists the missing fault cause without the words «Needs information».
+- `11-comment.png`: the «Please review» card; Confirm was not pressed, so no comment was written (ADR 0022).
+
+The film was rendered from these captures (`video/demo.mp4`, not committed; its SHA-256 and measurements are in
+`video/JANA.json`). Captions: `video/demo.srt`, built by `node scripts/sari-kata.mjs` from the caption clips the film burns in.
+
 ## Wanted captures (butir wakil)
 
 Rules for every capture:
