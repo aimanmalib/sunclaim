@@ -1,0 +1,158 @@
+# Sunclaim: Codegeist 2026 submission text
+
+Source text for the Devpost form, one section per field, in English. Numbers come from the app and its repository
+(tests counted with `npx vitest run`, scopes and modules from `manifest.yml`, measurements in `docs/P0.md` and
+`docs/bukti/`). The demo video link, the installation link and the image gallery are filled in on the form from the
+finished film and the developer console.
+
+## Project name
+
+Sunclaim: warranty claim agent for solar installers
+
+## Elevator pitch
+
+Sunclaim reads a solar fault report in Jira, works out whose warranty applies (manufacturer, installer or none), lists the evidence still missing and drafts the claim for a person to send.
+
+## About the project
+
+### Inspiration
+
+A solar installer's service desk gets a fault report: an inverter that trips, a cracked panel, a battery that will not charge. Before anyone drives out, somebody has to work out who pays. The panel, the inverter and the battery each carry the manufacturer's product warranty, each with its own length. The installation work is covered by the installer's own workmanship warranty. The answer depends on which part failed, when it was installed and what the terms say. That lookup is manual work: the serial number, the install date, the right warranty document.
+
+Getting it wrong costs in both directions. A claim sent to a manufacturer for a fault the installer caused is refused, because product warranties exclude improper installation. A repair done for free under workmanship when the product maker should have paid is money the installer never sees again.
+
+### What it does
+
+Sunclaim does the lookup on the Jira work item. It reads the report, finds the installation and its parts, compares the dates with the warranty terms the team keeps in the app, and gives one of four answers: Manufacturer claim, Installer workmanship, Out of warranty or Needs information. It lists the evidence still missing and drafts the claim pack. A person reviews the draft and sends it. Sunclaim never submits anything.
+
+In practice:
+
+- **The work item panel.** Open a fault report and the Sunclaim panel shows the decision, the reasons with each warranty end date, and the evidence still missing. When a report names several parts and the cause is not clear, Sunclaim does not guess: it answers Needs information and asks whether the fault is in the product or in the installation. Pick the cause and the decision changes on the spot. Tick evidence as it arrives and the missing list shrinks.
+- **The claim pack.** Draft claim pack writes a draft addressed to the right party (the manufacturer, or the installer's own team) with the installation, component, dates and evidence list filled in. It opens in an editable dialog. There is no send button.
+- **The admin page.** The team keeps its installation register (site, components, brand, model, serial number, install date) and its warranty terms (years per component type and brand, the evidence each claim needs, and the workmanship period) on a Jira admin page. Terms saved there replace the defaults, so a new manufacturer document means a form edit, not a code change.
+- **The Rovo agent.** The Sunclaim agent answers "whose warranty covers this?", "what is missing before we can claim?" and "look up this serial number" in Rovo chat. A coordinator can also assign the fault report to the agent: it routes the claim, and after the person confirms, it comments the decision on the work item and hands it back to the reporter.
+- **One-click sample.** A Sample data tab on the admin page loads 6 fictional installations and 5 fault reports into a project you choose, covering all four answers, and removes them again with one dialog that lists exactly what will be deleted.
+
+Everything is in English and Malay, following the Jira user's language.
+
+### How we built it
+
+Sunclaim is a Forge app on Jira with UI Kit and a Rovo agent.
+
+- **The routing engine** is plain TypeScript with no Forge imports. It checks a report in a fixed order (serial number, register entry, report date, warranty start, report not before start) and then applies one decision table over fault cause, product warranty and workmanship warranty. It is deterministic: the same report and terms always give the same answer. The decision table in the repository is generated from that code, and a test fails when the table is out of date.
+- **The overlap rule** is the core of the product. An installation fault goes to the installer even while the product warranty is still running, because product warranties exclude improper installation. When the workmanship period has also ended, the answer is Out of warranty, and the reasons say both dates. A product fault never moves to the installer.
+- **Dates** are whole calendar months, counted in the installer's time zone from config. A replaced component's own install date wins over the installation date.
+- **Storage** is the Forge Key-Value Store: installations keyed by serial number, an index per site, the terms the admin saves, and the cause and evidence answers per work item.
+- **The panel** (`jira:issuePanel`) reads the work item through the Jira REST API as the current user, so Jira permissions apply, and finds labelled lines such as the serial number and the reported date in the description.
+- **The admin page** (`jira:adminPage`) edits the register and the terms, with validation on every field.
+- **The agent** (`rovo:agent`) has five actions. Four read (`lookup-installation`, `route-claim`, `list-missing-evidence`, `draft-claim-pack`) and call the same function as the panel, so the chat and the panel always agree. One writes (`record-decision`, `actionVerb: UPDATE`) and needs a required `confirmed` input that the agent sets only after the person says yes.
+- **No outbound network.** The app's scopes are `storage:app`, `read:jira-work` and `write:jira-work`. There is no `external.fetch`, no egress permission and no model call: the language understanding comes from the site's own Rovo agent, and every decision comes from the engine.
+
+The repository has 189 automated tests, 82 of them on the engine, the report reader and the claim pack. Every routing rule has a test.
+
+### Challenges we ran into
+
+- **Three possible payers in one report.** A drop in output can be a panel, an inverter or the roof wiring. Picking a likely cause would send some claims to the wrong party, so the engine never guesses: it asks for the cause whenever the answer depends on it, and answers Out of warranty straight away only when both warranties have certainly ended.
+- **Can a work item be assigned to a Forge agent?** The manifest reference only describes assignment for agent connectors, so we measured it on a real site. The agent is assignable on software project work items, not on service desk ones, and assigning a work item starts an agent session that calls the app's actions. The judge guide names that requirement.
+- **Confirmation before a write.** The documentation does not say whether Rovo asks before an `UPDATE` action runs, so the write action carries its own required confirmation input. Without it, the action changes nothing.
+- **Sample data that cleans up after itself.** Loading creates real work items. Removing them has to cover the case where Jira refuses to delete one, so the tab records what it created and names anything it could not remove.
+
+### Accomplishments that we're proud of
+
+- The five sample reports give four different answers, and the same answers come from the panel and from the agent, because both call one function.
+- The case we care most about works: a panel still under its product warranty, a mounting clamp that worked loose, a workmanship period that ended. Sunclaim answers Out of warranty and shows both dates, instead of sending a claim the manufacturer would refuse.
+- Nothing leaves the customer's Atlassian site, and nothing is sent without a person.
+
+### What we learned
+
+- Warranty routing is a small decision table once the order of checks is fixed. The hard part was deciding when not to answer.
+- A deterministic engine under a chat agent is a good split. The agent handles the conversation; the engine handles the money question and can be tested.
+- Measure the platform before designing around it. Which work items can be assigned to a Forge agent was something we could only learn on a real site.
+
+### What's next for Sunclaim
+
+- Import the installation register from a spreadsheet instead of entering it on the admin page.
+- Warranty terms per product model, for makers whose terms differ inside one brand.
+- A Jira service management request form that collects the serial number and photos at the start.
+
+### Limits
+
+- Sunclaim drafts the claim; a person sends it. It never contacts a manufacturer or a customer.
+- The sample installations, brands and warranty terms are fictional ("sample terms"). A real team enters its own terms from the manufacturers' documents.
+- It does not look at photos. Evidence is a checklist the team ticks.
+- Assigning a work item to the agent works on Jira software projects. On other projects, use the panel or ask the agent in Rovo chat.
+
+## Built with
+
+atlassian-forge, jira, rovo, ui-kit, typescript
+
+## Try it out
+
+- Site: https://sunclaim.sasateguh.com
+- Judge guide: the Testing instructions below (the same steps as `docs/JUDGES.md`).
+
+## Submitter
+
+- Submitter type: Individual
+- Country: Malaysia
+- Canada: N/A
+- Organization: N/A
+- New or existing project: New
+
+## Testing instructions
+
+Site requirement: Jira; Rovo optional for the agent steps. About 10 minutes.
+
+1. Install: open the installation link and choose your Jira site. Accept app storage and read and write access to work items. Sunclaim makes no calls outside your Atlassian site.
+2. Load the sample: as a Jira admin, open Settings, Apps, Sunclaim, then the Sample data tab. Choose a project you can create work items in and press Load sample. It registers 6 fictional installations and creates 5 fault reports, and lists their keys.
+3. Check the decisions: open each sample work item and open the Sunclaim panel. R1 gives Manufacturer claim, R2 Installer workmanship, R3 Out of warranty, R4 Needs information, R5 Out of warranty. On R4, choose a cause: product gives a manufacturer claim against the panel maker, installation gives installer workmanship. On R1, tick evidence and press Draft claim pack; the draft is editable and there is no send button.
+4. Ask the agent (needs Rovo): in Rovo chat choose the Sunclaim agent and ask "Whose warranty covers <R1 key>?", "What evidence is missing before we can claim <R4 key>?" and "Look up the installation for serial number QX-50-0007." The answers match the panel.
+5. Remove the sample: on the Sample data tab press Remove sample. One dialog lists exactly what will be deleted.
+
+Sample installations, brands and warranty terms are fictional ("sample terms").
+
+## App ID
+
+c9c17051-63c0-47b9-90cf-adeeb4aa2273
+
+## Main technology requirement
+
+- **Atlassian Forge:** the whole app runs on Forge. Functions for the panel, admin page and five Rovo actions; UI Kit for the panel and admin page; the Forge Key-Value Store for installations, terms and saved answers. No outbound network.
+- **Jira:** a work item panel that reads the fault report through the Jira REST API as the current user, an admin page for the register and warranty terms, and the sample tab that creates and deletes work items. The write action comments the decision on the work item and assigns it back to the reporter.
+- **Rovo:** the Sunclaim agent (`rovo:agent`) and five actions (`action`) that other agents can call: four that read and one that writes after confirmation. A fault report can be assigned to the agent.
+
+## Category and bonus prize
+
+- Category: Apps for Specialized Industries
+- Bonus prize: Best Agents - Rovo/Assignable agents
+
+## Why this track
+
+I build the shop software for a solar retailer in Malaysia. When a home system fails, someone has to work out whether the panel, inverter or battery maker covers it, or the installer's own workmanship promise does, and then collect the proof. Sunclaim prepares that decision on the work item.
+
+## Bonus prize write-up
+
+Sunclaim ships a `rovo:agent` and five reusable `action` modules, and its fault reports can be assigned to the agent.
+
+The agent is assignable. On a Jira software project, a service coordinator assigns the fault report to Sunclaim. The agent looks up the installation, routes the claim, lists the missing evidence and drafts the claim pack. When the person confirms, it comments the decision on the work item and assigns it back to the reporter. We measured this on a real site before building on it: assigning a work item started an agent session that called the app's action with the work item key.
+
+The actions are reusable tools. `lookup-installation`, `route-claim`, `list-missing-evidence` and `draft-claim-pack` take a work item key or plain facts (serial number, report date, cause) and return structured results: the decision, the reasons, the warranty windows, the required and missing evidence, the draft subject and body. Any other agent on the site can call them. `record-decision` is the only write; it uses `actionVerb: UPDATE` and a required `confirmed` input, so nothing changes without a yes.
+
+The agent never decides by itself. Every answer comes from the same deterministic engine as the Jira panel, so a wrong value in chat can only lead to Needs information, never to a claim. There are no model calls in the app and no outbound network.
+
+## Forge experience
+
+What went smoothly: registering, deploying and installing from the CLI took minutes, and UI Kit gave us a panel and an admin page that look like the rest of Jira without any styling work. The Key-Value Store was enough for the register; we did not need custom entities.
+
+What was hard: the first deploy failed because our `tsconfig.json` had `noEmit` and the bundler emitted nothing; separate settings for type checks and for the build fixed it. `forge lint` needs a login, so in CI we added our own offline manifest check. Adding a write scope needed a major version and an upgrade on the site. Agents built with code have no Surfaces page in Rovo Studio, and whether a work item could be assigned to a Forge agent was not documented, so we measured it.
+
+One suggestion: document assignment of work items to Forge `rovo:agent` modules (which project types, what the agent session receives), and whether Rovo asks for confirmation before an `UPDATE` action.
+
+## Survey
+
+- Experience with Forge: A lot
+- Likely to build on Forge again: Likely
+
+## Which AI tools have you leveraged while working on this project?
+
+Claude Code for coding help. ElevenLabs for the voice-over.

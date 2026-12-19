@@ -8,7 +8,13 @@
   Babak teks (buka, masalah, forge, tutup) boleh ditulis dahulu. Skil reka `impeccable` + `frontend-design` sebelum `index.tmpl`.
   SEBELUM itu, semak wakil J2: bila `~/hackathon/entri/2026-codegeist-2026/bukti/sunclaim-h1/catatan.txt` wujud → tulis
   `docs/TEST-RESULTS.md` (masa pautan → keputusan pertama, 5/5) + `UKUR_SITE=sasateguh-dev… bash scripts/ukur-tapak.sh <projek>`,
-  tanda J2 ✅. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J7 → J1e → L1 → J5 → J8.
+  tanda J2 ✅. Pautan Sharing production SUDAH ada (baris `sunclaim` dalam `~/ops/codegeist/pautan-pasang.txt`, `bukti/sunclaim-pautan/sharing.png`
+  18 Dis 23:51 UTC) = N10u (a) lulus. N10u wajib Ahd 20 Dis 20:00 MYT. Susunan #8657: N10u → J3 → J1e → L1 → J5 → J8.
+- J7 ✅ 19 Dis: `docs/SUBMISSION.md` (semua medan borang, EN; About 1412 patah; Testing 229; bonus 222; Forge 164; pitch 188 aksara;
+  angka = 189 ujian root, 82 enjin/pembaca/pek) — `gilap sumbang --gaya` lulus, `legasi semak --ciptaan hk-2026-codegeist-2026-sunclaim`
+  LULUS. 9 item `teks[]` Sunclaim dalam `hantar.json` (os.replace; item Cutoff/Linkproof tidak disentuh). Pautan video + pautan pasang +
+  galeri diisi lorong Submit dari filem akhir / `pautan-pasang.txt` (sengaja tiada dalam repo). Medan AI kekal «ElevenLabs» kerana
+  narasi J3a = suara vp; buang bila filem akhir tanpa suara sintetik.
 - J3a 🟡 19 Dis 00:30 UTC `7f75240`: `pakej video init` + `video/skrip.json` 11 baris naratif (legasi LULUS, gaya lulus) + `suara`
   vp (klon pemilik, cache `video/work/suara/`, diabaikan git) → `video/filem.json` masa diukur, **102.8 s**; `video/SHOTS.md`
   (11 tangkapan PRODUCTION, perkataan wajib); ADR 0019. `index.tmpl` masih rangka enjin (8 s) — J3b.
