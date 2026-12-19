@@ -17,7 +17,7 @@ without a product picture are type only: no drawn diagrams of the product, no th
 | draf | 48.2 | R1 with one evidence item ticked, then the **Draft claim pack** dialog | `05-r1-evidence.png` → `06-draft.png` | production capture |
 | admin | 56.7 | Settings → Apps → Sunclaim, **Warranty terms** tab with the "sample terms" notice | `07-admin-terms.png` | production capture |
 | rovo | 67.5 | Rovo chat with the Sunclaim agent answering "Whose warranty covers R1?" and the R4 evidence question | `08-rovo-r1.png`, `09-rovo-r4.png` | production capture |
-| rekod | 77.5 | R2 assigned to Sunclaim; after "yes", the decision comment on the work item | `10-assigned.png` → `11-comment.png` | production capture |
+| rekod | 77.5 | R2 assigned to Sunclaim (session «Only visible to you»); after "yes", the Rovo «Please review» card for the write | `10-assigned.png` → `11-comment.png` | production capture |
 | forge | 86.4 | Forge modules: panel, admin page, Rovo agent with five actions, Forge storage, no outbound calls | type | `manifest.yml` |
 | tutup | 96.2 | Name, line, address | type | — |
 
@@ -32,7 +32,8 @@ Rules for every capture:
 - PNG of the whole page area, exactly 1920 × 1080, browser zoom 125 %, light theme, Jira language **English**.
 - `one-atlas-asus.atlassian.net`, the **production** app: the panel, admin page and agent named «Sunclaim» with no
   «DEVELOPMENT» or «DEV» label. Both installs are on the site; if only the development one is offered somewhere, capture it
-  anyway and write that down.
+  anyway and write that down. Two agents named Sunclaim (Jira) appear when both installs are on the site: production =
+  purple icon; the development agent answers production sample keys with Needs information.
 - Start after the development app's sample has been removed (butir E5h(b) ends with **Remove sample**). Then, in the
   production app: **Settings → Apps → Sunclaim → Sample data**, choose project MSD, press **Load sample**, and write the five
   work item keys into `catatan.txt` next to R1–R5.
@@ -108,8 +109,10 @@ Must be readable: «Installer workmanship»
 
 ### `11-comment.png`
 
-When the agent asks to record the decision, answer «yes»; capture the comment on R2.
+When the agent asks to record the decision, answer «yes» in «Tell Sunclaim what to do…»; Rovo opens a «Please review»
+card for the write. Capture the card; do not press Confirm. No comment exists until a person presses **Confirm selected**
+(or **Draft comment** in the session), measured 2026-12-19 (ADR 0022).
 
-Must be readable: «Sunclaim decision: Installer workmanship»
+Must be readable: «Please review» · «Record the warranty decision on the work item»
 
 If assigning to Sunclaim is not offered on R2, skip shots 10 and 11 and write down what the assignee list showed.

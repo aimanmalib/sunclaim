@@ -58,6 +58,10 @@ Open Rovo chat, choose the **Sunclaim** agent, and ask, using a key from the Sam
 The agent answers from the same routing engine as the panel, so its decisions match the table above. It drafts;
 it does not send.
 
+On a Jira software project you can also assign R2 to **Sunclaim**: the work item's **Agent sessions** section shows the
+agent's answer, marked «Only visible to you». Nothing is posted until you press **Draft comment**, or reply «yes» and
+press **Confirm selected** in Rovo's «Please review» card.
+
 ## 5. Remove the sample (1 minute)
 
 On **Settings → Apps → Sunclaim → Sample data**, press **Remove sample**. One dialog lists exactly what will be
