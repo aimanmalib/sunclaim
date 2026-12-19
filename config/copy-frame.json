@@ -1,0 +1,6 @@
+{
+  "_note": "Draft dialog Copy frame (ADR 0025). The frame asks the panel for the draft text every askEveryMs, at most askTimes times, until it arrives; a press before the text arrives waits up to waitOnPressMs.",
+  "askEveryMs": 500,
+  "askTimes": 60,
+  "waitOnPressMs": 3000
+}

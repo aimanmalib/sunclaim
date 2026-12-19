@@ -21,11 +21,13 @@ export interface CopyPayload {
 /** What lands on the clipboard: the subject, a blank line, then the message, both as the person edited them. */
 export const draftCopyText = (subject: string, body: string): string => `${subject.trim()}\n\n${body.replace(/\s+$/, '')}`;
 
+/** The three button labels from a locale table (locales/*.json). The frame uses them before the panel's payload arrives. */
+export const copyLabels = (t: Record<string, string>): CopyLabels => ({
+  copy: t['panel.draft_copy'] ?? 'Copy', copied: t['panel.draft_copied'] ?? 'Copied', failed: t['panel.draft_copy_failed'] ?? '',
+});
+
 export function copyPayload(t: Record<string, string>, subject: string, body: string): CopyPayload {
-  return {
-    text: draftCopyText(subject, body),
-    labels: { copy: t['panel.draft_copy'] ?? 'Copy', copied: t['panel.draft_copied'] ?? 'Copied', failed: t['panel.draft_copy_failed'] ?? '' },
-  };
+  return { text: draftCopyText(subject, body), labels: copyLabels(t) };
 }
 
 /** Accepts only a well-formed payload; anything else on the shared event bus is ignored. */
