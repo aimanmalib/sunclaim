@@ -6,4 +6,6 @@
 - `npx forge install list`: development · one-atlas-asus.atlassian.net: Jira · version 3 · Up-to-date.
 - Tests: `tests/rovo-actions.test.ts` (22) + `tests/manifest.test.ts` (6); root suite 186 passed; clean `git archive` copy:
   rovo-actions + manifest + panel 42 passed.
-- Not yet measured on the site: an agent conversation calling the new actions (E5h records it with `forge logs`).
+- At deploy time an agent conversation calling the new actions was still to come. Measured afterwards (19 Dec, delegate
+  item `k-3779ff24`): 4 of 4 agent decisions equal `docs/JUDGES.md` §3, and `forge logs` shows the action calls
+  ([../ejen/README.md](../ejen/README.md)).

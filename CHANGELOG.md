@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1, 2026-12-19
+
+No change to the app.
+
+- `scripts/nota-dalaman-keluar.sh`: one command that keeps the maintainers' working notes out of the public repository
+  (ADR 0027).
+- Evidence records in `docs/bukti/` now point to the site measurements made after each deploy.
+
 ## 1.0.0, 2026-12-19
 
 The Codegeist 2026 submission.

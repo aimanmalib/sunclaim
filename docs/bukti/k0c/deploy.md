@@ -15,5 +15,7 @@ Commit `05ab6cb`, deployed with `bash scripts/forge-deploy.sh <env>`. Root tests
 | development | one-atlas-asus.atlassian.net: Jira | 3 | Up-to-date |
 | production | sasateguh-dev.atlassian.net: Jira | 2 | Up-to-date |
 
-Not yet measured on a site: the default project after Remove sample and Load sample, and how long it takes from opening
-a work item to the decision with the new `docs/JUDGES.md` wording (delegate item `sunclaim-k0c`).
+At deploy time two checks were still to come on a site. Measured afterwards: installation link → R1 decision took about
+5 min 55 s with the `docs/JUDGES.md` wording ([../juri-h1/README.md](../juri-h1/README.md)). Remove sample on the
+second site kept the sample work items (no Delete work items permission), so the default project after Remove sample
+could not be checked there; that fault and its fix are in ADR 0026 ([../n10u/README.md](../n10u/README.md)).
