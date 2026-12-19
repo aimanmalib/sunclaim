@@ -1,13 +1,14 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J8** (pakej penuh T−24, ≤ Sel 22 Dis 04:00 MYT) — dan **J5d** sebaik perancang menjawab percanggahan
-  gerbang (di bawah). ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di sasateguh-dev) + `k-aae2e3e0`
-  (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
-- ⚠ **Percanggahan gerbang J5d** (`kawalan_bercanggah`, 19 Dis 08:40 UTC): `gilap readme` ⚠ `dalaman` (CLAUDE.md, NEXT.md dijejak)
-  dan `hantar.awam` menolak pintu awam selagi ia dijejak; arahan gilap = pindah ke `~/ops/autopilot/projek/sunclaim/` + symlink +
-  `.git/info/exclude`. Tetapi gerbang pelari §5 (invarian S0) menuntut `CLAUDE.md` + `NEXT.md` dalam HEAD. Jangan buang dari git
-  sebelum gerbang dikemas (Cutoff sudah tidak menjejakinya).
+- **Langkah seterusnya: J8** (pakej penuh T−24, ≤ Sel 22 Dis 04:00 MYT). ADR seterusnya = **0028**. Baca wakil `k-be2cf455`
+  (Restore installations di sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the
+  dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
+- **J5d diputuskan 19 Dis** (Jawapan MESIN 08:16 UTC, ADR 0027): `CLAUDE.md` + `NEXT.md` KEKAL dijejak selama gerbang §5 menuntutnya;
+  keluar dengan SATU arahan `bash scripts/nota-dalaman-keluar.sh` (salin ke `~/ops/autopilot/projek/sunclaim/nota-repo/`, symlink,
+  `.git/info/exclude`, `git rm --cached`; tiada `--force`; undur `--undur`) — diuji dalam repo sementara (keluar, ulang = tiada apa,
+  undur). JANGAN jalankan sebelum kerja **#8808** (gerbang §5 menerima nota di luar git) SIAP. Gerbang J1e kini lulus (#8802): J1e ✅,
+  J4 ➖, `dek[]` tiada item Sunclaim = betul.
 - J5 ✅ 19 Dis `d31bf18` `9763a49` (kecuali J5d): README «Judging quick start» baris 20 (P7 LULUS), status 16 Dis yang basi
   («hanya Needs information», 1 skop) diganti fakta 2.4.0 (5 tindakan, 3 skop, draf + Copy, halaman admin); dua tangkapan production
   (`docs/images/jira-panel-manufacturer-claim.png` = syot 01, `jira-agent-assigned.png` = syot 10) ganti dua imej 16 Dis (P22);
