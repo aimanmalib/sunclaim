@@ -1,0 +1,19 @@
+# `npx forge logs -e development --since 2d`, run 2026-12-19 03:0x UTC (function lines only, request ids kept)
+
+INFO    2026-12-18T23:27:18.298Z f74e93e8-929f-4852-af29-b84a6bfe5205 getPanel {"issueKey":"MSD-30","decision":"manufacturer_claim"}
+INFO    2026-12-18T23:28:53.585Z fc61636e-d823-449b-86c9-5ae56d9036f5 getPanel {"issueKey":"MSD-31","decision":"installer_workmanship"}
+INFO    2026-12-18T23:29:30.693Z 20707134-6705-4c8c-8e0e-78ae9ce147df getPanel {"issueKey":"MSD-32","decision":"out_of_warranty"}
+INFO    2026-12-18T23:30:06.138Z df179204-8876-4e13-9f91-3e496442c234 getPanel {"issueKey":"MSD-34","decision":"out_of_warranty"}
+INFO    2026-12-18T23:30:46.999Z dcace841-8f00-423b-9529-bc1831ad17ba getPanel {"issueKey":"MSD-33","decision":"needs_information"}
+INFO    2026-12-18T23:32:16.630Z fcab2ef1-72f6-4d42-99b5-d0ff50fd2160 getPanel {"issueKey":"MSD-30","decision":"manufacturer_claim"}
+INFO    2026-12-18T23:32:48.490Z 90e4e109-39ec-4c67-af94-c2ce88da6616 getPanel {"issueKey":"MSD-30","decision":"manufacturer_claim"}
+INFO    2026-12-18T23:33:15.678Z ae1fc46b-9af9-4c0e-b63f-15970c93deca getPanel {"issueKey":"MSD-33","decision":"needs_information"}
+INFO    2026-12-18T23:53:07.762Z a030688e-8da1-41c9-885a-a259964b138c getPanel {"issueKey":"MSD-31","decision":"installer_workmanship"}
+INFO    2026-12-18T23:53:16.356Z 3357c118-0faf-4047-8186-12df9d7ab002 getPanel {"issueKey":"MSD-31","decision":"installer_workmanship"}
+INFO    2026-12-18T23:56:47.514Z 4085c933-0c75-4a2c-8437-54a8e8c8fa6a route-claim {"issueKey":"MSD-30","ok":true,"decision":"manufacturer_claim","error":null}
+INFO    2026-12-18T23:57:57.375Z 35cd7530-a772-44e9-9e0c-cf3f0932ee85 list-missing-evidence {"issueKey":"MSD-33","ok":true,"decision":"needs_information","error":null}
+INFO    2026-12-18T23:58:59.115Z 365b4db8-c102-418f-8768-2573cb99d287 lookup-installation {"issueKey":"MSD-31","found":true}
+INFO    2026-12-18T23:59:53.146Z 70535142-b684-4596-b5c3-16a016b25d49 route-claim {"issueKey":"MSD-31","ok":true,"decision":"installer_workmanship","error":null}
+INFO    2026-12-19T00:00:51.828Z 37bdd26c-e23d-4353-a7f7-f0c9a894965c route-claim {"issueKey":"MSD-32","ok":true,"decision":"out_of_warranty","error":null}
+INFO    2026-12-19T00:01:56.878Z e0b6932f-a1c0-49f1-87be-e59c35192cdb route-claim {"issueKey":"MSD-31","ok":true,"decision":"installer_workmanship","error":null}
+INFO    2026-12-19T00:06:23.386Z 65e30c20-1bc9-4e75-a12f-3e87d2862ea7 getPanel {"issueKey":"MSD-31","decision":"installer_workmanship"}
