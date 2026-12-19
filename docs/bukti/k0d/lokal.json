@@ -1,0 +1,66 @@
+[
+  {
+    "bundle": "before (3d00c2d)",
+    "browser": "chromium",
+    "case": "panel answers at once",
+    "buttonMs": 913,
+    "textMs": 913,
+    "asks": 1
+  },
+  {
+    "bundle": "before (3d00c2d)",
+    "browser": "chromium",
+    "case": "first ask lost (panel listens from 3 s)",
+    "buttonMs": null,
+    "textMs": null,
+    "asks": 1
+  },
+  {
+    "bundle": "after (K0d)",
+    "browser": "chromium",
+    "case": "panel answers at once",
+    "buttonMs": 462,
+    "textMs": 799,
+    "asks": 1
+  },
+  {
+    "bundle": "after (K0d)",
+    "browser": "chromium",
+    "case": "first ask lost (panel listens from 3 s)",
+    "buttonMs": 324,
+    "textMs": 3699,
+    "asks": 7
+  },
+  {
+    "bundle": "before (3d00c2d)",
+    "browser": "webkit",
+    "case": "panel answers at once",
+    "buttonMs": 892,
+    "textMs": 892,
+    "asks": 1
+  },
+  {
+    "bundle": "before (3d00c2d)",
+    "browser": "webkit",
+    "case": "first ask lost (panel listens from 3 s)",
+    "buttonMs": null,
+    "textMs": null,
+    "asks": 1
+  },
+  {
+    "bundle": "after (K0d)",
+    "browser": "webkit",
+    "case": "panel answers at once",
+    "buttonMs": 1705,
+    "textMs": 2090,
+    "asks": 1
+  },
+  {
+    "bundle": "after (K0d)",
+    "browser": "webkit",
+    "case": "first ask lost (panel listens from 3 s)",
+    "buttonMs": 617,
+    "textMs": 3418,
+    "asks": 6
+  }
+]
