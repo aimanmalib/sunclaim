@@ -42,6 +42,37 @@ function section(doc: string, title: string): string | undefined {
   return (end < 0 ? rest : rest.slice(0, end)).join('\n').trim();
 }
 
+const CRITERIA = ['Technological Implementation', 'Design', 'Potential Impact', 'Innovation/Idea', 'Presentation'];
+
+// The form has no field for the bonus write-up, so it closes the About text, followed by one line of evidence per
+// judging criterion. The `## Bonus prize write-up` section stays as the source the form sheet reads.
+function aboutProblems(doc: string): string[] {
+  const problems: string[] = [];
+  const about = section(doc, 'About the project') ?? '';
+  const subs = about.split(/^### /m).slice(1).map((b) => {
+    const [title = '', ...body] = b.split('\n');
+    return { title, body: body.join('\n').trim() };
+  });
+  const last = subs.slice(-2).map((x) => x.title);
+  if (last.join('|') !== 'Best Agents - Rovo/Assignable agents|For judges: criteria and evidence')
+    problems.push(`About: last subsections are ${last.join(', ')}`);
+  const bonus = subs.find((x) => x.title === 'Best Agents - Rovo/Assignable agents')?.body;
+  if (!bonus || bonus !== section(doc, 'Bonus prize write-up')) problems.push('About: bonus write-up differs from its section');
+  const lines = (subs.find((x) => x.title === 'For judges: criteria and evidence')?.body ?? '')
+    .split('\n')
+    .filter((l) => l.startsWith('- '));
+  const named = lines.map((l) => /^- \*\*([^*]+):\*\* \S/.exec(l)?.[1]);
+  if (named.join('|') !== CRITERIA.join('|')) problems.push(`About: criteria lines are ${named.join(', ')}`);
+  const repo = 'https://github.com/aimanmalib/sunclaim/blob/main/';
+  lines.forEach((l) => {
+    for (const m of l.matchAll(/https:\/\/github\.com\/aimanmalib\/sunclaim\/blob\/main\/(\S+)/g)) {
+      const rel = m[1] ?? '';
+      if (!existsSync(new URL(rel, ROOT))) problems.push(`About: ${repo}${rel} missing`);
+    }
+  });
+  return problems;
+}
+
 function formProblems(doc: string): string[] {
   const problems: string[] = [];
   const start = section(doc, 'Start date');
@@ -82,13 +113,14 @@ function formProblems(doc: string): string[] {
 
   if (/filled in on the form from the developer console/.test(doc))
     problems.push('Intro still says the link and gallery are filled in elsewhere');
+  problems.push(...aboutProblems(doc));
   return problems;
 }
 
 describe('docs/SUBMISSION.md form fields', () => {
   const doc = readFileSync(DOC, 'utf8');
 
-  it('has the start date, the production install link, 6–8 gallery images with captions and the eligibility boxes', () => {
+  it('has the start date, the production install link, 6–8 gallery images with captions, the eligibility boxes and the bonus write-up closing About', () => {
     expect(formProblems(doc)).toEqual([]);
   });
 
@@ -114,5 +146,20 @@ describe('docs/SUBMISSION.md form fields', () => {
     );
     expect(broken('- [x] Age', '- [ ] Age')).toContain('Eligibility checkboxes: want four ticked boxes');
     expect(broken('## Start date', '## Started')).toContain('Start date: section missing');
+    expect(broken('### For judges: criteria and evidence', '### Judges')).toContain(
+      'About: last subsections are Best Agents - Rovo/Assignable agents, Judges',
+    );
+    expect(broken('### Limits\n', '### Best Agents - Rovo/Assignable agents\n')).toContain(
+      'About: bonus write-up differs from its section',
+    );
+    expect(broken('nothing changes without a yes', 'nothing changes')).toContain(
+      'About: bonus write-up differs from its section',
+    );
+    expect(broken('- **Design:** ', '- ')).toContain(
+      'About: criteria lines are Technological Implementation, , Potential Impact, Innovation/Idea, Presentation',
+    );
+    expect(broken('main/docs/SOURCES.md', 'main/docs/SOURCE.md')).toContain(
+      'About: https://github.com/aimanmalib/sunclaim/blob/main/docs/SOURCE.md missing',
+    );
   });
 });
