@@ -1,12 +1,21 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J5** (README: AMARAN `P7-juri-2-minit` = seksyen «Judging quick start» dalam 60 baris pertama; `P10` PDF
-  tiada kerana dek dipotong J4 ➖), kemudian J8. ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di
-  sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba
-  (sasaran Ahd 20 Dis 18:00 MYT).
-- ⚠ Gerbang pelari J1e menuntut item `dek[]` Sunclaim dalam `hantar.json`, tetapi J4 (dek) dipotong ➖ (perancang #8657) — percanggahan
-  diserah kepada perancang (`kawalan_bercanggah`, 19 Dis). Jangan cipta item `dek[]` palsu; tunggu gerbang dikemas atau J4 dihidupkan semula.
+- **Langkah seterusnya: J8** (pakej penuh T−24, ≤ Sel 22 Dis 04:00 MYT) — dan **J5d** sebaik perancang menjawab percanggahan
+  gerbang (di bawah). ADR seterusnya = **0027**. Baca wakil `k-be2cf455` (Restore installations di sasateguh-dev) + `k-aae2e3e0`
+  (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
+- ⚠ **Percanggahan gerbang J5d** (`kawalan_bercanggah`, 19 Dis 08:40 UTC): `gilap readme` ⚠ `dalaman` (CLAUDE.md, NEXT.md dijejak)
+  dan `hantar.awam` menolak pintu awam selagi ia dijejak; arahan gilap = pindah ke `~/ops/autopilot/projek/sunclaim/` + symlink +
+  `.git/info/exclude`. Tetapi gerbang pelari §5 (invarian S0) menuntut `CLAUDE.md` + `NEXT.md` dalam HEAD. Jangan buang dari git
+  sebelum gerbang dikemas (Cutoff sudah tidak menjejakinya).
+- J5 ✅ 19 Dis `d31bf18` `9763a49` (kecuali J5d): README «Judging quick start» baris 20 (P7 LULUS), status 16 Dis yang basi
+  («hanya Needs information», 1 skop) diganti fakta 2.4.0 (5 tindakan, 3 skop, draf + Copy, halaman admin); dua tangkapan production
+  (`docs/images/jira-panel-manufacturer-claim.png` = syot 01, `jira-agent-assigned.png` = syot 10) ganti dua imej 16 Dis (P22);
+  README.ms sama. SECURITY · CONTRIBUTING · CODE_OF_CONDUCT · CHANGELOG 1.0.0 · templat isu/PR. Gaya + `legasi semak --kandidat`
+  LULUS 6 fail. `gilap meta --tulis`: deskripsi + Website; topik dibaiki tangan (buang what/missing/routes/evidence; += atlassian-forge,
+  rovo-agent, codegeist, solar-energy). `gilap readme` rc 0 ⚠1 (`dalaman` sahaja). RT-P13 `grep -c` = 0. Klon `git archive`:
+  tsc 0, vitest 219/219 (25 fail), i18n 263 kunci, manifest sah, `forge lint` No issues → tag **`v1.0.0`** (anotasi, `9763a49`) di
+  origin. P10 (PDF) kekal AMARAN: dek J4 ➖.
 - L1 ✅ 19 Dis 07:45 UTC (langkau dengan bukti): `legasi kelas status` → `hk-2026-codegeist-2026-sunclaim: dilepaskan (direkod
   2026-12-14T01:02:24Z)`; entri `masuk`; `python3 -m hantar.awam --cuba 2026-codegeist-2026` rc 0, satu baris «tiada isyarat repo awam»,
   tiada `legasi_alat` bagi `~/sunclaim`.
