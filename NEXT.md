@@ -1,9 +1,20 @@
 # NEXT — Sunclaim
 
 ## MULA DI SINI
-- **Langkah seterusnya: J8** (pakej penuh T−24, ≤ Sel 22 Dis 04:00 MYT). ADR seterusnya = **0028**. Baca wakil `k-be2cf455`
-  (Restore installations di sasateguh-dev) + `k-aae2e3e0` (masa butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the
-  dialog opens») bila tiba (sasaran Ahd 20 Dis 18:00 MYT).
+- **Langkah seterusnya: J5d** — HANYA selepas kerja **#8808** (gerbang §5) SIAP (19 Dis 08:50 UTC: `barisan senarai` = BARIS, ⏳ brek
+  kuota DITAHAN pemilik). Sementara itu: baca wakil `k-be2cf455` (Restore installations, sasateguh-dev) + `k-aae2e3e0` (saat
+  dialog → butang Copy; > 3 s ⇒ ayat JUDGES «Copy appears a moment after the dialog opens»; tutup `docs/bukti/k0d/deploy.md` baris
+  19 «Not yet measured» = AMARAN P19 terakhir) bila tiba (sasaran Ahd 20 Dis 18:00 MYT). ADR seterusnya = **0028**.
+- **J8 ✅ 19 Dis** `1aabbd0` + tag **`v1.0.1`** (anotasi, di origin): `semak_hantar 2026-codegeist-2026 --repo ~/sunclaim` rc 0
+  **GAGAL 0 · AMARAN 8 · LANGKAU 4 · LULUS 199** (sebelum: AMARAN 9 / 198). Dibaiki: P17 (HEAD 1 komit kod di depan v1.0.0 →
+  CHANGELOG 1.0.1 + tag), P19 tiga daripada empat (`docs/bukti/{e5,k0,k0c}/deploy.md` kini memetik ukuran kemudian: ejen 4/4
+  `k-3779ff24`; Copy + tarikh zon `k-69c05423`; juri 5 min 55 s + ADR 0026). AMARAN kekal + sebab: `youtube:saluran` (saluran
+  sandaran, akaun Sasa Teguh terkunci — pemilik), P10 PDF (J4 dek ➖), P15 anggaran juri (alat rumah, bukan pembina), P40 pesaing
+  sampel (DATA rumah), P22 `logo.svg` (tanda tidak berubah sejak dibuat; proksi tarikh), P29 (ADR 0022: tulisan ejen perlu langkah
+  orang = reka bentuk, «a person sends»), `syarat:dedah_ai` (lorong Submit). Tiada GAGAL item repo lain. Butir wakil Public video
+  = **`k-42fa9b5e`** (sedia ada, Sel 22 Dis 04:00 MYT, bukti `"isUnlisted":false`) — tiada butir baharu. W1h semakan-selepas-suis
+  belum berjalan (suis `site.publicAt` Sel 22 Dis 04:00 MYT). §6B: `pautan-pasang.txt` ada baris sunclaim (grep 1) ⇒ K2 tidak perlu.
+  Gaya + `legasi semak --kandidat` LULUS 4 fail; pagar LULUS. Selepas J8: tiada ciri; hanya teks, pakej juri, pepijat.
 - **J5d diputuskan 19 Dis** (Jawapan MESIN 08:16 UTC, ADR 0027): `CLAUDE.md` + `NEXT.md` KEKAL dijejak selama gerbang §5 menuntutnya;
   keluar dengan SATU arahan `bash scripts/nota-dalaman-keluar.sh` (salin ke `~/ops/autopilot/projek/sunclaim/nota-repo/`, symlink,
   `.git/info/exclude`, `git rm --cached`; tiada `--force`; undur `--undur`) — diuji dalam repo sementara (keluar, ulang = tiada apa,
