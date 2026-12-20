@@ -51,6 +51,8 @@
       .pelayar .bar { height: 52px; border-bottom: 3px solid var(--dakwat); display: flex; align-items: center; padding: 0 20px; font: 600 28px/1 var(--fon-teks); color: var(--lembut); }
       .pelayar .skrin { position: relative; width: 1354px; height: 762px; overflow: hidden; }
       .pelayar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+      /* A live clip sits exactly on .pelayar .skrin: left 480 + 3 border, top 70 + 3 border + 52 bar; inner corner radius 18 - 3. */
+      .langsung { position: absolute; left: 483px; top: 125px; width: 1354px; height: 762px; object-fit: cover; object-position: top left; border-radius: 0 0 15px 15px; z-index: 5; }
 
       /* Close. */
       .tanda { width: 132px; height: 132px; }
@@ -129,16 +131,18 @@
       </div>
       <div id="s-rovo" class="clip scene" data-start="67.5" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
         <div class="label">{{t_rovo}}</div>
-        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
-          <img id="rovo-1" src="assets/shots/08-rovo-r1.png" alt="" /><img id="rovo-2" src="assets/shots/09-rovo-r4.png" alt="" style="opacity: 0" />
-        </div></div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin"></div></div>
       </div>
       <div id="s-rekod" class="clip scene" data-start="77.5" data-duration="8.9" data-track-index="1" data-track-kind="graphics">
         <div class="label">{{t_rekod}}</div>
-        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin">
-          <img id="rekod-1" src="assets/shots/10-assigned.png" alt="" /><img id="rekod-2" src="assets/shots/11-comment.png" alt="" style="opacity: 0" />
-        </div></div>
+        <div class="pelayar"><div class="bar">{{tapak}}</div><div class="skrin"></div></div>
       </div>
+
+      <!-- Live recordings of the production agent (video/clips.json, cut to these slots by scripts/semak-rakaman.mjs --potong).
+           Top-level so their timing is their own; placed over the browser frame's screen of s-rovo / s-rekod (ADR 0030). -->
+      <video id="rovo-1" class="langsung" src="assets/clips/r1.mp4" data-start="67.5" data-duration="5.1" data-track-index="2" muted playsinline></video>
+      <video id="rovo-2" class="langsung" src="assets/clips/r2.mp4" data-start="72.6" data-duration="4.9" data-track-index="2" muted playsinline></video>
+      <video id="rekod-1" class="langsung" src="assets/clips/r3.mp4" data-start="77.5" data-duration="8.9" data-track-index="2" muted playsinline></video>
 
       <!-- forge: the modules in manifest.yml. -->
       <div id="s-forge" class="clip scene" data-start="86.4" data-duration="9.8" data-track-index="1" data-track-kind="graphics">
@@ -194,7 +198,7 @@
       [["#panel-1", 15.2, 13.8], ["#tamat-1", 39.3, 8.9], ["#admin-1", 56.7, 10.8]].forEach(([id, t, d]) => {
         tl.fromTo(id, { scale: 1 }, { scale: 1.03, duration: d, ease: "none", transformOrigin: "0 0" }, t);
       });
-      [["#sebab-2", 35.0], ["#draf-2", 52.4], ["#rovo-2", 72.6], ["#rekod-2", 82.4]].forEach(([id, t]) => {
+      [["#sebab-2", 35.0], ["#draf-2", 52.4]].forEach(([id, t]) => {
         tl.to(id, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, t);
       });
 

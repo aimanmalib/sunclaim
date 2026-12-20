@@ -5,7 +5,7 @@ voice lines). Every product picture is a real capture inside Jira on the build s
 `one-atlas-asus.atlassian.net`, taken from the **production** install of Sunclaim with the one-click sample loaded. Scenes
 without a product picture are type only: no drawn diagrams of the product, no third-party logos, no real manufacturer names.
 
-Live screen recordings of the Rovo agent that may replace shots 08–11: `video/CLIPS.md` (generated from `video/clips.json`; ADR 0029).
+Shots 08–11 are replaced in the film by live screen recordings of the production agent (`video/assets/clips/r1|r2|r3.mp4`, cut by `node scripts/semak-rakaman.mjs <folder> --potong` from the delegate's recordings; `video/CLIPS.md`, ADR 0029, ADR 0030). The open agent picker in r3 is cut out: it names other apps. The stills stay for the gallery and the rollback.
 
 ## Running order
 
@@ -18,8 +18,8 @@ Live screen recordings of the Rovo agent that may replace shots 08–11: `video/
 | tamat | 39.3 | R5 panel: **Out of warranty**, reasons with the end dates | `04-r5.png` | production capture |
 | draf | 48.2 | R1 with one evidence item ticked, then the **Draft claim pack** dialog | `05-r1-evidence.png` → `06-draft.png` | production capture |
 | admin | 56.7 | Settings → Apps → Sunclaim, **Warranty terms** tab with the "sample terms" notice | `07-admin-terms.png` | production capture |
-| rovo | 67.5 | Rovo chat with the Sunclaim agent answering "Whose warranty covers R1?" and the R4 evidence question | `08-rovo-r1.png`, `09-rovo-r4.png` | production capture |
-| rekod | 77.5 | R2 assigned to Sunclaim (session «Only visible to you»); after "yes", the Rovo «Please review» card for the write | `10-assigned.png` → `11-comment.png` | production capture |
+| rovo | 67.5 | Rovo chat with the Sunclaim agent answering "Whose warranty covers R1?" and the R4 evidence question | `08-rovo-r1.png`, `09-rovo-r4.png` → live clips r1, r2 | production recording |
+| rekod | 77.5 | R2 assigned to Sunclaim (session «Only visible to you»); after "yes", the Rovo «Please review» card for the write | `10-assigned.png` → `11-comment.png` → live clip r3 | production recording |
 | forge | 86.4 | Forge modules: panel, admin page, Rovo agent with five actions, Forge storage, no outbound calls | type | `manifest.yml` |
 | tutup | 96.2 | Name, line, address | type | — |
 

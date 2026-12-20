@@ -112,7 +112,7 @@ node scripts/semak-manifest.mjs  # manifest checks that run without Forge creden
 node scripts/semak-kiraan.mjs    # test counts quoted in README and docs/SUBMISSION.md match the suite
 ```
 
-The root suite has 239 tests in 30 files (engine, panel, admin page, agent actions, storage, translations, manifest, public repository text), all
+The root suite has 240 tests in 30 files (engine, panel, admin page, agent actions, storage, translations, manifest, public repository text), all
 passing, with no skipped or focused tests. `node scripts/semak-kiraan.mjs` fails when this sentence or the count in
 `docs/SUBMISSION.md` falls behind the suite. Every routing rule has its own unit test.
 
