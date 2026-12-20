@@ -10,7 +10,7 @@ demo film. Each clip is cut to its slot; a longer recording is sped up to at mos
 |---|---|---|---|
 | `r1-rovo-route.mp4` | Rovo chat: whose warranty covers R1 | 67.5–72.6 s (5.1 s) | `08-rovo-r1.png` |
 | `r2-rovo-evidence.mp4` | Rovo chat: missing evidence for R4 | 72.6–77.5 s (4.9 s) | `09-rovo-r4.png` |
-| `r3-assign-confirm.mp4` | Work item assigned to Sunclaim, a person confirms, the comment is written | 77.5–86.4 s (8.9 s) | `10-assigned.png`, `11-comment.png` |
+| `r3-assign-confirm.mp4` | Work item assigned to Sunclaim: the agent decides, a person is asked to confirm | 77.5–86.4 s (8.9 s) | `10-assigned.png`, `11-comment.png` |
 
 ## Rules for every clip
 
@@ -49,7 +49,9 @@ Must be readable: «the R4 key» · «the list of what is missing»
 4. Press «Confirm selected» (the person's step), go back to R2 and scroll to the new comment.
 5. Stop recording 2 seconds after the comment is in view. Waiting time is cut later with «bahagian=».
 
-Must be readable: «Please review» · «Confirm selected» · «the comment on R2»
+Must be readable: «Please review» · «Confirm selected»
+
+Cut from the film: 3.8–10 s of the recording (Jira's agent picker is open and lists other apps and a third-party trademark; the film keeps the agent's reply, not the picker).
 
 ## Notes file
 

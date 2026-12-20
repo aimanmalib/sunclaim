@@ -63,20 +63,35 @@ export function checkClip(spec, clip, probe, note) {
     return p;
   }
   if (note.error) return [...p, `${clip.fail}: ${note.error}`];
-  const parts = note.parts ?? [[0, length]];
+  const marked = note.parts ?? [[0, length]];
   let last = 0;
-  for (const [from, to] of parts) {
+  for (const [from, to] of marked) {
     if (!(from >= last && to > from && to <= length + 0.05)) {
       p.push(`${clip.fail}: bahagian ${from}-${to} is out of order or outside the ${round(length)} s recording`);
       break;
     }
     last = to;
   }
+  const parts = withoutCuts(marked, clip.buang);
+  if (!parts.length) return [...p, `${clip.fail}: nothing left once the buang windows are cut`];
   const kept = keptSeconds(parts);
   const slot = slotSeconds(clip);
   if (kept > slot * spec.laju_maks) p.push(`${clip.fail}: keeps ${round(kept)} s for a ${slot} s slot (more than ${spec.laju_maks}× speed); mark shorter bahagian=`);
   if (kept < slot * spec.pendek_min) p.push(`${clip.fail}: keeps ${round(kept)} s for a ${slot} s slot; record longer`);
   return p;
+}
+
+/** The kept parts minus the clip's `buang` windows (parts of a recording the film must not show, e.g. a menu that
+ * names other apps). Each window is removed from every part it overlaps; pieces shorter than 0.05 s are dropped. */
+export function withoutCuts(parts, buang = []) {
+  let out = parts.map(([a, b]) => [a, b]);
+  for (const { dari, hingga } of buang) {
+    out = out.flatMap(([a, b]) => {
+      if (hingga <= a || dari >= b) return [[a, b]];
+      return [[a, Math.min(b, dari)], [Math.max(a, hingga), b]].filter(([x, y]) => y - x >= 0.05);
+    });
+  }
+  return out;
 }
 
 export function keptSeconds(parts) {
@@ -92,7 +107,7 @@ export function checkFolder(spec, probes, notesText) {
   for (const clip of spec.klip) {
     const probe = probes[clip.fail] ?? null;
     problems.push(...checkClip(spec, clip, probe, notes[clip.fail]));
-    if (probe) total += keptSeconds(notes[clip.fail]?.parts ?? [[0, Number(probe.format?.duration ?? 0)]]);
+    if (probe) total += keptSeconds(withoutCuts(notes[clip.fail]?.parts ?? [[0, Number(probe.format?.duration ?? 0)]], clip.buang));
   }
   const { min, maks } = spec.simpan_saat;
   if (problems.length === 0 && (total < min || total > maks)) problems.push(`kept ${round(total)} s in all, want ${min} to ${maks}`);
@@ -127,6 +142,7 @@ export function clipsDoc(spec) {
     ...c.langkah.map((s, i) => `${i + 1}. ${s}`),
     '',
     `Must be readable: ${c.mesti_kelihatan.map((w) => `«${w}»`).join(' · ')}`,
+    ...(c.buang ?? []).map((b) => `\nCut from the film: ${b.dari}–${b.hingga} s of the recording (${b.sebab}).`),
   ].join('\n'));
   return [
     '# Live Rovo recordings (JG10)',
@@ -192,7 +208,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       mkdirSync(outDir, { recursive: true });
       const notes = parseNotes(notesText, spec.klip.map((c) => c.fail));
       for (const clip of spec.klip) {
-        const parts = notes[clip.fail]?.parts ?? [[0, Number(probes[clip.fail].format.duration)]];
+        const parts = withoutCuts(notes[clip.fail]?.parts ?? [[0, Number(probes[clip.fail].format.duration)]], clip.buang);
         const output = join(outDir, `${clip.id}.mp4`);
         execFileSync('ffmpeg', cutArgs(spec, clip, parts, join(folder, clip.fail), output), { stdio: 'inherit' });
         console.log(`${output}: ${slotSeconds(clip)} s`);

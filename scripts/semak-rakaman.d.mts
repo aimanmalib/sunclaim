@@ -7,6 +7,7 @@ export interface Clip {
   slot: { mula: number; tamat: number };
   langkah: string[];
   mesti_kelihatan: string[];
+  buang?: { dari: number; hingga: number; sebab: string }[];
 }
 export interface Spec {
   tapak: string;
@@ -29,6 +30,7 @@ export function slotSeconds(clip: Clip): number;
 export function rate(text: string | undefined): number;
 export function parseNotes(text: string | null, files: string[]): Record<string, Note>;
 export function checkClip(spec: Spec, clip: Clip, probe: Probe | null, note: Note | undefined): string[];
+export function withoutCuts(parts: Part[], buang?: Clip['buang']): Part[];
 export function keptSeconds(parts: Part[]): number;
 export function checkFolder(spec: Spec, probes: Record<string, Probe | null>, notesText: string | null): string[];
 export function cutArgs(spec: Spec, clip: Clip, parts: Part[], input: string, output: string): string[];

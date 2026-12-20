@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  checkFolder, clipsDoc, cutArgs, parseNotes, rate, slotSeconds, type Probe, type Spec,
+  checkFolder, clipsDoc, cutArgs, parseNotes, rate, slotSeconds, withoutCuts, type Probe, type Spec,
 } from '../scripts/semak-rakaman.mjs';
 
 const spec: Spec = JSON.parse(readFileSync('video/clips.json', 'utf8'));
@@ -20,7 +20,7 @@ const goodProbes = () => ({ 'r1-rovo-route.mp4': probe(), 'r2-rovo-evidence.mp4'
 const goodNotes = [
   'r1-rovo-route.mp4 · 12:01 · bahagian=1-9 · answer «MSD-35 … Manufacturer claim»',
   'r2-rovo-evidence.mp4 · 12:03 · bahagian=0.5-8 · list of missing evidence for MSD-38',
-  'r3-assign-confirm.mp4 · 12:06 · bahagian=0-6,30-38.5 · Please review, Confirm selected, comment on MSD-36',
+  'r3-assign-confirm.mp4 · 12:06 · bahagian=10-14,30-35.5 · reply in Agent sessions, Please review, Confirm selected',
 ].join('\n');
 
 /** Scene start + length, and the cross-over times, as index.tmpl writes them. */
@@ -29,22 +29,39 @@ function scene(id: string) {
   if (!m) throw new Error(`scene ${id} not in index.tmpl`);
   return { start: Number(m[1]), end: Math.round((Number(m[1]) + Number(m[2])) * 100) / 100 };
 }
-function crossover(id: string) {
-  const m = tmpl.match(new RegExp(`\\["#${id}", ([\\d.]+)\\]`));
-  if (!m) throw new Error(`cross-over ${id} not in index.tmpl`);
-  return Number(m[1]);
+/** The film element that plays a cut clip: its start and end in film seconds. */
+function videoOf(id: string) {
+  const m = tmpl.match(new RegExp(`<video [^>]*src="assets/clips/${id}\\.mp4" data-start="([\\d.]+)" data-duration="([\\d.]+)"[^>]*muted`));
+  if (!m) throw new Error(`video ${id} not in index.tmpl`);
+  return { mula: Number(m[1]), tamat: Math.round((Number(m[1]) + Number(m[2])) * 100) / 100 };
 }
 
 describe('live Rovo recordings', () => {
-  it('slots are the film times of the pictures they replace', () => {
+  it('slots are the film times of the clips that replace the pictures', () => {
     const rovo = scene('rovo');
     const rekod = scene('rekod');
     const byId = Object.fromEntries(spec.klip.map((c) => [c.id, c]));
-    expect(byId.r1?.slot).toEqual({ mula: rovo.start, tamat: crossover('rovo-2') });
-    expect(byId.r2?.slot).toEqual({ mula: crossover('rovo-2'), tamat: rovo.end });
+    for (const c of spec.klip) expect(videoOf(c.id), c.id).toEqual(c.slot);
+    expect(byId.r1?.slot.mula).toBe(rovo.start);
+    expect(byId.r2?.slot).toEqual({ mula: byId.r1?.slot.tamat, tamat: rovo.end });
     expect(byId.r3?.slot).toEqual({ mula: rekod.start, tamat: rekod.end });
-    for (const c of spec.klip) for (const g of c.ganti) expect(tmpl, g).toContain(`assets/shots/${g}`);
+    for (const c of spec.klip) for (const g of c.ganti) expect(tmpl, g).not.toContain(`assets/shots/${g}`);
     expect(spec.klip.reduce((s, c) => s + slotSeconds(c), 0)).toBeLessThanOrEqual(spec.simpan_saat.min);
+  });
+
+  it('cuts the windows the film must not show out of the kept parts', () => {
+    expect(withoutCuts([[3.8, 10], [19.8, 22.5]], [{ dari: 3.8, hingga: 10, sebab: 'x' }])).toEqual([[19.8, 22.5]]);
+    expect(withoutCuts([[0, 10]], [{ dari: 4, hingga: 6, sebab: 'x' }])).toEqual([[0, 4], [6, 10]]);
+    expect(withoutCuts([[0, 10]], [{ dari: 9.98, hingga: 12, sebab: 'x' }])).toEqual([[0, 9.98]]);
+    expect(withoutCuts([[0, 10]])).toEqual([[0, 10]]);
+    // The delegate's r3 marks open the agent picker (other apps, a third-party name) from 3.8 to 10.0 s: never in the film.
+    const r3 = spec.klip.find((c) => c.id === 'r3')!;
+    const marked: [number, number][] = [[3.8, 10], [19.8, 22.5], [26.8, 28.5], [39.8, 44.5]];
+    const kept = withoutCuts(marked, r3.buang);
+    expect(kept.some(([a, b]) => a < 10 && b > 3.8)).toBe(false);
+    const p = { ...goodProbes(), 'r3-assign-confirm.mp4': probe({ s: 53 }) };
+    const notes = goodNotes.replace('bahagian=10-14,30-35.5', 'bahagian=3.8-10.0');
+    expect(checkFolder(spec, p, notes).join('\n')).toMatch(/r3-assign-confirm.mp4: nothing left once the buang windows are cut/);
   });
 
   it('records the production app on the build site, 1920 × 1080, silent', () => {
@@ -63,7 +80,7 @@ describe('live Rovo recordings', () => {
     expect(rate('30000/1001')).toBeCloseTo(29.97, 2);
     expect(rate('0/0')).toBe(0);
     const notes = parseNotes(goodNotes, spec.klip.map((c) => c.fail));
-    expect(notes['r3-assign-confirm.mp4']?.parts).toEqual([[0, 6], [30, 38.5]]);
+    expect(notes['r3-assign-confirm.mp4']?.parts).toEqual([[10, 14], [30, 35.5]]);
     expect(parseNotes('r1-rovo-route.mp4 · 12:01 · answer', ['r1-rovo-route.mp4'])['r1-rovo-route.mp4']?.parts).toBeNull();
     expect(parseNotes('r1-rovo-route.mp4 · bahagian=3- · x', ['r1-rovo-route.mp4'])['r1-rovo-route.mp4']?.error).toMatch(/not read/);
   });
@@ -86,10 +103,10 @@ describe('live Rovo recordings', () => {
     expect(bad(() => {}, null)).toMatch(/catatan.txt: missing/);
     expect(bad(() => {}, goodNotes.replace(/^r2.*$/m, ''))).toMatch(/r2-rovo-evidence.mp4: no line in catatan/);
     expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-30'))).toMatch(/outside the 12 s recording/);
-    expect(bad(() => {}, goodNotes.replace('bahagian=0-6,30-38.5', 'bahagian=30-38,0-6'))).toMatch(/out of order/);
-    expect(bad((p) => { p['r3-assign-confirm.mp4'] = probe({ s: 60 }); }, goodNotes.replace('bahagian=0-6,30-38.5', 'bahagian=0-40'))).toMatch(/more than 3× speed/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=10-14,30-35.5', 'bahagian=30-35,10-14'))).toMatch(/out of order/);
+    expect(bad((p) => { p['r3-assign-confirm.mp4'] = probe({ s: 60 }); }, goodNotes.replace('bahagian=10-14,30-35.5', 'bahagian=10-40'))).toMatch(/more than 3× speed/);
     expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-2'))).toMatch(/record longer/);
-    expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-4').replace('bahagian=0.5-8', 'bahagian=0.5-3').replace('30-38.5', '30-37'))).toMatch(/kept 18\.5 s in all/);
+    expect(bad(() => {}, goodNotes.replace('bahagian=1-9', 'bahagian=1-4').replace('bahagian=0.5-8', 'bahagian=0.5-3').replace('30-35.5', '30-33'))).toMatch(/kept 12\.5 s in all/);
   });
 
   it('cuts to the slot length, speeds up long clips only, keeps no sound', () => {

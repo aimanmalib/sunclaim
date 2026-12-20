@@ -54,7 +54,7 @@
     {
       "id": "r3",
       "fail": "r3-assign-confirm.mp4",
-      "tajuk": "Work item assigned to Sunclaim, a person confirms, the comment is written",
+      "tajuk": "Work item assigned to Sunclaim: the agent decides, a person is asked to confirm",
       "ganti": ["10-assigned.png", "11-comment.png"],
       "slot": { "mula": 77.5, "tamat": 86.4 },
       "langkah": [
@@ -64,7 +64,10 @@
         "Press «Confirm selected» (the person's step), go back to R2 and scroll to the new comment.",
         "Stop recording 2 seconds after the comment is in view. Waiting time is cut later with «bahagian=»."
       ],
-      "mesti_kelihatan": ["Please review", "Confirm selected", "the comment on R2"]
+      "mesti_kelihatan": ["Please review", "Confirm selected"],
+      "buang": [
+        { "dari": 3.8, "hingga": 10.0, "sebab": "Jira's agent picker is open and lists other apps and a third-party trademark; the film keeps the agent's reply, not the picker" }
+      ]
     }
   ],
   "catatan": "catatan.txt beside the clips: one line per clip, «<file> · <UTC time> · bahagian=<from>-<to>[,<from>-<to>…] · <what the screen showed>». «bahagian=» (seconds in the recording) marks the parts the film keeps, in order; without it the whole clip is kept."
