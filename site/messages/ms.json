@@ -60,8 +60,8 @@
   },
   "guide": {
     "metaTitle": "{name} | Panduan juri",
-    "metaDescription": "Uji {name} di tapak Jira anda sendiri dalam kira-kira {minutes} minit: pasang, muatkan sampel dan bandingkan lima keputusannya dengan halaman ini.",
-    "title": "Uji {name} dalam kira-kira {minutes} minit.",
+    "metaDescription": "Uji {name} di tapak Jira anda sendiri dalam sekitar {minutes} minit: pasang, muatkan sampel dan bandingkan lima keputusannya dengan halaman ini.",
+    "title": "Uji {name} dalam sekitar {minutes} minit.",
     "lead": "Pasang di tapak Jira anda sendiri, muatkan sampel, dan bandingkan keputusan panel dengan halaman ini.",
     "language": "Langkah di bawah ditulis dalam bahasa Inggeris, sama seperti label dalam Jira berbahasa Inggeris.",
     "contents": "Dalam panduan ini",

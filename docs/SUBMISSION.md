@@ -107,7 +107,7 @@ https://youtu.be/RM-FRywo0pQ (1 min 43 s, English captions)
 ## Try it out
 
 - Site: https://sunclaim.sasateguh.com
-- Judge guide: the Testing instructions below (the same steps as `docs/JUDGES.md`).
+- Judge guide: https://sunclaim.sasateguh.com/judges
 
 ## Submitter
 
