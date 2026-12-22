@@ -4,3 +4,4 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 SUNCLAIM_WRITE_JUDGES=1 npx vitest run tests/judges.test.ts --reporter=dot
+node scripts/jana-panduan.mjs   # the site copy of the same guide

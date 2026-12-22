@@ -1,8 +1,8 @@
 # Sunclaim site
 
 Public site of Sunclaim, a Jira app for solar installer service teams that decides whose warranty applies to a fault.
-One page in English and Malay: the question the app answers, the four answers it gives, how a report becomes a draft claim,
-steps for judges to try their own installation, and a link to the demo video.
+The home page, in English and Malay: the question the app answers, the four answers it gives, how a report becomes a draft claim,
+steps for judges to try their own installation, and a link to the demo video. `/judges` is the full judge guide.
 Built from the house entry kit; the kit's sample product has been removed.
 
 Node 22 or newer. `npm run dev` for development.
@@ -15,6 +15,7 @@ Node 22 or newer. `npm run dev` for development.
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
 | When the site opens to everyone and to search engines (`publicAt`), and the zone its date is shown in (`launchZone`) | `kit.config.json` |
 | The answers shown (`outcomes`), the cracked panel (`faultyPanel`), the example values in the judges' steps (`judgeTry`) | `data/site.json` |
+| The judge guide at `/judges` | `docs/JUDGES.md` in the repository, then `node scripts/jana-panduan.mjs` from its root |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
 
 The design rules are in [DESIGN.md](DESIGN.md).

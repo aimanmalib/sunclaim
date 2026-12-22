@@ -7,6 +7,7 @@ export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
 export const site = read("data/site.json");
+export const guide = read("data/judge-guide.json");
 
 // The two servers of playwright.config.ts: before publicAt (holding page, preview by token) and after it (public).
 const PORT = Number(process.env.E2E_PORT ?? 4317);

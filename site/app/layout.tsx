@@ -5,6 +5,7 @@ import { config, siteUrl } from "@/lib/config";
 import { launchWords } from "@/lib/launch";
 import { getMode } from "@/lib/launch-server";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/page-meta";
 import { Providers } from "@/components/kit/providers";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -17,21 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const indexable = mode === "public";
   return {
     metadataBase: new URL(siteUrl),
-    title,
-    description,
+    ...pageMeta({ title, description, path: "/", imageAlt: t("hero.title") }),
     applicationName: config.name,
-    alternates: { canonical: "/" },
     // noindex until the public switch: the page is shareable (previews work) but stays out of search results.
     robots: { index: indexable, follow: indexable },
-    openGraph: {
-      type: "website",
-      siteName: config.name,
-      title,
-      description,
-      url: "/",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: t("hero.title") }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
 }
 

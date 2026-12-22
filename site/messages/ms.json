@@ -10,7 +10,9 @@
   "nav": {
     "skip": "Langkau ke kandungan",
     "home": "Laman utama {name}",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "pages": "Halaman",
+    "judges": "Panduan juri"
   },
   "notice": {
     "text": "{name} sudah berjalan dalam Jira. Jenama dan terma waranti dalam contohnya ialah rekaan.",
@@ -53,7 +55,18 @@
     "register": "Di Settings, Apps, {name}, buka tab Installations. Daftarkan satu inverter, jenama {brand}, nombor siri {serial}, dipasang dua tahun lalu.",
     "report": "Cipta work item yang huraiannya menyebut “Serial number: {serial}” dan “Suspected cause: product defect”. Panel memberi Manufacturer claim.",
     "edit": "Tukar tarikh pasang kepada {years} tahun lalu dan muat semula work item: Out of warranty.",
-    "clean": "Padam work item dan buang pemasangan itu. Sampel tidak disentuh."
+    "clean": "Padam work item dan buang pemasangan itu. Sampel tidak disentuh.",
+    "guide": "Buka panduan juri penuh"
+  },
+  "guide": {
+    "metaTitle": "{name} | Panduan juri",
+    "metaDescription": "Uji {name} di tapak Jira anda sendiri dalam kira-kira {minutes} minit: pasang, muatkan sampel dan bandingkan lima keputusannya dengan halaman ini.",
+    "title": "Uji {name} dalam kira-kira {minutes} minit.",
+    "lead": "Pasang di tapak Jira anda sendiri, muatkan sampel, dan bandingkan keputusan panel dengan halaman ini.",
+    "language": "Langkah di bawah ditulis dalam bahasa Inggeris, sama seperti label dalam Jira berbahasa Inggeris.",
+    "contents": "Dalam panduan ini",
+    "capture": "Panel dalam Jira bagi laporan contoh R4, selepas Product fault dipilih.",
+    "captureAlt": "Panel {name}: Manufacturer claim, tuntut daripada Arunel di bawah waranti produk. Ia menyenaraikan nombor siri, tarikh pasang dan tarikh laporan, serta dua tarikh tamat waranti, 2035-04-11 bagi produk dan 2028-04-11 bagi mutu kerja."
   },
   "scene": {
     "label": "Panel solar di atas bumbung di bawah matahari. Satu panel retak."
@@ -71,7 +84,7 @@
   },
   "notFound": {
     "title": "Halaman ini tidak wujud.",
-    "lead": "{name} hanya ada satu halaman buat masa ini.",
+    "lead": "Alamat ini mungkin tersalah taip. Laman utama dan panduan juri ada di sini.",
     "home": "Ke laman utama"
   }
 }

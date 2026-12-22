@@ -6,7 +6,9 @@ import site from '../site/data/site.json';
 import kit from '../site/kit.config.json';
 import en from '../site/messages/en.json';
 import ms from '../site/messages/ms.json';
-import { judgeSection } from './helpers/judges-doc';
+import guide from '../site/data/judge-guide.json';
+import { convert, render, runs } from '../scripts/jana-panduan.mjs';
+import { judgeSection, readDoc } from './helpers/judges-doc';
 
 const judge = site.judgeTry;
 
@@ -40,6 +42,19 @@ describe('site judge section', () => {
     expect(section).toContain(`serial number **${judge.serial}**`);
     expect(section).toContain(`brand **${judge.brand}**`);
     expect(section).toContain(`install date to ${judge.oldYears} years ago`);
+    // The /judges page is the same guide: converting it again gives the committed file (stale: node scripts/jana-panduan.mjs).
+    const doc = readDoc('docs/JUDGES.md');
+    expect(render(doc)).toBe(readDoc('site/data/judge-guide.json'));
+    expect(render(doc.replace('5 fault reports', '6 fault reports'))).not.toBe(readDoc('site/data/judge-guide.json'));
+    expect(guide.sections.map((s) => s.title)).toEqual([...doc.matchAll(/^## (.+)$/gm)].map((m) => m[1]));
+    // Links to files beside the guide point into the repository; Markdown it cannot show stops the script.
+    expect(runs('see [a](bukti/x.md)')).toEqual([
+      'see ',
+      { type: 'link', href: 'https://github.com/aimanmalib/sunclaim/blob/main/docs/bukti/x.md', content: ['a'] },
+    ]);
+    expect(() => runs('[a](../secret.md)')).toThrow(/unsupported link/);
+    expect(() => convert('# T (about 1 minutes)\n\n### deeper\n')).toThrow(/unsupported Markdown/);
+    expect(() => convert('# no length\n')).toThrow(/about N minutes/);
   });
 
   it('has the same steps in English and Malay, each value used', () => {

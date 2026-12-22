@@ -10,7 +10,9 @@
   "nav": {
     "skip": "Skip to content",
     "home": "{name} home",
-    "language": "Language"
+    "language": "Language",
+    "pages": "Pages",
+    "judges": "Judge guide"
   },
   "notice": {
     "text": "{name} runs in Jira today. The brands and warranty terms in its sample are fictional.",
@@ -53,7 +55,18 @@
     "register": "In Settings, Apps, {name}, open the Installations tab. Register one inverter, brand {brand}, serial {serial}, installed two years ago.",
     "report": "Create a work item whose description says “Serial number: {serial}” and “Suspected cause: product defect”. The panel gives Manufacturer claim.",
     "edit": "Edit the install date to {years} years ago and reload the work item: Out of warranty.",
-    "clean": "Delete the work item and remove the installation. The sample is not touched."
+    "clean": "Delete the work item and remove the installation. The sample is not touched.",
+    "guide": "Open the full judge guide"
+  },
+  "guide": {
+    "metaTitle": "{name} | Judge guide",
+    "metaDescription": "Test {name} on your own Jira site in about {minutes} minutes: install it, load the sample and compare its five decisions with this page.",
+    "title": "Test {name} in about {minutes} minutes.",
+    "lead": "Install it on your own Jira site, load the sample, and compare what the panel says with this page.",
+    "language": "The steps below are in English.",
+    "contents": "In this guide",
+    "capture": "The panel in Jira on sample report R4, after Product fault is chosen.",
+    "captureAlt": "The {name} panel: Manufacturer claim, claim it from Arunel under the product warranty. It lists the serial number, the install and report dates, and both warranty end dates, 2035-04-11 for the product and 2028-04-11 for workmanship."
   },
   "scene": {
     "label": "Rooftop solar panels under the sun. One panel is cracked."
@@ -71,7 +84,7 @@
   },
   "notFound": {
     "title": "This page does not exist.",
-    "lead": "{name} has one page for now.",
+    "lead": "The address may be mistyped. The home page and the judge guide are both here.",
     "home": "Go to the home page"
   }
 }

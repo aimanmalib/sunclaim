@@ -2,7 +2,10 @@ import Link from "next/link";
 import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Logo } from "@/components/kit/logo";
+import { getMode } from "@/lib/launch-server";
+import { pages } from "@/lib/pages";
 import { LangToggle } from "@/components/kit/lang-toggle";
+import { NavLink } from "@/components/kit/nav-link";
 
 // prefetch={false} on every <Link>: a prefetch still in flight when the visitor navigates is reported by WebKit as a
 // page error ("... due to access control checks"). On a demo this small the prefetch buys nothing.
@@ -34,13 +37,23 @@ export async function NoticeBar() {
   );
 }
 
+/** The page links get their own row on a phone, so they and the language switch both fit at 320 px. */
 export async function SiteHeader() {
-  const { t } = await getT();
+  const [{ t }, mode] = await Promise.all([getT(), getMode()]);
   return (
-    <header className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-2 sm:px-8 sm:py-3">
-      <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
+    <header className="mx-auto flex max-w-content flex-wrap items-center gap-x-6 px-5 py-2 sm:px-8 sm:py-3">
+      <Link href="/" prefetch={false} aria-label={t("nav.home")} className="mr-auto inline-flex min-h-touch items-center">
         <Logo />
       </Link>
+      {mode !== "holding" && (
+        <nav aria-label={t("nav.pages")} className="order-last flex w-full gap-x-6 sm:order-none sm:w-auto">
+          {pages.map((page) => (
+            <NavLink key={page.path} href={page.path}>
+              {t(page.label)}
+            </NavLink>
+          ))}
+        </nav>
+      )}
       <LangToggle />
     </header>
   );

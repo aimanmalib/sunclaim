@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/config";
 import type { T } from "@/lib/i18n";
 import { Rooftop, Routes } from "@/components/sunclaim/rooftop";
@@ -59,6 +60,11 @@ export function FullPage({ t }: { t: T }) {
                     <li key={step}>{t(`judges.${step}`, judgeVars)}</li>
                   ))}
                 </ol>
+                <p className="mt-4">
+                  <Link href="/judges" prefetch={false} className="font-semibold underline underline-offset-4">
+                    {t("judges.guide")}
+                  </Link>
+                </p>
               </>
             ),
           },

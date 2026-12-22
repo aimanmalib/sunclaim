@@ -1,0 +1,626 @@
+{
+ "_note": "Generated from docs/JUDGES.md by scripts/jana-panduan.mjs. Do not edit: change the guide and run the script.",
+ "lang": "en",
+ "minutes": 10,
+ "intro": [
+  {
+   "type": "p",
+   "content": [
+    {
+     "type": "strong",
+     "content": [
+      "Site requirement:"
+     ]
+    },
+    " Jira; Rovo optional for the agent steps."
+   ]
+  },
+  {
+   "type": "p",
+   "content": [
+    "Sunclaim reads a solar fault report in a Jira work item and says whose warranty applies: ",
+    {
+     "type": "strong",
+     "content": [
+      "Manufacturer claim"
+     ]
+    },
+    ", ",
+    {
+     "type": "strong",
+     "content": [
+      "Installer workmanship"
+     ]
+    },
+    ", ",
+    {
+     "type": "strong",
+     "content": [
+      "Out of warranty"
+     ]
+    },
+    " or ",
+    {
+     "type": "strong",
+     "content": [
+      "Needs information"
+     ]
+    },
+    ". It lists the evidence still missing and drafts a claim pack. A person reviews and sends the claim; Sunclaim never sends anything."
+   ]
+  },
+  {
+   "type": "p",
+   "content": [
+    "Sample installations, brands and warranty terms are fictional (\"sample terms\")."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "install",
+   "title": "1. Install (1 minute)",
+   "blocks": [
+    {
+     "type": "ol",
+     "items": [
+      [
+       "Open the install link given in the submission's testing instructions and choose your Jira site."
+      ],
+      [
+       "Accept the permissions: app storage, and read and write access to work items. Sunclaim makes no calls outside your Atlassian site."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "load-the-sample",
+   "title": "2. Load the sample (1 minute)",
+   "blocks": [
+    {
+     "type": "ol",
+     "items": [
+      [
+       "As a Jira admin, open ",
+       {
+        "type": "strong",
+        "content": [
+         "Settings → Apps → Sunclaim"
+        ]
+       },
+       " (in the left menu under the apps you have installed)."
+      ],
+      [
+       "Open the ",
+       {
+        "type": "strong",
+        "content": [
+         "Sample data"
+        ]
+       },
+       " tab, choose a project you can create work items in, and press ",
+       {
+        "type": "strong",
+        "content": [
+         "Load sample"
+        ]
+       },
+       ". Sunclaim selects a software project first; step 4 needs one."
+      ],
+      [
+       "Sunclaim registers 6 fictional installations and creates 5 fault reports as work items in that project. The tab lists their keys with links. If your Jira language is Malay, the reports are created in Malay."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-the-five-decisions",
+   "title": "3. Check the five decisions (5 minutes)",
+   "blocks": [
+    {
+     "type": "p",
+     "content": [
+      "Open each sample work item and open the Sunclaim panel. Jira shows it in one of two places: a ",
+      {
+       "type": "strong",
+       "content": [
+        "Sunclaim"
+       ]
+      },
+      " button ",
+      {
+       "type": "strong",
+       "content": [
+        "below the work item title"
+       ]
+      },
+      ", or, when several apps on the site add a panel, the ",
+      {
+       "type": "strong",
+       "content": [
+        "View app actions"
+       ]
+      },
+      " icon (a grid) next to the title, then ",
+      {
+       "type": "strong",
+       "content": [
+        "Sunclaim"
+       ]
+      },
+      " in its menu. Once opened, the panel stays on that work item. You should see:"
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      [
+       "Sample report"
+      ],
+      [
+       "Serial number"
+      ],
+      [
+       "Decision you should see"
+      ],
+      [
+       "Still missing"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "R1: Battery will not hold a charge overnight"
+       ],
+       [
+        "VT-10-0045"
+       ],
+       [
+        {
+         "type": "strong",
+         "content": [
+          "Manufacturer claim"
+         ]
+        }
+       ],
+       [
+        "Photo of the serial number label, Proof of purchase or invoice, Commissioning report, Monitoring data export"
+       ]
+      ],
+      [
+       [
+        "R2: Water inside the DC isolator after heavy rain"
+       ],
+       [
+        "QX-50-0230"
+       ],
+       [
+        {
+         "type": "strong",
+         "content": [
+          "Installer workmanship"
+         ]
+        }
+       ],
+       [
+        "Photos of the fault, Installer's site inspection notes, Commissioning report"
+       ]
+      ],
+      [
+       [
+        "R3: Inverter shows an earth fault and produces nothing"
+       ],
+       [
+        "QX-50-0007"
+       ],
+       [
+        {
+         "type": "strong",
+         "content": [
+          "Out of warranty"
+         ]
+        }
+       ],
+       [
+        "—"
+       ]
+      ],
+      [
+       [
+        "R4: Output down by about a third since October"
+       ],
+       [
+        "AR-24-0101"
+       ],
+       [
+        {
+         "type": "strong",
+         "content": [
+          "Needs information"
+         ]
+        }
+       ],
+       [
+        "Whether the fault is in the product or in the installation"
+       ]
+      ],
+      [
+       [
+        "R5: Panel string disconnected, mounting clamp worked loose"
+       ],
+       [
+        "OS-20-0815"
+       ],
+       [
+        {
+         "type": "strong",
+         "content": [
+          "Out of warranty"
+         ]
+        }
+       ],
+       [
+        "—"
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "content": [
+      "Things to try in the panel:"
+     ]
+    },
+    {
+     "type": "ul",
+     "items": [
+      [
+       {
+        "type": "strong",
+        "content": [
+         "R4"
+        ]
+       },
+       " names a panel, an inverter and the roof wiring, so three parties could pay. Choose a cause in the panel: ",
+       {
+        "type": "em",
+        "content": [
+         "product"
+        ]
+       },
+       " gives a manufacturer claim against the panel maker, ",
+       {
+        "type": "em",
+        "content": [
+         "installation"
+        ]
+       },
+       " gives installer workmanship."
+      ],
+      [
+       {
+        "type": "strong",
+        "content": [
+         "R1"
+        ]
+       },
+       ": tick evidence as it arrives; the missing list shrinks. Press ",
+       {
+        "type": "strong",
+        "content": [
+         "Draft claim pack"
+        ]
+       },
+       " to see the draft addressed to the manufacturer. Edit it, then press ",
+       {
+        "type": "strong",
+        "content": [
+         "Copy"
+        ]
+       },
+       "; there is no send button."
+      ],
+      [
+       {
+        "type": "strong",
+        "content": [
+         "R5"
+        ]
+       },
+       ": the panel's product warranty is still running, but the fault is a loose clamp from the installation and the workmanship period ended, so nobody's warranty applies. The reasons say so."
+      ],
+      [
+       "Every decision lists its reasons with the warranty end dates, so you can check the arithmetic."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "try-your-own-installation",
+   "title": "Try your own installation (5 minutes)",
+   "blocks": [
+    {
+     "type": "p",
+     "content": [
+      "Optional: the decision comes from the installation register, not from the sample. Register one of your own and watch the answer follow its install date."
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       "On ",
+       {
+        "type": "strong",
+        "content": [
+         "Settings → Apps → Sunclaim"
+        ]
+       },
+       ", open the ",
+       {
+        "type": "strong",
+        "content": [
+         "Installations"
+        ]
+       },
+       " tab. Under ",
+       {
+        "type": "strong",
+        "content": [
+         "Register an installation"
+        ]
+       },
+       ", enter a site name, an install date two years ago, and one component: type ",
+       {
+        "type": "strong",
+        "content": [
+         "Inverter"
+        ]
+       },
+       ", brand ",
+       {
+        "type": "strong",
+        "content": [
+         "Quillox"
+        ]
+       },
+       " (a sample brand in the warranty terms), serial number ",
+       {
+        "type": "strong",
+        "content": [
+         "JUDGE-INV-7731"
+        ]
+       },
+       ". Press ",
+       {
+        "type": "strong",
+        "content": [
+         "Register installation"
+        ]
+       },
+       "."
+      ],
+      [
+       "Create a work item in any project with these lines in its description: ",
+       {
+        "type": "code",
+        "content": [
+         "Serial number: JUDGE-INV-7731"
+        ]
+       },
+       " and ",
+       {
+        "type": "code",
+        "content": [
+         "Suspected cause: product defect"
+        ]
+       },
+       "."
+      ],
+      [
+       "Open the Sunclaim panel on it: ",
+       {
+        "type": "strong",
+        "content": [
+         "Manufacturer claim"
+        ]
+       },
+       ", with the product warranty end date."
+      ],
+      [
+       "Back on the Installations tab, press ",
+       {
+        "type": "strong",
+        "content": [
+         "Edit"
+        ]
+       },
+       " on your installation, change the install date to 15 years ago and press ",
+       {
+        "type": "strong",
+        "content": [
+         "Save installation"
+        ]
+       },
+       ". Reload the work item: ",
+       {
+        "type": "strong",
+        "content": [
+         "Out of warranty"
+        ]
+       },
+       ", with the dates that ended."
+      ],
+      [
+       "Delete the work item, then press ",
+       {
+        "type": "strong",
+        "content": [
+         "Remove"
+        ]
+       },
+       " on your installation. The sample is not touched."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "content": [
+      "We ran these steps on a second site with the production app: 4 min 27 s from Register to Remove (",
+      {
+       "type": "link",
+       "href": "https://github.com/aimanmalib/sunclaim/blob/main/docs/bukti/jg8/README.md",
+       "content": [
+        "evidence"
+       ]
+      },
+      ")."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-the-rovo-agent",
+   "title": "4. Ask the Rovo agent (2 minutes, needs Rovo)",
+   "blocks": [
+    {
+     "type": "p",
+     "content": [
+      "Open Rovo chat, choose the ",
+      {
+       "type": "strong",
+       "content": [
+        "Sunclaim"
+       ]
+      },
+      " agent, and ask, using a key from the Sample data tab:"
+     ]
+    },
+    {
+     "type": "ol",
+     "items": [
+      [
+       "\"Whose warranty covers ",
+       {
+        "type": "code",
+        "content": [
+         "<R1 work item key>"
+        ]
+       },
+       "?\""
+      ],
+      [
+       "\"What evidence is missing before we can claim ",
+       {
+        "type": "code",
+        "content": [
+         "<R4 work item key>"
+        ]
+       },
+       "?\""
+      ],
+      [
+       "\"Look up the installation for serial number QX-50-0007.\""
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "content": [
+      "The agent answers from the same routing engine as the panel, so its decisions match the table above. It drafts; it does not send."
+     ]
+    },
+    {
+     "type": "p",
+     "content": [
+      "On a Jira software project you can also assign R2 to ",
+      {
+       "type": "strong",
+       "content": [
+        "Sunclaim"
+       ]
+      },
+      ": the work item's ",
+      {
+       "type": "strong",
+       "content": [
+        "Agent sessions"
+       ]
+      },
+      " section shows the agent's answer, marked «Only visible to you». Nothing is posted until you press ",
+      {
+       "type": "strong",
+       "content": [
+        "Draft comment"
+       ]
+      },
+      ", or reply «yes» and press ",
+      {
+       "type": "strong",
+       "content": [
+        "Confirm selected"
+       ]
+      },
+      " in Rovo's «Please review» card."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remove-the-sample",
+   "title": "5. Remove the sample (1 minute)",
+   "blocks": [
+    {
+     "type": "p",
+     "content": [
+      "On ",
+      {
+       "type": "strong",
+       "content": [
+        "Settings → Apps → Sunclaim → Sample data"
+       ]
+      },
+      ", press ",
+      {
+       "type": "strong",
+       "content": [
+        "Remove sample"
+       ]
+      },
+      ". One dialog lists exactly what will be deleted: the 5 sample work items, the 6 sample installations and the cause and evidence answers saved for those work items. Nothing else on your site changes. If Jira will not let you delete a work item, the tab names it so you can delete it by hand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-sunclaim-creates-on-your-site",
+   "title": "What Sunclaim creates on your site",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      [
+       "5 work items in the project you chose (only when you press ",
+       {
+        "type": "strong",
+        "content": [
+         "Load sample"
+        ]
+       },
+       ")."
+      ],
+      [
+       "Installation records, warranty terms you save, and panel answers, in the app's own Forge storage."
+      ],
+      [
+       "No outbound network calls, no AI model calls, no data leaves your Atlassian site."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

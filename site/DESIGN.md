@@ -5,7 +5,8 @@ that can be measured.
 
 ## What the site is right now
 
-The full site, public since `publicAt` (22 December 2026, 04:00 GMT+8). One address, two pages, chosen per request by
+The full site, public since `publicAt` (22 December 2026, 04:00 GMT+8), and the judge guide at `/judges`. The home
+address has two pages, chosen per request by
 `lib/launch.ts`:
 
 - **Holding page** (`components/sunclaim/holding.tsx`) before `kit.config.json` → `publicAt`. It says who the app is
@@ -35,6 +36,15 @@ holding page uses the same frame with its own chip, headline and lead and withou
 `components/sunclaim/facts.tsx`: one ruled row per section, `h2` left and text right on a laptop, stacked on a phone.
 The same ink rules as the four answers; no cards. Holding: launch, Forge, who, source. Full: how it works (the three
 steps from report to draft), for judges (try your own installation), Forge, who, source.
+
+## The judge guide (`/judges`)
+
+A page to read and follow, so it stays quiet: headline, one line of purpose, the guide's introduction, then the same ruled
+rows as the home page, one per step. Beside the headline: the real panel on sample report R4 (`public/guide/panel-r4.webp`,
+cut from `docs/gallery/03-product-fault-chosen.png`) and the list of steps. The words come from `docs/JUDGES.md` through
+`scripts/jana-panduan.mjs` and stay in English; the headline, the caption and the note about the language are in
+`messages/*.json`. The decision table becomes one labelled list per report on a phone. The page opens with the full site:
+before `publicAt` it answers 404 and the header has no link to it.
 
 ## Tokens
 
@@ -66,6 +76,6 @@ impact figures and no real manufacturer names (see the repo's `docs/SOURCES.md` 
 
 ## Not on the site
 
-The product in a device frame, a live demo and product captures. The app runs inside Jira; the captures are in the
-repository's `docs/gallery/` and in the demo video linked at the top of the page. If they are added, they go under the
-first screen and replace nothing above.
+The product in a device frame and a live demo. The app runs inside Jira; apart from the one capture on `/judges`, the
+captures are in the repository's `docs/gallery/` and in the demo video linked at the top of the page. If they are added to
+the home page, they go under the first screen and replace nothing above.

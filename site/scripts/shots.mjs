@@ -16,6 +16,7 @@ const targets = [
 ];
 const pages = [
   { name: "home", path: "/", wait: SETTLE_MS },
+  { name: "judges", path: "/judges", wait: SETTLE_MS },
 ];
 
 for (const target of targets) {
