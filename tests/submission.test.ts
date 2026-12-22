@@ -129,6 +129,13 @@ describe('docs/SUBMISSION.md form fields', () => {
     expect(formProblems(doc)).toEqual([]);
   });
 
+  it('links one demo video everywhere: the form, both READMEs and the site', () => {
+    const videos = (rel: string) => [...new Set(readFileSync(new URL(rel, ROOT), 'utf8').match(/https:\/\/youtu\.be\/[\w-]+/g))];
+    const form = /^## Video demo link\n\n(https:\/\/youtu\.be\/[\w-]{11}) /m.exec(doc)?.[1];
+    expect(form).toBeDefined();
+    for (const rel of ['docs/SUBMISSION.md', 'README.md', 'README.ms.md', 'site/kit.config.json']) expect(videos(rel), rel).toEqual([form]);
+  });
+
   it('flags each kind of broken field (checks fail on a sabotaged copy)', () => {
     const broken = (from: string | RegExp, to: string) => formProblems(doc.replace(from, to));
     expect(broken('11 December 2026', '12 December 2026')).toContain('Start date: not 11 December 2026');

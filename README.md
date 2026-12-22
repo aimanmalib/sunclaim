@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Codegeist-2026-181818" alt="Codegeist 2026"> <img src="https://img.shields.io/badge/Atlassian-Forge-ff2f00" alt="Atlassian Forge"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"></p>
 
 <p align="center"><b>Assign a solar fault report to Sunclaim and it works out whose warranty applies.</b> · <i>Tugaskan laporan kerosakan solar kepada Sunclaim, ia menentukan waranti siapa yang terpakai.</i><br>
-<a href="https://youtu.be/84P4x8PlpF0"><b>▶︎ video, 103 s</b></a> · <a href="https://sunclaim.sasateguh.com"><b>live site</b></a> · <a href="#judging-quick-start">Judging quick start</a> · <a href="docs/JUDGES.md">Testing guide</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/RM-FRywo0pQ"><b>▶︎ video, 103 s</b></a> · <a href="https://sunclaim.sasateguh.com"><b>live site</b></a> · <a href="#judging-quick-start">Judging quick start</a> · <a href="docs/JUDGES.md">Testing guide</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 4 outcomes for every fault report, 5 agent actions, 3 Forge scopes and 0 calls to any outside service.
@@ -112,7 +112,7 @@ node scripts/semak-manifest.mjs  # manifest checks that run without Forge creden
 node scripts/semak-kiraan.mjs    # test counts quoted in README and docs/SUBMISSION.md match the suite
 ```
 
-The root suite has 240 tests in 30 files (engine, panel, admin page, agent actions, storage, translations, manifest, public repository text), all
+The root suite has 242 tests in 30 files (engine, panel, admin page, agent actions, storage, translations, manifest, public repository text), all
 passing, with no skipped or focused tests. `node scripts/semak-kiraan.mjs` fails when this sentence or the count in
 `docs/SUBMISSION.md` falls behind the suite. Every routing rule has its own unit test.
 

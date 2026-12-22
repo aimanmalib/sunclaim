@@ -87,6 +87,7 @@ test.describe("after publicAt", () => {
     const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((e) => e.getAttribute("content")).join(" "));
     expect(robots).not.toMatch(/noindex/);
     expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(SECTIONS_MIN);
+    await expect(page.getByTestId("notice").getByRole("link", { name: en.notice.video })).toHaveAttribute("href", config.video);
     log.expectClean();
   });
 
