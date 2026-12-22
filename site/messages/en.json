@@ -12,6 +12,7 @@
     "home": "{name} home",
     "language": "Language",
     "pages": "Pages",
+    "try": "Try it",
     "judges": "Judge guide"
   },
   "notice": {
@@ -26,7 +27,8 @@
     "status": "Live on Atlassian Forge",
     "statusDetail": "Built for {event}.",
     "routes": "Every fault report ends in one of four answers.",
-    "person": "A person always reviews the draft and sends the claim. {name} never submits anything."
+    "person": "A person always reviews the draft and sends the claim. {name} never submits anything.",
+    "try": "Try it in your browser"
   },
   "holding": {
     "status": "Launching {day}",
@@ -57,6 +59,18 @@
     "edit": "Edit the install date to {years} years ago and reload the work item: Out of warranty.",
     "clean": "Delete the work item and remove the installation. The sample is not touched.",
     "guide": "Open the full judge guide"
+  },
+  "try": {
+    "metaTitle": "{name} | Try the decision in your browser",
+    "metaDescription": "Five sample solar fault reports, the same decision rules as the {name} app in Jira. Change the cause of a fault and see whose warranty applies.",
+    "title": "Whose warranty? Try it.",
+    "lead": "Pick a sample fault report, then change its cause. This page runs the same decision rules as the {name} app in Jira.",
+    "reports": "Fault report",
+    "causeStated": "The report says: {cause}.",
+    "causeMissing": "The report does not say. Choose one.",
+    "answer": "Whose warranty applies",
+    "local": "It all runs in your browser; your choices are not sent anywhere.",
+    "next": "In Jira, {name} also drafts the claim pack for a person to send. To see that on your own site:"
   },
   "guide": {
     "metaTitle": "{name} | Judge guide",

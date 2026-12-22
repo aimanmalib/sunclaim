@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import en from '../locales/en.json';
 import { DECISIONS, renderSampleTable, type Decision } from '../engine/index';
 import { SAMPLE, sampleDecisions } from './helpers/sample-run';
+import { expectTryPageMatchesPanel } from './helpers/try-page';
 
 const DOC = new URL('../docs/JUDGES.md', import.meta.url);
 const START = /<!-- sample-decisions:start[^>]*-->\n/;
@@ -16,6 +17,8 @@ describe('docs/JUDGES.md', () => {
     const rows = await sampleDecisions('en');
     expect(rows.map((r) => r.ref)).toEqual(SAMPLE.reports.map((r) => r.ref));
     expect(new Set(rows.map((r) => r.decision))).toEqual(new Set(DECISIONS));
+
+    await expectTryPageMatchesPanel();
 
     const table = renderSampleTable(rows, label);
     let doc = readFileSync(DOC, 'utf8');
@@ -29,7 +32,7 @@ describe('docs/JUDGES.md', () => {
       writeFileSync(DOC, doc);
     }
     expect(doc.slice(from, to)).toBe(`${table}\n`);
-  });
+  }, 30_000); // bundles the /try engine, which a busy machine does slowly
 
   it('starts with the site requirement and names every sample count it promises', () => {
     const doc = readFileSync(DOC, 'utf8');

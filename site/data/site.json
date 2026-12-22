@@ -1,5 +1,5 @@
 {
-  "_note": "Content settings of the public site. Outcome ids match engine/index.ts DECISIONS; their labels live in messages/*.json. When the site goes public is kit.config.json publicAt (lib/launch.ts). judgeTry = the serial, brand and minutes of the «try your own installation» steps; they match docs/JUDGES.md (root test tests/site-judges.test.ts).",
+  "_note": "Content settings of the public site. Outcome ids match engine/index.ts DECISIONS; their labels live in messages/*.json. When the site goes public is kit.config.json publicAt (lib/launch.ts). tryStart = the sample report /try opens on (config/sample-data.json ref). judgeTry = the serial, brand and minutes of the «try your own installation» steps; they match docs/JUDGES.md (root test tests/site-judges.test.ts).",
   "outcomes": [
     "manufacturer_claim",
     "installer_workmanship",
@@ -7,6 +7,7 @@
     "needs_information"
   ],
   "faultyPanel": 1,
+  "tryStart": "R4",
   "judgeTry": {
     "serial": "JUDGE-INV-7731",
     "brand": "Quillox",

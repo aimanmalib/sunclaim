@@ -5,8 +5,8 @@ that can be measured.
 
 ## What the site is right now
 
-The full site, public since `publicAt` (22 December 2026, 04:00 GMT+8), and the judge guide at `/judges`. The home
-address has two pages, chosen per request by
+The full site, public since `publicAt` (22 December 2026, 04:00 GMT+8), the decision page at
+`/try` and the judge guide at `/judges`. The home address has two pages, chosen per request by
 `lib/launch.ts`:
 
 - **Holding page** (`components/sunclaim/holding.tsx`) before `kit.config.json` → `publicAt`. It says who the app is
@@ -25,7 +25,8 @@ Going public is the clock, not a deploy. Tests inject the clock with `KIT_NOW`; 
 3. **What it is, for whom** (`hero.lead`), then the honest line: a person always sends the claim.
 4. **The drawing** (`components/sunclaim/rooftop.tsx`): a low sun over a rooftop array, one panel cracked. It is the
    entry's own world and mirrors the mark (sun over a panel). Drawn in SVG from tokens, no stock image.
-5. **The four answers** (`data/site.json` → `outcomes`, labels in `messages/*.json` → `outcome.*`), the same four the
+5. **One button** to `/try` (`hero.try`), the page's only filled one.
+6. **The four answers** (`data/site.json` → `outcomes`, labels in `messages/*.json` → `outcome.*`), the same four the
    engine returns. One accent dot walks through them: the answer depends on the fault.
 
 On a laptop the text sits left and the drawing with the answers right; on a phone they stack in that order. The
@@ -45,6 +46,16 @@ cut from `docs/gallery/03-product-fault-chosen.png`) and the list of steps. The 
 `scripts/jana-panduan.mjs` and stay in English; the headline, the caption and the note about the language are in
 `messages/*.json`. The decision table becomes one labelled list per report on a phone. The page opens with the full site:
 before `publicAt` it answers 404 and the header has no link to it.
+
+## The decision page (`/try`)
+
+A page to use, so the controls come first: the five sample reports and the chosen report's text on the left; the fault
+cause and the answer on the right (stacked in that order on a phone). It repeats the first screen's idea and makes it
+real: the accent dot that walks through the four answers at home sits here on the one the engine returns. Under it, both
+warranties are drawn from the install date on one scale, with the day of the report as a line through them; the bar of the
+warranty that pays is the accent. Engine, sample data and app wording come from the repository through
+`scripts/bina-enjin-laman.mjs` (`lib/try-engine.mjs`); only the page's own words are in `messages/*.json`. Nothing is
+sent anywhere. Before `publicAt` it answers 404, like the guide.
 
 ## Tokens
 
@@ -76,6 +87,6 @@ impact figures and no real manufacturer names (see the repo's `docs/SOURCES.md` 
 
 ## Not on the site
 
-The product in a device frame and a live demo. The app runs inside Jira; apart from the one capture on `/judges`, the
+The product in a device frame. The app runs inside Jira; `/try` runs its rules, not its screens. Apart from the one capture on `/judges`, the
 captures are in the repository's `docs/gallery/` and in the demo video linked at the top of the page. If they are added to
 the home page, they go under the first screen and replace nothing above.

@@ -12,6 +12,7 @@
     "home": "Laman utama {name}",
     "language": "Bahasa",
     "pages": "Halaman",
+    "try": "Cuba",
     "judges": "Panduan juri"
   },
   "notice": {
@@ -26,7 +27,8 @@
     "status": "Hidup di Atlassian Forge",
     "statusDetail": "Dibina untuk {event}.",
     "routes": "Setiap laporan kerosakan berakhir dengan satu daripada empat jawapan.",
-    "person": "Manusia sentiasa menyemak draf dan menghantar tuntutan. {name} tidak pernah menghantar apa-apa."
+    "person": "Manusia sentiasa menyemak draf dan menghantar tuntutan. {name} tidak pernah menghantar apa-apa.",
+    "try": "Cuba dalam pelayar"
   },
   "holding": {
     "status": "Dilancarkan {day}",
@@ -57,6 +59,18 @@
     "edit": "Tukar tarikh pasang kepada {years} tahun lalu dan muat semula work item: Out of warranty.",
     "clean": "Padam work item dan buang pemasangan itu. Sampel tidak disentuh.",
     "guide": "Buka panduan juri penuh"
+  },
+  "try": {
+    "metaTitle": "{name} | Cuba keputusannya dalam pelayar",
+    "metaDescription": "Lima laporan kerosakan solar contoh, peraturan keputusan yang sama seperti app {name} dalam Jira. Tukar punca kerosakan dan lihat waranti siapa yang terpakai.",
+    "title": "Waranti siapa? Cuba.",
+    "lead": "Pilih satu laporan kerosakan contoh, kemudian tukar puncanya. Halaman ini menggunakan peraturan keputusan yang sama seperti app {name} dalam Jira.",
+    "reports": "Laporan kerosakan",
+    "causeStated": "Kata laporan: {cause}.",
+    "causeMissing": "Laporan tidak menyatakannya. Pilih satu.",
+    "answer": "Waranti yang terpakai",
+    "local": "Semuanya berjalan dalam pelayar anda; pilihan anda tidak dihantar ke mana-mana.",
+    "next": "Dalam Jira, {name} juga menderaf pek tuntutan untuk dihantar oleh manusia. Untuk mencubanya di tapak anda sendiri:"
   },
   "guide": {
     "metaTitle": "{name} | Panduan juri",

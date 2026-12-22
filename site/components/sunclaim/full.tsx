@@ -3,6 +3,7 @@ import { site } from "@/lib/config";
 import type { T } from "@/lib/i18n";
 import { Rooftop, Routes } from "@/components/sunclaim/rooftop";
 import { Facts } from "@/components/sunclaim/facts";
+import { Button } from "@/components/ui/button";
 
 const STEPS = ["report", "decide", "draft"] as const;
 const JUDGE_STEPS = ["register", "report", "edit", "clean"] as const;
@@ -29,6 +30,11 @@ export function FullPage({ t }: { t: T }) {
             <p className="mt-4 max-w-prose text-muted-foreground">
               {t("hero.statusDetail")} {t("hero.person")}
             </p>
+            <Button asChild size="lg" className="mt-8">
+              <Link href="/try" prefetch={false}>
+                {t("hero.try")}
+              </Link>
+            </Button>
           </div>
           <div className="flex min-w-0 flex-col gap-8">
             <Rooftop label={t("scene.label")} />
