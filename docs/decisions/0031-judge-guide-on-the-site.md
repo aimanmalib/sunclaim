@@ -1,4 +1,4 @@
-# 0031: The judge guide is a page of the site, generated from docs/JUDGES.md
+# 0031: The judge guide is a page of the site, generated from the testing guide
 
 - Status: accepted
 - Date: 2026-12-22
