@@ -16,7 +16,7 @@ Sunclaim reads a solar fault report in Jira, works out whose warranty applies (m
 
 ### Inspiration
 
-A solar installer's service desk gets a fault report: an inverter that trips, a cracked panel, a battery that will not charge. Before anyone drives out, somebody has to work out who pays. The panel, the inverter and the battery each carry the manufacturer's product warranty, each with its own length. The installation work is covered by the installer's own workmanship warranty. The answer depends on which part failed, when it was installed and what the terms say. That lookup is manual work: the serial number, the install date, the right warranty document.
+I build the shop software for a solar retailer in Malaysia. A solar installer's service desk gets a fault report: an inverter that trips, a cracked panel, a battery that will not charge. Before anyone drives out, somebody has to work out who pays. The panel, the inverter and the battery each carry the manufacturer's product warranty, each with its own length. The installation work is covered by the installer's own workmanship warranty. The answer depends on which part failed, when it was installed and what the terms say. That lookup is manual work: the serial number, the install date, the right warranty document.
 
 Getting it wrong costs in both directions. A claim sent to a manufacturer for a fault the installer caused is refused, because product warranties exclude improper installation. A repair done for free under workmanship when the product maker should have paid is money the installer never sees again.
 
