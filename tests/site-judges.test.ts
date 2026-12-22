@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import site from '../site/data/site.json';
+import kit from '../site/kit.config.json';
 import en from '../site/messages/en.json';
 import ms from '../site/messages/ms.json';
 import { judgeSection } from './helpers/judges-doc';
@@ -20,6 +21,15 @@ describe('public site copy', () => {
       const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
       expect(text, file).not.toMatch(/coming soon|for now it is|nothing on the site is live|shows a holding page|memaparkan halaman menunggu/i);
     }
+    // The «change it without touching code» table: a setting named for a file exists there, and none is left out.
+    const settings = (file: string) =>
+      readFileSync(new URL('../site/README.md', import.meta.url), 'utf8')
+        .split('\n')
+        .filter((line) => line.startsWith('|') && line.trimEnd().endsWith(`| \`${file}\` |`))
+        .flatMap((line) => [...(line.split('|')[1] ?? '').matchAll(/`(\w+)`/g)].map((m) => m[1]));
+    expect(settings('data/site.json').sort()).toEqual(Object.keys(site).filter((k) => !k.startsWith('_')).sort());
+    expect(settings('kit.config.json')).toContain('publicAt');
+    for (const key of settings('kit.config.json')) expect(Object.keys(kit)).toContain(key);
   });
 });
 

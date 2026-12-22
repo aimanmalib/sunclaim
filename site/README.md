@@ -13,7 +13,8 @@ Node 22 or newer. `npm run dev` for development.
 |---|---|
 | Name, event, URL, links to slides / video / source, accent colour, corner radius, languages | `kit.config.json` |
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
-| The answers shown, the cracked panel, search indexing on or off | `data/site.json` |
+| When the site opens to everyone and to search engines (`publicAt`), and the zone its date is shown in (`launchZone`) | `kit.config.json` |
+| The answers shown (`outcomes`), the cracked panel (`faultyPanel`), the example values in the judges' steps (`judgeTry`) | `data/site.json` |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
 
 The design rules are in [DESIGN.md](DESIGN.md).

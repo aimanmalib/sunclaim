@@ -64,7 +64,8 @@ leaves the first answer lit. No animated `filter: blur` or `backdrop-filter` any
 Every visible sentence lives in `messages/en.json` and `messages/ms.json` with the same keys. Plain, specific, no
 impact figures and no real manufacturer names (see the repo's `docs/SOURCES.md` rule).
 
-## Not here yet
+## Not on the site
 
-The product in a device frame, a live demo and real captures arrive with the app; they replace nothing above, they
-are added under the first screen.
+The product in a device frame, a live demo and product captures. The app runs inside Jira; the captures are in the
+repository's `docs/gallery/` and in the demo video linked at the top of the page. If they are added, they go under the
+first screen and replace nothing above.
