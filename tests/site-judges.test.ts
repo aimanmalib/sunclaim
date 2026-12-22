@@ -1,5 +1,6 @@
 // The public site repeats the «Try your own installation» steps of docs/JUDGES.md. Its serial, brand, minutes and
 // years live in site/data/site.json; this keeps them equal to the guide, and both languages filling every value.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import site from '../site/data/site.json';
 import en from '../site/messages/en.json';
@@ -14,6 +15,11 @@ describe('public site copy', () => {
     const { holding: _h2, holdingMeta: _m2, ...msPublic } = ms;
     expect(JSON.stringify(enPublic)).not.toMatch(/coming soon|in development|live yet|coming demo/i);
     expect(JSON.stringify(msPublic)).not.toMatch(/akan datang|sedang dibina|belum ada/i);
+    // The readmes a judge opens first describe the same public site.
+    for (const file of ['README.md', 'README.ms.md', 'site/README.md']) {
+      const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+      expect(text, file).not.toMatch(/coming soon|for now it is|nothing on the site is live|shows a holding page|memaparkan halaman menunggu/i);
+    }
   });
 });
 

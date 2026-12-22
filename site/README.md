@@ -1,7 +1,8 @@
 # Sunclaim site
 
 Public site of Sunclaim, a Jira app for solar installer service teams that decides whose warranty applies to a fault.
-For now it is a holding page: the question, what the app will do, the four answers it gives, and "coming soon".
+One page in English and Malay: the question the app answers, the four answers it gives, how a report becomes a draft claim,
+steps for judges to try their own installation, and a link to the demo video.
 Built from the house entry kit; the kit's sample product has been removed.
 
 Node 22 or newer. `npm run dev` for development.
@@ -21,7 +22,7 @@ The design rules are in [DESIGN.md](DESIGN.md).
 
 ```bash
 npm test             # no colour or size outside tokens, same keys in every language, motion rules
-npm run e2e          # holding page + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
+npm run e2e          # page content + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
 
 The floor checks every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least
@@ -43,5 +44,7 @@ See [THIRD_PARTY.md](THIRD_PARTY.md): shadcn/ui components (MIT), Figtree and Ge
 
 ## Honest limits
 
-- Nothing on the site is live: no app, no demo, no data.
-- The page is kept out of search results until the public switch.
+- The site explains the app; it does not run it. Sunclaim runs inside Jira, and nobody can enter a fault report here.
+- The brands, installations and warranty terms it mentions are fictional sample terms.
+- Before `publicAt` in `kit.config.json` (22 December 2026, 04:00 GMT+8) the same address served a holding page. That page is
+  still in the code and in the tests, and moving `publicAt` later brings it back.

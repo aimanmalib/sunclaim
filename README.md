@@ -140,7 +140,6 @@ WebKit and Chromium. Measurements taken on the build site, with the commands use
   **Draft comment** or confirms the write ([ADR 0022](docs/decisions/0022-agent-write-needs-a-person-step.md)).
 - Sunclaim does not look at photos. It checks whether the evidence a claim needs is attached or described.
 - The installation register is entered on the admin page; there is no spreadsheet import yet.
-- The public site shows a holding page until Tuesday 22 December 2026, 04:00 GMT+8.
 
 ## Decisions
 

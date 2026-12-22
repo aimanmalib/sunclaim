@@ -5,9 +5,10 @@ that can be measured.
 
 ## What the site is right now
 
-One address, two pages, chosen per request by `lib/launch.ts`:
+The full site, public since `publicAt` (22 December 2026, 04:00 GMT+8). One address, two pages, chosen per request by
+`lib/launch.ts`:
 
-- **Holding page** (`components/sunclaim/holding.tsx`) until `kit.config.json` → `publicAt`. It says who the app is
+- **Holding page** (`components/sunclaim/holding.tsx`) before `kit.config.json` → `publicAt`. It says who the app is
   for and when it opens, shows the drawing, and four plain sections (launch date, Forge, who it is for, source and
   licence). No product detail and no buttons. `noindex`; share previews still work (`robots.txt` only hides `/share-card`).
 - **Full site** (`components/sunclaim/full.tsx`) from `publicAt` on, for everyone, indexable. Before that, only for a
@@ -33,7 +34,7 @@ holding page uses the same frame with its own chip, headline and lead and withou
 
 `components/sunclaim/facts.tsx`: one ruled row per section, `h2` left and text right on a laptop, stacked on a phone.
 The same ink rules as the four answers; no cards. Holding: launch, Forge, who, source. Full: how it works (the three
-steps from report to draft), Forge, who, source.
+steps from report to draft), for judges (try your own installation), Forge, who, source.
 
 ## Tokens
 

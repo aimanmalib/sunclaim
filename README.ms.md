@@ -63,7 +63,6 @@ Perlu Node 22, akaun Atlassian dengan developer space Forge, dan tapak Jira Clou
 - Sunclaim tidak menganalisis gambar.
 - Ejen tidak menulis pada work item dengan sendirinya: jawapannya «Only visible to you» sehingga seseorang menekan
   **Draft comment** atau mengesahkan tulisan itu.
-- Laman awam memaparkan halaman menunggu sehingga Selasa 22 Disember 2026, 04:00 GMT+8.
 
 ## Lesen
 
