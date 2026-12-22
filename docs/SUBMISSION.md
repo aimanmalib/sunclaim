@@ -107,6 +107,7 @@ https://youtu.be/RM-FRywo0pQ (1 min 43 s, English captions)
 ## Try it out
 
 - Site: https://sunclaim.sasateguh.com
+- Try the decision in your browser (no sign-in): https://sunclaim.sasateguh.com/try
 - Judge guide: https://sunclaim.sasateguh.com/judges
 
 ## Submitter
