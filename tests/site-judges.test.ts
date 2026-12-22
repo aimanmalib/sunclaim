@@ -8,6 +8,15 @@ import { judgeSection } from './helpers/judges-doc';
 
 const judge = site.judgeTry;
 
+describe('public site copy', () => {
+  it('never says the app is still to come, in either language (the site is public)', () => {
+    const { holding: _h, holdingMeta: _m, ...enPublic } = en;
+    const { holding: _h2, holdingMeta: _m2, ...msPublic } = ms;
+    expect(JSON.stringify(enPublic)).not.toMatch(/coming soon|in development|live yet|coming demo/i);
+    expect(JSON.stringify(msPublic)).not.toMatch(/akan datang|sedang dibina|belum ada/i);
+  });
+});
+
 describe('site judge section', () => {
   it('uses the serial, brand, minutes and years of docs/JUDGES.md', () => {
     const section = judgeSection();

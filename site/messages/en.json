@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name} | Whose warranty is this fault?",
-    "description": "{name} is a Jira app for solar installer service teams. It decides whose warranty applies to a fault, lists the missing evidence and drafts the claim pack. Coming soon."
+    "description": "{name} is a Jira app for solar installer service teams. It decides whose warranty applies to a fault, lists the missing evidence and drafts the claim pack."
   },
   "holdingMeta": {
     "title": "{name} | Launching {day}",
@@ -13,7 +13,7 @@
     "language": "Language"
   },
   "notice": {
-    "text": "{name} is in development for {event}. Nothing on this page is live yet.",
+    "text": "{name} runs in Jira today. The brands and warranty terms in its sample are fictional.",
     "slides": "Slides",
     "video": "Demo video",
     "source": "Source"
@@ -21,8 +21,8 @@
   "hero": {
     "title": "Whose warranty is this fault?",
     "lead": "{name} is a Jira app for solar installer service teams. It reads a fault report, decides whose warranty applies, lists the evidence still missing and drafts the claim pack.",
-    "status": "Coming soon",
-    "statusDetail": "In development for {event}.",
+    "status": "Live on Atlassian Forge",
+    "statusDetail": "Built for {event}.",
     "routes": "Every fault report ends in one of four answers.",
     "person": "A person always reviews the draft and sends the claim. {name} never submits anything."
   },
@@ -66,7 +66,7 @@
   },
   "footer": {
     "built": "Built for {event}.",
-    "limits": "Warranty terms in the coming demo are fictional sample terms.",
+    "limits": "Warranty terms in the demo are fictional sample terms.",
     "source": "Source code"
   },
   "notFound": {

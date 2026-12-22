@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name} | Waranti siapa untuk kerosakan ini?",
-    "description": "{name} ialah app Jira untuk pasukan servis pemasang solar. Ia menentukan waranti siapa yang terpakai bagi sesuatu kerosakan, menyenaraikan bukti yang tiada dan menderaf pek tuntutan. Akan datang."
+    "description": "{name} ialah app Jira untuk pasukan servis pemasang solar. Ia menentukan waranti siapa yang terpakai bagi sesuatu kerosakan, menyenaraikan bukti yang tiada dan menderaf pek tuntutan."
   },
   "holdingMeta": {
     "title": "{name} | Dilancarkan {day}",
@@ -13,7 +13,7 @@
     "language": "Bahasa"
   },
   "notice": {
-    "text": "{name} sedang dibina untuk {event}. Belum ada apa-apa yang hidup di halaman ini.",
+    "text": "{name} sudah berjalan dalam Jira. Jenama dan terma waranti dalam contohnya ialah rekaan.",
     "slides": "Slaid",
     "video": "Video demo",
     "source": "Kod sumber"
@@ -21,8 +21,8 @@
   "hero": {
     "title": "Waranti siapa untuk kerosakan ini?",
     "lead": "{name} ialah app Jira untuk pasukan servis pemasang solar. Ia membaca laporan kerosakan, menentukan waranti siapa yang terpakai, menyenaraikan bukti yang masih tiada dan menderaf pek tuntutan.",
-    "status": "Akan datang",
-    "statusDetail": "Sedang dibina untuk {event}.",
+    "status": "Hidup di Atlassian Forge",
+    "statusDetail": "Dibina untuk {event}.",
     "routes": "Setiap laporan kerosakan berakhir dengan satu daripada empat jawapan.",
     "person": "Manusia sentiasa menyemak draf dan menghantar tuntutan. {name} tidak pernah menghantar apa-apa."
   },
@@ -66,7 +66,7 @@
   },
   "footer": {
     "built": "Dibina untuk {event}.",
-    "limits": "Terma waranti dalam demo yang akan datang ialah terma contoh rekaan.",
+    "limits": "Terma waranti dalam demo ialah terma contoh rekaan.",
     "source": "Kod sumber"
   },
   "notFound": {
